@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="MatteHaven"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://mattehaven.com/#organizacion","name":"MatteHaven","url":"https://mattehaven.com/","logo":"https://mattehaven.com/assets/favicon-180.png","sameAs":["https://www.etsy.com/shop/MatteHaven","https://www.instagram.com/mattehaven.studio/","https://www.pinterest.com/MatteHaven/"],"description":"Personalised 3D prints of races, hiking routes and cycling climbs: the real course drawn over the real relief, with your name and your time."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MatteHaven","url":"https://mattehaven.com/","inLanguage":"en","publisher":{"@id":"https://mattehaven.com/#organizacion"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is it exactly?","acceptedAnswer":{"@type":"Answer","text":"A flat print on matte paper (30 × 40 cm or larger): the race course drawn in 3D on the real relief of the terrain and, below it, the name and official time of the person who ran it. It is not a scale model: the relief is drawn from real elevation data, with light and shadow, and the key places are labelled."}},{"@type":"Question","name":"How much is it?","acceptedAnswer":{"@type":"Answer","text":"The digital file from €19, the print from €39 and framed from €69, always with shipping included. Each format’s price is on the shop."}},{"@type":"Question","name":"What if I don’t know their time?","acceptedAnswer":{"@type":"Answer","text":"The name is enough: we look the time up in the official results and send you a proof before printing."}},{"@type":"Question","name":"Will it arrive in time?","acceptedAnswer":{"@type":"Answer","text":"For Christmas, order by 10 December (US: 8 December). It usually reaches you in 6–7 days; the digital file arrives within 24 hours. Etsy shows the delivery date for your address before you pay."}},{"@type":"Question","name":"Is it official?","acceptedAnswer":{"@type":"Answer","text":"For races with an official print, yes: we make it with the race itself, it carries their logo and part of every sale goes to the club. Hiking routes, cycling climbs and ski maps carry nobody’s logo."}},{"@type":"Question","name":"Where do I order?","acceptedAnswer":{"@type":"Answer","text":"On our Etsy shop, which takes the payment and shows the estimated delivery date before you pay. From each race page you arrive with the name and time already filled in."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is it exactly?","acceptedAnswer":{"@type":"Answer","text":"A flat print on matte paper (30 × 40 cm or larger): the race course drawn in 3D on the real relief of the terrain and, below it, the name and official time of the person who ran it. It is not a scale model: the relief is drawn from real elevation data, with light and shadow, and the key places are labelled."}},{"@type":"Question","name":"How much is it?","acceptedAnswer":{"@type":"Answer","text":"The digital file from €19, the print from €39 and framed from €69, always with shipping included. Most races also come on canvas (€79), on metal (€89) and on a mug (€27), and the 2027 wall calendar is €32 (two for €55). Each format’s price is on the shop."}},{"@type":"Question","name":"What if I don’t know their time?","acceptedAnswer":{"@type":"Answer","text":"The name is enough: we look the time up in the official results and send you a proof before printing."}},{"@type":"Question","name":"Will it arrive in time?","acceptedAnswer":{"@type":"Answer","text":"For Christmas, order by 10 December (US: 8 December). It usually reaches you in 6–7 days; the digital file arrives within 24 hours. Etsy shows the delivery date for your address before you pay."}},{"@type":"Question","name":"Is it official?","acceptedAnswer":{"@type":"Answer","text":"For races with an official print, yes: we make it with the race itself, it carries their logo and part of every sale goes to the club. Hiking routes, cycling climbs and ski maps carry nobody’s logo."}},{"@type":"Question","name":"Where do I order?","acceptedAnswer":{"@type":"Answer","text":"On our Etsy shop, which takes the payment and shows the estimated delivery date before you pay. From each race page you arrive with the name and time already filled in."}}]}</script>
 <meta name="theme-color" content="#111417"><meta name="p:domain_verify" content="22f659705627d8f8e9341ceaedb47fdd">
 <link rel="preload" href="fuentes/archivo-web.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/mano-web.woff2" as="font" type="font/woff2" crossorigin>
@@ -157,6 +157,45 @@ a{color:inherit}
 .obra.otra span svg{display:inline;width:16px;height:16px;vertical-align:-2px;margin-left:6px}
 @media(max-width:599px){.obra.otra p{font-size:13.5px}}
 .obra .acc a.etsy:hover{color:var(--papel)}
+.fmt-cab{display:grid;gap:4px 56px;margin-bottom:clamp(36px,5vw,64px)}
+@media(min-width:960px){.fmt-cab{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}.fmt-cab .intro{margin:0 0 .4em}}
+.fmt-rej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px;list-style:none;margin:0;padding:0}
+@media(min-width:720px){.fmt-rej{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}}
+.fmt{display:flex;flex-direction:column;min-width:0}
+.fmt-fig{margin:0 0 16px;aspect-ratio:4/3;background:var(--papel2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fmt-fig>img{width:100%;height:100%;object-fit:cover}
+.fmt-pieza .pieza{position:relative;display:block;width:50%;box-shadow:0 10px 22px rgba(28,32,36,.2),0 1px 3px rgba(28,32,36,.16)}
+.fmt-pieza .pieza img{width:100%;height:auto;background:var(--papel)}
+.fmt-lienzo .pieza{box-shadow:0 20px 34px rgba(28,32,36,.3),0 4px 10px rgba(28,32,36,.2)}
+.fmt-lienzo .pieza::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(28,32,36,.035) 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(28,32,36,.035) 0 1px,transparent 1px 2px);box-shadow:inset -3px -3px 8px rgba(0,0,0,.14)}
+.fmt-metal .pieza{border-radius:2px;box-shadow:0 14px 26px rgba(28,32,36,.24),0 0 0 1px rgba(28,32,36,.08)}
+.fmt-metal .pieza::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:2px;background:linear-gradient(118deg,rgba(255,255,255,.26),rgba(255,255,255,0) 42%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12))}
+.fmt-digital .pieza{box-shadow:none;outline:1px solid #C9C1B3}
+.fmt h3{margin:0;font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:clamp(19px,1.7vw,24px);line-height:1}
+.fmt-precio{margin:6px 0 0;font-weight:850;font-stretch:70%;font-size:clamp(30px,3vw,44px);line-height:1}
+.fmt-precio small{font-size:15px;font-weight:600;font-stretch:100%;color:var(--gris-claro);margin-left:6px}
+.fmt-txt{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--gris-claro)}
+.fmt-marcos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:14px;line-height:1.35;color:var(--gris-claro)}
+.fmt-muestras{display:inline-flex;gap:5px}
+.fmt-muestras i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(28,32,36,.22)}
+.fmt-etsy{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-top:6px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--ruta-papel);text-underline-offset:5px}
+.fmt-etsy svg{width:15px;height:15px;flex:none}
+.fmt-etsy:hover{color:var(--ruta-papel)}
+@media(max-width:599px){.fmt h3{font-size:18px}.fmt-txt{font-size:14px}.fmt-marcos{font-size:13px}}
+.fmt-cal{display:grid;gap:28px;margin-top:clamp(56px,7vw,96px);padding-top:clamp(28px,3vw,40px);border-top:1.5px solid var(--tinta)}
+@media(min-width:960px){.fmt-cal{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}}
+.fmt-cal .mano{font-size:clamp(28px,2.8vw,42px);margin:0 0 .12em .02em}
+.fmt-cal h3.cartel{font-size:clamp(44px,5.6vw,84px)}
+.fmt-cal-txt .fmt-precio{margin-top:18px}
+.fmt-cal-txt .fmt-txt{font-size:17px;max-width:30em}
+.fmt-plazo{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ruta-papel)}
+.fmt-cal-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+@media(min-width:720px){.fmt-cal-ed{gap:28px}}
+.fmt-cal-ed li{display:flex;flex-direction:column;min-width:0}
+.fmt-cal-ed .fmt-fig{aspect-ratio:1/1}
+.fmt-cal-ed h4{margin:0;font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:clamp(19px,1.7vw,24px);line-height:1}
+.fmt-nota{margin:clamp(36px,4vw,52px) 0 0;max-width:52em;font-size:14px;line-height:1.45;color:var(--gris-claro)}
+.nota-precios a{color:inherit;font-weight:700;text-decoration-color:var(--ruta-papel);text-underline-offset:4px}
 .tarjeta{margin-top:clamp(64px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--linea-osc);background:var(--noche2)}
 @media(min-width:960px){.tarjeta{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .tarjeta-datos{padding:clamp(24px,3vw,44px)}
@@ -387,7 +426,7 @@ html.mov .mc.visto .mc-p:hover .mc-punto,html.mov .mc.visto .mc-p.abierta .mc-pu
 <div class="aviso-idioma" id="aviso-idioma" hidden><p id="aviso-idioma-txt"></p><button type="button" id="aviso-idioma-x">✕</button></div>
 <header class="cab"><div class="caja">
 <a class="logo" href="./"><img src="assets/logo-oscuro.svg" alt="" width="34" height="34">MatteHaven</a>
-<nav aria-label="Main"><a class="sec" href="#races">Races</a><a class="sec" href="#routes">Routes &amp; climbs</a><a class="sec" href="#organisers">For organisers</a><a href="regalos" hreflang="es" lang="es">Español</a><a class="pildora" href="https://mattehaven.etsy.com">Shop on Etsy</a></nav>
+<nav aria-label="Main"><a class="sec" href="#races">Races</a><a class="sec" href="#formats">Formats</a><a class="sec" href="#routes">Routes &amp; climbs</a><a class="sec" href="#organisers">For organisers</a><a href="regalos" hreflang="es" lang="es">Español</a><a class="pildora" href="https://mattehaven.etsy.com">Shop on Etsy</a></nav>
 </div></header>
 <script>(function(){try{var A={"es":{"txt":"¿La prefieres en español? \u003ca href=\"regalos\" hreflang=\"es\">Ver en español →\u003c/a>","cerrar":"Cerrar"},"pt":{"txt":"Em português: \u003ca href=\"tu-lamina/marao\" hreflang=\"pt\">Ultra Trail do Marão\u003c/a>, \u003ca href=\"tu-lamina/saomacario\" hreflang=\"pt\">São Macário\u003c/a> e \u003ca href=\"tu-lamina/ultramadeira\" hreflang=\"pt\">Ultra Madeira\u003c/a>","cerrar":"Fechar"}},l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2),a=A[l];if(!a)return;try{if(localStorage.getItem('mh-aviso-idioma'))return}catch(e){}
 var d=document.getElementById('aviso-idioma'),p=document.getElementById('aviso-idioma-txt'),x=document.getElementById('aviso-idioma-x'),cab=document.querySelector('.cab');
@@ -402,7 +441,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <div class="heroe-cuerpo">
 <p class="entrada heroe-anima" style="--i:2">A flat 30 × 40 cm matte print: the official course drawn in 3D over the real mountains it crosses, with your name and your time from the official results.</p>
 <p class="precio-heroe heroe-anima" style="--i:2">From <b>€39</b> · framed <b>€69</b> · digital <b>€19</b> · delivery included</p>
-<p class="plazo-heroe heroe-anima" style="--i:3" id="plazo-heroe" data-txt="{&quot;antes&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; order by Thursday 10 December (US: 8 December). § days left.&quot;,&quot;uno&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; order by Thursday 10 December (US: 8 December). 1 day left.&quot;,&quot;hoy&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; today is the last day to order.&quot;,&quot;despues&quot;:&quot;&lt;b&gt;In a hurry?&lt;/b&gt; The digital file arrives within 24 hours, with a card to give it.&quot;}"><b>Christmas:</b> order by Thursday 10 December (US: 8 December). 11 days left.</p>
+<p class="plazo-heroe heroe-anima" style="--i:3" id="plazo-heroe" data-txt="{&quot;antes&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; order by Thursday 10 December (US: 8 December). § days left.&quot;,&quot;uno&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; order by Thursday 10 December (US: 8 December). 1 day left.&quot;,&quot;hoy&quot;:&quot;&lt;b&gt;Christmas:&lt;/b&gt; today is the last day to order.&quot;,&quot;despues&quot;:&quot;&lt;b&gt;In a hurry?&lt;/b&gt; The digital file arrives within 24 hours, with a card to give it.&quot;}"><b>Christmas:</b> order by Thursday 10 December (US: 8 December). 10 days left.</p>
 <ul class="promos heroe-anima" style="--i:3"><li data-hasta="2026-11-30"><b>Black Friday</b> Until Monday 30 November, every print comes with its digital file, free.</li><li data-hasta="2026-12-01">Until Tuesday 1 December, 25 % off these prices on Etsy, every format.</li></ul>
 <form class="botones heroe-form heroe-anima" style="--i:4" action="#races"><label class="vh" for="nombre-heroe">Your name (optional)</label><input id="nombre-heroe" name="nombre" type="text" maxlength="40" autocomplete="off" placeholder="Your name"><button class="boton lleno iman" type="submit">Pick your race<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="boton linea" href="https://mattehaven.etsy.com">Shop on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></form>
 </div>
@@ -420,7 +459,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <div class="oferta-izq">
 <div class="titulo" data-mano><span class="mano">in four lines</span><h2 class="cartel"><span class="lin" data-rev><span style="--i:0">What you</span></span> <span class="lin" data-rev><span style="--i:1">get</span></span></h2></div>
 <ul class="precios"><li><b>€39</b><span>30 × 40 cm print</span></li><li><b>€69</b><span>framed, ready to hang</span></li><li><b>€19</b><span>digital file in 24 hours</span></li><li><b>Free</b><span>delivery</span></li></ul>
-<p class="nota-precios">Most race prints also come on canvas (€79) or metal (€89).</p>
+<p class="nota-precios">Most race prints also come on canvas (€79), on metal (€89) or on a mug (€27), and there is a 2027 wall calendar. <a href="#formats">See every format</a></p>
 </div>
 <ol class="lineas"><li data-rev style="--i:0"><strong>Your race, with your name and your official time.</strong><p>The course you ran, in 3D over the real relief, drawn from the official track.</p></li><li data-rev style="--i:1"><strong>You see the proof before we print it.</strong><p>If it arrives damaged or with a mistake of ours, we send you another at no cost.</p></li><li data-rev style="--i:2"><strong>At your door in 6–7 days.</strong><p><span data-hasta="2026-12-10">For Christmas, order by Thursday 10 December (US: 8 December). </span>The digital file arrives within 24 hours, with a card to give it. Etsy shows the date for your address at checkout.</p></li><li data-rev style="--i:3"><strong>Just type the name.</strong><p>We look up the time in the official results.</p></li></ol>
 </div></section>
@@ -505,6 +544,76 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 </article>
 </div></section>
 
+<section class="claro sec-pad fmt-sec" id="formats" aria-labelledby="fmt-titulo"><div class="caja">
+<div class="fmt-cab">
+<div class="titulo" data-mano><span class="mano">how you want it</span><h2 class="cartel" id="fmt-titulo"><span class="lin" data-rev><span style="--i:0">Pick the</span></span> <span class="lin" data-rev><span style="--i:1">format</span></span></h2></div>
+<p class="intro">The same print of the race, made the way you like it best. Prices include delivery, and you choose the format on each race’s Etsy listing.</p>
+</div>
+<ul class="fmt-rej">
+<li class="fmt fmt-lamina" data-rev style="--i:0">
+<figure class="fmt-fig fmt-pieza"><span class="pieza"><img src="assets/formatos/lamina-240.webp" srcset="assets/formatos/lamina-240.webp 240w, assets/formatos/lamina-480.webp 480w" sizes="(min-width: 1120px) 190px, (min-width: 720px) 16vw, 24vw" alt="Maratón Sierra de Mijas finisher print, unframed" width="480" height="640" loading="lazy" decoding="async"></span></figure>
+<h3>Print</h3>
+<p class="fmt-precio">€39</p>
+<p class="fmt-txt">30 × 40 cm matte paper, ready for your own frame.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4615722754" aria-label="Print · Maratón Sierra de Mijas · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+<li class="fmt fmt-marco" data-rev style="--i:1">
+<figure class="fmt-fig"><img src="assets/formatos/marco-400.webp" srcset="assets/formatos/marco-400.webp 400w, assets/formatos/marco-800.webp 800w" sizes="(min-width: 1120px) 380px, (min-width: 720px) 31vw, 46vw" alt="Ultra Madeira finisher print in a black frame on a bright wall between two windows" width="800" height="600" loading="lazy" decoding="async"></figure>
+<h3>Framed</h3>
+<p class="fmt-precio">€69</p>
+<p class="fmt-txt">Pine frame with plexiglass, ready to hang.</p>
+<p class="fmt-marcos"><span class="fmt-muestras" aria-hidden="true"><i style="background:#C69D6F"></i><i style="background:#161616"></i><i style="background:#F7F6F2"></i><i style="background:#5A3E2D"></i></span>In wood, black, white or dark wood.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4625584552" aria-label="Framed · Ultra Madeira · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+<li class="fmt fmt-lienzo" data-rev style="--i:2">
+<figure class="fmt-fig fmt-pieza"><span class="pieza"><img src="assets/formatos/lienzo-240.webp" srcset="assets/formatos/lienzo-240.webp 240w, assets/formatos/lienzo-480.webp 480w" sizes="(min-width: 1120px) 190px, (min-width: 720px) 16vw, 24vw" alt="FalcoTrail finisher print as a canvas" width="480" height="640" loading="lazy" decoding="async"></span></figure>
+<h3>Canvas</h3>
+<p class="fmt-precio">€79</p>
+<p class="fmt-txt">30 × 40 cm canvas, ready to hang.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4613207576" aria-label="Canvas · FalcoTrail · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+<li class="fmt fmt-metal" data-rev style="--i:0">
+<figure class="fmt-fig fmt-pieza"><span class="pieza"><img src="assets/formatos/metal-240.webp" srcset="assets/formatos/metal-240.webp 240w, assets/formatos/metal-480.webp 480w" sizes="(min-width: 1120px) 190px, (min-width: 720px) 16vw, 24vw" alt="Ancares Cycling Marathon finisher print on metal" width="480" height="640" loading="lazy" decoding="async"></span></figure>
+<h3>Metal</h3>
+<p class="fmt-precio">€89</p>
+<p class="fmt-txt">30 × 40 cm printed on aluminium.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4610455741" aria-label="Metal · Ancares Cycling Marathon · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+<li class="fmt fmt-taza" data-rev style="--i:1">
+<figure class="fmt-fig"><img src="assets/formatos/taza-400.webp" srcset="assets/formatos/taza-400.webp 400w, assets/formatos/taza-800.webp 800w" sizes="(min-width: 1120px) 380px, (min-width: 720px) 31vw, 46vw" alt="11 oz CanfrancCanfranc mug with the name, the time and the course profile" width="800" height="600" loading="lazy" decoding="async"></figure>
+<h3>Mug</h3>
+<p class="fmt-precio">€27</p>
+<p class="fmt-txt">11 oz mug with the race in 3D, the name and the time.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4599445739" aria-label="Mug · CanfrancCanfranc · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+<li class="fmt fmt-digital" data-rev style="--i:2">
+<figure class="fmt-fig fmt-pieza"><span class="pieza"><img src="assets/formatos/digital-240.webp" srcset="assets/formatos/digital-240.webp 240w, assets/formatos/digital-480.webp 480w" sizes="(min-width: 1120px) 190px, (min-width: 720px) 16vw, 24vw" alt="Acantilados del Norte finisher print as a digital file" width="480" height="640" loading="lazy" decoding="async"></span></figure>
+<h3>Digital file</h3>
+<p class="fmt-precio">€19</p>
+<p class="fmt-txt">JPG and PDF within 24 hours, with a card to give it.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4603495923" aria-label="Digital file · Acantilados del Norte · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</li>
+</ul>
+<div class="fmt-cal" data-rev>
+<div class="fmt-cal-txt">
+<span class="mano">all year round</span>
+<h3 class="cartel">2027 wall calendar</h3>
+<p class="fmt-precio">€32 <small>two for €55, in one parcel</small></p>
+<p class="fmt-txt">Twelve months, twelve maps in 3D drawn from real elevation data. A3 (29.7 × 42 cm), 250 gsm silk paper and wire binding with a hook. It has no name on it, and delivery is included.</p>
+<p class="fmt-plazo" data-hasta="2026-12-10">Order it by 10 December to have it for Christmas.</p>
+</div>
+<ul class="fmt-cal-ed">
+<li><figure class="fmt-fig"><img src="assets/formatos/cal-rutas-400.webp" srcset="assets/formatos/cal-rutas-400.webp 400w, assets/formatos/cal-rutas-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="2027 hiking wall calendar Twelve Trails in 3D hanging above a desk" width="800" height="800" loading="lazy" decoding="async"></figure>
+<h4>Twelve Trails</h4><p class="fmt-txt">Hiking: Kilimanjaro, the Camino, the Tour du Mont Blanc, Everest Base Camp and more.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4624210508" aria-label="Twelve Trails · 2027 wall calendar · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><figure class="fmt-fig"><img src="assets/formatos/cal-puertos-400.webp" srcset="assets/formatos/cal-puertos-400.webp 400w, assets/formatos/cal-puertos-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="2027 cycling wall calendar Twelve Climbs in 3D hanging above a desk" width="800" height="800" loading="lazy" decoding="async"></figure>
+<h4>Twelve Climbs</h4><p class="fmt-txt">Cycling: the Tourmalet, Ventoux, the Angliru, the Stelvio, Alpe d’Huez and more.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4624273438" aria-label="Twelve Climbs · 2027 wall calendar · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+</div>
+<p class="fmt-nota">Canvas and metal are available for almost every race and the mug for most of them: each listing shows its own. For The Devil’s Pitchfork the framed print is €79. The room, mug and calendar photos are digital mockups; the design on each one is the real print file.</p>
+</div></section>
+
 <section class="sec-pad mc-sec" id="race-map" aria-labelledby="mc-titulo"><div class="caja">
 <div class="mc-cab">
 <div class="titulo" data-mano><span class="mano">the map</span><h2 class="cartel" id="mc-titulo"><span class="lin" data-rev><span style="--i:0">Every race</span></span> <span class="lin" data-rev><span style="--i:1">on the map</span></span></h2></div>
@@ -582,7 +691,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <h2 class="cartel" data-rev>Know someone who ran…</h2>
 <p class="nombres"><a href="tu-lamina/canfranc">CanfrancCanfranc</a> <i aria-hidden="true">/</i> <a href="tu-lamina/marao">Ultra Trail do Marão</a> <i aria-hidden="true">/</i> <a href="tu-lamina/acantilados">Acantilados del Norte</a> <i aria-hidden="true">/</i> <a href="tu-lamina/remences">La Remences</a> <i aria-hidden="true">/</i> <a href="tu-lamina/mijas">Maratón Sierra de Mijas</a> <i aria-hidden="true">/</i> <a href="tu-lamina/falcotrail">FalcoTrail</a> <i aria-hidden="true">/</i> <a href="tu-lamina/saomacario">São Macário Ultra Trail</a> <i aria-hidden="true">/</i> <a href="https://mattehaven.etsy.com/listing/4622376624">The Devil's Pitchfork</a> <i aria-hidden="true">/</i> <a href="tu-lamina/ancares">Ancares Cycling Marathon</a> <i aria-hidden="true">/</i> <a href="tu-lamina/fudenas">FudeNaS</a> <i aria-hidden="true">/</i> <a href="tu-lamina/ultramadeira">Ultra Madeira</a>?</p>
 <div class="regalo-rej">
-<ul class="puntos"><li>It’s their trophy. Whatever the position, they finished, and that time goes on the wall with their name.</li><li>The course drawn in 3D over the real relief of the mountain, the race’s official print and their official time, which we look up for you: just type their name.</li><li>Before printing we send you the proof: if you want to change anything, you have 24 hours. If there is a mistake on our side, we send you another one at no cost.</li><li>In a hurry? The digital file arrives within 24 hours, with a card to give it.</li><li>Framed or unframed, also on canvas or metal, with delivery included.</li></ul>
+<ul class="puntos"><li>It’s their trophy. Whatever the position, they finished, and that time goes on the wall with their name.</li><li>The course drawn in 3D over the real relief of the mountain, the race’s official print and their official time, which we look up for you: just type their name.</li><li>Before printing we send you the proof: if you want to change anything, you have 24 hours. If there is a mistake on our side, we send you another one at no cost.</li><li>In a hurry? The digital file arrives within 24 hours, with a card to give it.</li><li>Framed or unframed, on canvas, on metal or on a mug, with delivery included.</li></ul>
 <div class="botones"><a class="boton lleno iman" href="#races">Pick their race<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="boton linea" href="regalos" hreflang="es" lang="es">Regalos, en español<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div>
 </div></section>
@@ -611,7 +720,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <section class="claro sec-pad" id="questions"><div class="caja preguntas">
 <h2 class="cartel" style="font-size:clamp(40px,6vw,92px)"><span class="lin" data-rev><span style="--i:0">Questions</span></span></h2>
 <p style="margin-top:28px"><strong>What is it exactly?</strong> A flat print on matte paper (30 × 40 cm or larger): the race course drawn in 3D on the real relief of the terrain and, below it, the name and official time of the person who ran it. It is not a scale model: the relief is drawn from real elevation data, with light and shadow, and the key places are labelled.</p>
-<p><strong>How much is it?</strong> The digital file from €19, the print from €39 and framed from €69, always with shipping included. Each format’s price is on the shop.</p>
+<p><strong>How much is it?</strong> The digital file from €19, the print from €39 and framed from €69, always with shipping included. Most races also come on canvas (€79), on metal (€89) and on a mug (€27), and the 2027 wall calendar is €32 (two for €55). Each format’s price is on the shop.</p>
 <p><strong>What if I don’t know their time?</strong> The name is enough: we look the time up in the official results and send you a proof before printing.</p>
 <p><strong>Will it arrive in time?</strong> For Christmas, order by 10 December (US: 8 December). It usually reaches you in 6–7 days; the digital file arrives within 24 hours. Etsy shows the delivery date for your address before you pay.</p>
 <p><strong>Is it official?</strong> For races with an official print, yes: we make it with the race itself, it carries their logo and part of every sale goes to the club. Hiking routes, cycling climbs and ski maps carry nobody’s logo.</p>
@@ -638,7 +747,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <div class="botones"><a class="boton lleno iman" href="#races">Pick your race<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="boton linea" href="https://mattehaven.etsy.com">Shop on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 </main>
-<a class="navidad" id="navidad" href="#races" data-navidad="2026-12-10" data-txt="{&quot;antes&quot;:{&quot;et&quot;:&quot;Christmas&quot;,&quot;uno&quot;:&quot;1 day left&quot;,&quot;varios&quot;:&quot;§ days left&quot;,&quot;plazo&quot;:&quot;For Christmas: by 10 Dec · US: 8 Dec&quot;},&quot;hoy&quot;:{&quot;et&quot;:&quot;Christmas&quot;,&quot;dias&quot;:&quot;Last day&quot;,&quot;plazo&quot;:&quot;Order today to have it for Christmas&quot;},&quot;despues&quot;:{&quot;et&quot;:&quot;In a hurry?&quot;,&quot;dias&quot;:&quot;Digital in 24 h&quot;,&quot;plazo&quot;:&quot;With a card to give it&quot;}}" aria-label="Christmas · 11 days left · For Christmas: by 10 Dec · US: 8 Dec"><span class="punto" aria-hidden="true"></span><span class="et">Christmas</span><span class="dias">11 days left</span><span class="plazo">For Christmas: by 10 Dec · US: 8 Dec</span></a>
+<a class="navidad" id="navidad" href="#races" data-navidad="2026-12-10" data-txt="{&quot;antes&quot;:{&quot;et&quot;:&quot;Christmas&quot;,&quot;uno&quot;:&quot;1 day left&quot;,&quot;varios&quot;:&quot;§ days left&quot;,&quot;plazo&quot;:&quot;For Christmas: by 10 Dec · US: 8 Dec&quot;},&quot;hoy&quot;:{&quot;et&quot;:&quot;Christmas&quot;,&quot;dias&quot;:&quot;Last day&quot;,&quot;plazo&quot;:&quot;Order today to have it for Christmas&quot;},&quot;despues&quot;:{&quot;et&quot;:&quot;In a hurry?&quot;,&quot;dias&quot;:&quot;Digital in 24 h&quot;,&quot;plazo&quot;:&quot;With a card to give it&quot;}}" aria-label="Christmas · 10 days left · For Christmas: by 10 Dec · US: 8 Dec"><span class="punto" aria-hidden="true"></span><span class="et">Christmas</span><span class="dias">10 days left</span><span class="plazo">For Christmas: by 10 Dec · US: 8 Dec</span></a>
 <footer class="pie"><div class="caja">
 <span>Made in Madrid by Antonio, who loves mountains, races and the outdoors · every print checked by hand · delivered across Europe, the UK and North America</span>
 <nav aria-label="Footer"><a href="about.html">About</a><a href="shipping.html">Delivery, guarantee &amp; returns</a><a href="privacy.html">Privacy</a><a href="organizadores#pide" hreflang="es" lang="es">¿Organizas una carrera?</a><a href="regalos" hreflang="es">Español</a><a href="https://mattehaven.etsy.com">Etsy shop</a></nav>
