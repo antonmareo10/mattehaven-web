@@ -42,17 +42,14 @@
     if (pie && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { nav.classList.toggle('fuera', es[0].isIntersecting) }).observe(pie)
     }
-    // Nunca encima de los botones del héroe: si caen en la franja de abajo, donde va la ficha, la ficha se aparta.
-    var cta = d.querySelector('.heroe .botones'), io2 = null
-    var franja = function () {
-      if (!cta || !('IntersectionObserver' in window)) return
-      if (io2) io2.disconnect()
-      var alto = nav.offsetHeight + 22
-      io2 = new IntersectionObserver(function (es) { nav.classList.toggle('tapa', es[0].isIntersecting) }, { rootMargin: '-' + Math.max(0, window.innerHeight - alto) + 'px 0px 0px 0px' })
-      io2.observe(cta)
+    // Nunca encima de los botones del héroe (mh-web-seo A8, 5/12/2026): mientras se vea el héroe, la ficha no sale. El
+    // héroe ya dice la fecha de Navidad (plazo-heroe), así que no se pierde nada. La versión anterior observaba solo
+    // «.heroe .botones» con rootMargin y fallaba casi siempre a 390 × 844.
+    var heroe = d.querySelector('.heroe')
+    if (heroe && 'IntersectionObserver' in window) {
+      nav.classList.add('tapa')   // escondida desde el principio: sin parpadeo antes de la primera medida
+      new IntersectionObserver(function (es) { nav.classList.toggle('tapa', es[0].isIntersecting) }).observe(heroe)
     }
-    franja()
-    window.addEventListener('resize', franja)
   }
 
   // El nombre escrito viaja en el «#» del enlace: la página de la carrera lo pinta en la lámina. No se envía a nadie.
