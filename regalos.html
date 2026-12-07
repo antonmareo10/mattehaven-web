@@ -263,6 +263,7 @@ a{color:inherit}
 .rutas a{display:inline-block;padding:6px 0;text-decoration:none;border-bottom:1.5px solid #C9C1B2}
 .rutas a:hover,.rutas a:focus-visible{border-bottom-color:var(--ruta-papel);color:var(--ruta-papel)}
 .nota-rutas{margin:20px 0 0;font-size:15px;color:var(--gris-claro)}
+.cuadros-sec .nota-rutas{color:#C3C8CE}
 .quien-rej{display:grid;gap:36px}
 @media(min-width:960px){.quien-rej{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}}
 .quien-texto p{font-size:clamp(20px,1.9vw,27px);line-height:1.4;margin:0 0 18px;max-width:30em}
@@ -413,7 +414,7 @@ html.mov .mc .mc-trz use{transition-delay:var(--r,.2s)}
 .mc-punto::after{content:"";position:absolute;inset:-8px}
 .mc-tarjeta{padding:12px 14px 14px}
 .mc-tarjeta h3{font-size:21px}
-.mc-rec text{font-size:20px;letter-spacing:.02em}
+.mc-rec text{font-size:16px;letter-spacing:.01em}
 }
 html.mov .mc .mc-punto{opacity:0;transform:scale(.3);transition:opacity .45s var(--ease),transform .45s var(--ease),background-color .2s,color .2s;transition-delay:calc(1.1s + var(--i,0) * 90ms)}
 html.mov .mc.visto .mc-punto{opacity:1;transform:none}
@@ -691,7 +692,7 @@ html.mov .mc.visto .mc-p:hover .mc-punto,html.mov .mc.visto .mc-p.abierta .mc-pu
 <h2 class="cartel" data-rev>¿Conoces a alguien que corrió…</h2>
 <p class="nombres"><a href="tu-lamina/canfranc">CanfrancCanfranc</a> <i aria-hidden="true">/</i> <a href="tu-lamina/marao">Ultra Trail do Marão</a> <i aria-hidden="true">/</i> <a href="tu-lamina/acantilados">Acantilados del Norte</a> <i aria-hidden="true">/</i> <a href="tu-lamina/remences">La Remences</a> <i aria-hidden="true">/</i> <a href="tu-lamina/mijas">Maratón Sierra de Mijas</a> <i aria-hidden="true">/</i> <a href="tu-lamina/falcotrail">FalcoTrail</a> <i aria-hidden="true">/</i> <a href="tu-lamina/saomacario">São Macário Ultra Trail</a> <i aria-hidden="true">/</i> <a href="https://mattehaven.etsy.com/listing/4622376624">The Devil's Pitchfork</a> <i aria-hidden="true">/</i> <a href="tu-lamina/ancares">Ancares Cycling Marathon</a> <i aria-hidden="true">/</i> <a href="tu-lamina/fudenas">FudeNaS</a> <i aria-hidden="true">/</i> <a href="tu-lamina/ultramadeira">Ultra Madeira</a>?</p>
 <div class="regalo-rej">
-<ul class="puntos"><li>Es su trofeo. Da igual el puesto: terminó, y ese tiempo va en la pared con su nombre.</li><li>El recorrido dibujado en 3D sobre el relieve real, la lámina oficial de la carrera y su tiempo oficial, que buscamos nosotros: escribe solo su nombre.</li><li>Antes de imprimirla te mandamos la prueba: si quieres cambiar algo, tienes 24 horas. Si hay un error nuestro, te mandamos otra gratis.</li><li>¿Vas con prisa? En archivo digital la tienes en 24 horas, con una tarjeta para regalarla.</li><li>Lámina de 30 × 40 cm por 39 €, enmarcada por 69 € o en digital por 19 €, con el envío incluido. La mayoría, también en lienzo, en metal y en taza.</li></ul>
+<ul class="puntos"><li>Es su trofeo. Da igual el puesto: terminó, y ese tiempo va en la pared con su nombre.</li><li>El recorrido dibujado en 3D sobre el relieve real, con su tiempo oficial, que buscamos nosotros: escribe solo su nombre.</li><li>Antes de imprimirla te mandamos la prueba: si quieres cambiar algo, tienes 24 horas. Si hay un error nuestro, te mandamos otra gratis.</li><li>¿Vas con prisa? En archivo digital la tienes en 24 horas, con una tarjeta para regalarla.</li><li>Lámina de 30 × 40 cm por 39 €, enmarcada por 69 € o en digital por 19 €, con el envío incluido. La mayoría, también en lienzo, en metal y en taza.</li></ul>
 <div class="botones"><a class="boton lleno iman" href="#carreras">Elegir su carrera<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div>
 </div></section>
@@ -744,7 +745,7 @@ html.mov .mc.visto .mc-p:hover .mc-punto,html.mov .mc.visto .mc-p.abierta .mc-pu
 <a class="navidad" id="navidad" href="#carreras" data-navidad="2026-12-10" data-txt="{&quot;antes&quot;:{&quot;et&quot;:&quot;Navidad&quot;,&quot;uno&quot;:&quot;Queda 1 día&quot;,&quot;varios&quot;:&quot;Quedan § días&quot;,&quot;plazo&quot;:&quot;Para Navidad, hasta el 10/12&quot;},&quot;hoy&quot;:{&quot;et&quot;:&quot;Navidad&quot;,&quot;dias&quot;:&quot;Último día&quot;,&quot;plazo&quot;:&quot;Pídela hoy y llega para Navidad&quot;},&quot;despues&quot;:{&quot;et&quot;:&quot;¿Vas con prisa?&quot;,&quot;dias&quot;:&quot;En digital, en 24 h&quot;,&quot;plazo&quot;:&quot;Con una tarjeta para regalarla&quot;}}" aria-label="Navidad · Quedan 3 días · Para Navidad, hasta el 10/12"><span class="punto" aria-hidden="true"></span><span class="et">Navidad</span><span class="dias">Quedan 3 días</span><span class="plazo">Para Navidad, hasta el 10/12</span></a>
 <footer class="pie"><div class="caja">
 <span>Diseñada en Madrid por Antonio, amante de la montaña, de las carreras y del campo · cada lámina, revisada a mano · envíos a Europa, Reino Unido y Norteamérica</span>
-<nav aria-label="Pie"><a href="regalos">Regalos</a><a href="organizadores#pide">¿Organizas una carrera?</a><a href="about.html" hreflang="en">About</a><a href="envios">Envíos, garantía y devoluciones</a><a href="privacidad">Privacidad</a><a href="aviso-legal">Aviso legal</a><a href="https://mattehaven.etsy.com">Tienda en Etsy</a></nav>
+<nav aria-label="Pie"><a href="regalos">Regalos</a><a href="organizadores#pide">¿Organizas una carrera?</a><a href="about.html" hreflang="en">Quién las hace (en inglés)</a><a href="envios">Envíos, garantía y devoluciones</a><a href="privacidad">Privacidad</a><a href="aviso-legal">Aviso legal</a><a href="https://mattehaven.etsy.com">Tienda en Etsy</a></nav>
 </div></footer>
 </body>
 </html>
