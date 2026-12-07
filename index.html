@@ -190,6 +190,8 @@ a{color:inherit}
 .fmt-cal-txt .fmt-txt{font-size:17px;max-width:30em}
 .fmt-plazo{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ruta-papel)}
 .fmt-cal-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.fmt-cal-ed li:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:600px){.fmt-cal-ed{grid-template-columns:repeat(3,minmax(0,1fr))}.fmt-cal-ed li:last-child:nth-child(odd){grid-column:auto}}
 @media(min-width:720px){.fmt-cal-ed{gap:28px}}
 .fmt-cal-ed li{display:flex;flex-direction:column;min-width:0}
 .fmt-cal-ed .fmt-fig{aspect-ratio:1/1}
@@ -609,7 +611,7 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <span class="mano">all year round</span>
 <h3 class="cartel">2027 wall calendar</h3>
 <p class="fmt-precio">€32 <small>two for €55, in one parcel</small></p>
-<p class="fmt-txt">Twelve months, twelve maps in 3D drawn from real elevation data. A3 (29.7 × 42 cm), 250 gsm silk paper and wire binding with a hook. It has no name on it, and delivery is included.</p>
+<p class="fmt-txt">Twelve months on A3 (29.7 × 42 cm), 250 gsm silk paper and wire binding with a hook. Three editions: two of maps in 3D drawn from real elevation data and one of tiny people in thick paint style. It has no name on it, and delivery is included.</p>
 <p class="fmt-plazo" data-hasta="2026-12-10">Order it by 10 December to have it for Christmas.</p>
 </div>
 <ul class="fmt-cal-ed">
@@ -619,6 +621,9 @@ x.addEventListener('click',function(){d.hidden=true;baja();try{localStorage.setI
 <li><figure class="fmt-fig"><img src="assets/formatos/cal-puertos-400.webp" srcset="assets/formatos/cal-puertos-400.webp 400w, assets/formatos/cal-puertos-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="2027 cycling wall calendar Twelve Climbs in 3D hanging above a desk" width="800" height="800" loading="lazy" decoding="async"></figure>
 <h4>Twelve Climbs</h4><p class="fmt-txt">Cycling: the Tourmalet, Ventoux, the Angliru, the Stelvio, Alpe d’Huez and more.</p>
 <a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4624273438" aria-label="Twelve Climbs · 2027 wall calendar · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><figure class="fmt-fig"><img src="assets/formatos/cal-arte-400.webp" srcset="assets/formatos/cal-arte-400.webp 400w, assets/formatos/cal-arte-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="2027 wall calendar Twelve Tiny Scenes, tiny people in thick paint style, hanging above a desk" width="800" height="800" loading="lazy" decoding="async"></figure>
+<h4>Twelve Tiny Scenes</h4><p class="fmt-txt">Tiny people in thick paint style: the pool, skiing, golf, the beach, sailing and more.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4634337281" aria-label="Twelve Tiny Scenes · 2027 wall calendar · See it on Etsy">See it on Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
 </ul>
 </div>
 <p class="fmt-nota">Canvas and metal are available for almost every race and the mug for most of them: each listing shows its own. For The Devil’s Pitchfork the framed print is €79. The room, mug and calendar photos are digital mockups; the design on each one is the real print file.</p>

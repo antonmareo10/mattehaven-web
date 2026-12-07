@@ -189,6 +189,8 @@ a{color:inherit}
 .fmt-cal-txt .fmt-txt{font-size:17px;max-width:30em}
 .fmt-plazo{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ruta-papel)}
 .fmt-cal-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.fmt-cal-ed li:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:600px){.fmt-cal-ed{grid-template-columns:repeat(3,minmax(0,1fr))}.fmt-cal-ed li:last-child:nth-child(odd){grid-column:auto}}
 @media(min-width:720px){.fmt-cal-ed{gap:28px}}
 .fmt-cal-ed li{display:flex;flex-direction:column;min-width:0}
 .fmt-cal-ed .fmt-fig{aspect-ratio:1/1}
@@ -601,7 +603,7 @@ html.mov .mc.visto .mc-p:hover .mc-punto,html.mov .mc.visto .mc-p.abierta .mc-pu
 <span class="mano">para todo el año</span>
 <h3 class="cartel">Calendario de pared 2027</h3>
 <p class="fmt-precio">32 € <small>dos por 55 €, en un solo paquete</small></p>
-<p class="fmt-txt">Doce meses y doce mapas en 3D, con datos reales de elevación. A3 (29,7 × 42 cm), papel satinado de 250 g y espiral con gancho. No lleva nombre, los meses y los días van en inglés y el envío está incluido.</p>
+<p class="fmt-txt">Doce meses en A3 (29,7 × 42 cm), papel satinado de 250 g y espiral con gancho. Tres ediciones: dos de mapas en 3D con datos reales de elevación y una de gente diminuta en estilo pintura gruesa. No lleva nombre, los meses y los días van en inglés y el envío está incluido.</p>
 <p class="fmt-plazo" data-hasta="2026-12-10">Pídelo antes del 10 de diciembre para tenerlo en Navidad.</p>
 </div>
 <ul class="fmt-cal-ed">
@@ -611,6 +613,9 @@ html.mov .mc.visto .mc-p:hover .mc-punto,html.mov .mc.visto .mc-p.abierta .mc-pu
 <li><figure class="fmt-fig"><img src="assets/formatos/cal-puertos-400.webp" srcset="assets/formatos/cal-puertos-400.webp 400w, assets/formatos/cal-puertos-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="Calendario de pared 2027 Twelve Climbs, de puertos de ciclismo en 3D, colgado sobre una mesa" width="800" height="800" loading="lazy" decoding="async"></figure>
 <h4>Twelve Climbs</h4><p class="fmt-txt">Puertos de ciclismo: el Tourmalet, el Ventoux, el Angliru, el Stelvio, Alpe d’Huez y más.</p>
 <a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4624273438" aria-label="Twelve Climbs · Calendario de pared 2027 · Ver en Etsy">Ver en Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><figure class="fmt-fig"><img src="assets/formatos/cal-arte-400.webp" srcset="assets/formatos/cal-arte-400.webp 400w, assets/formatos/cal-arte-800.webp 800w" sizes="(min-width: 1120px) 330px, (min-width: 960px) 26vw, 44vw" alt="Calendario de pared 2027 Twelve Tiny Scenes, de gente diminuta en estilo pintura gruesa, colgado sobre una mesa" width="800" height="800" loading="lazy" decoding="async"></figure>
+<h4>Twelve Tiny Scenes</h4><p class="fmt-txt">Gente diminuta en estilo pintura gruesa: la piscina, el esquí, el golf, la playa, la vela y más.</p>
+<a class="fmt-etsy" href="https://mattehaven.etsy.com/listing/4634337281" aria-label="Twelve Tiny Scenes · Calendario de pared 2027 · Ver en Etsy">Ver en Etsy<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
 </ul>
 </div>
 <p class="fmt-nota">El lienzo y el metal están en casi todas las carreras y la taza, en la mayoría: cada anuncio dice los suyos. En The Devil’s Pitchfork la enmarcada cuesta 79 €. Las fotos de la habitación, de la taza y de los calendarios son montajes digitales; el diseño de cada una es el archivo real que se imprime.</p>
