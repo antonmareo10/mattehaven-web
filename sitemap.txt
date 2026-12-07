@@ -65,8 +65,10 @@ https://mattehaven.com/arte/sombrillas
 https://mattehaven.com/arte/salida
 https://mattehaven.com/arte/escalada
 https://mattehaven.com/arte/sendero
+https://mattehaven.com/arte/cima
 https://mattehaven.com/arte/brazada
 https://mattehaven.com/arte/saque
 https://mattehaven.com/arte/flotar
 https://mattehaven.com/arte/remate
 https://mattehaven.com/arte/puerto
+https://mattehaven.com/arte/acampada
