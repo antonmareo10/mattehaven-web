@@ -54,7 +54,7 @@ input:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px color-m
 .vista-sec .en3d:hover,.vista-sec .en3d:focus-visible{background:var(--acento)}
 .aviso{min-height:1.4em;font-size:14px;color:var(--tinta);margin:10px 0 0}
 .taza{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-top:20px;padding:12px;background:#fff;border-radius:8px}
-.taza img{width:96px;height:96px;object-fit:cover;border-radius:6px;display:block}.taza p{margin:0;font-size:14px}
+.taza img{width:96px;height:96px;object-fit:cover;border-radius:6px;display:block}.real{margin:20px 0 0}.real img{width:100%;height:auto;border-radius:8px;display:block}.real figcaption{font-size:13px;color:#5A5F64;margin-top:6px}.taza p{margin:0;font-size:14px}
 .nota{font-size:13px;color:var(--suave);margin-top:18px}
 .migas{max-width:1100px;margin:0 auto;padding:14px 16px 0;font-size:14px;color:var(--suave)}.migas a{color:var(--tinta)}
 .mas{max-width:1100px;margin:0 auto;padding:0 16px 28px}.mas h2{font-size:20px;line-height:1.2;margin:22px 0 8px}
@@ -118,7 +118,7 @@ footer .org{display:inline-block;margin-top:10px;padding:6px 2px;font-size:14px;
 <div id="ctiempo"><label for="tiempo" id="ltiempo">Tempo</label><input id="tiempo" inputmode="text" maxlength="20" placeholder="18:42:07" aria-describedby="regalo"></div>
 </div>
 <label class="check"><input type="checkbox" id="sinnombre"> Quero-o sem nome nem tempo</label>
-<p class="regalo" id="regalo">É uma prenda? Não importa a posição: terminou, e esse tempo vai para a parede com o nome. Se não sabes o tempo, escreve só o nome: procuramos nós na classificação oficial. Ao pagar na Etsy, marca que é uma prenda e põe a morada de quem a recebe: dentro da encomenda não vai nenhum preço.</p>
+<p class="regalo" id="regalo">É uma prenda? Não importa a posição: terminou, e esse tempo vai para a parede com o nome. Se não sabes o tempo, escreve só o nome: procuramos nós na classificação oficial. Ao pagar na Etsy, marca que é uma prenda e põe a morada de quem a recebe: dentro da encomenda não vai nenhum preço. A prova enviamos-ta a ti, por mensagem na Etsy: quem a recebe não fica a saber. Se em 24 horas não nos pedires nenhuma alteração, imprimimo-la tal como está para chegar a tempo.</p>
 </div>
 <div id="resto">
 <fieldset class="formatos" id="formatos"><legend>Formato</legend><div class="opcion"><label class="op"><input type="radio" name="formato" value="0"><span class="txt"><b>Tela</b><small>30 × 40 cm · pronta a pendurar</small></span><span class="pr" data-precio="79"><s hidden></s><b>79 €</b></span></label></div><div class="opcion principal activa"><label class="op"><input type="radio" name="formato" value="1" checked><span class="txt"><b>Emoldurado · pronto a pendurar</b><small id="submarco">30 × 40 cm · moldura de madeira natural</small></span><span class="pr" data-precio="69"><s hidden></s><b>69 €</b></span></label><div class="colores" role="group" aria-label="Cor da moldura"><button type="button" data-c="madera" aria-pressed="true" aria-label="Madeira natural" title="Madeira natural" style="--m:#D4B288"></button><button type="button" data-c="negro" aria-pressed="false" aria-label="Preto" title="Preto" style="--m:#18181A"></button><button type="button" data-c="blanco" aria-pressed="false" aria-label="Branco" title="Branco" style="--m:#EEECE7"></button><button type="button" data-c="oscura" aria-pressed="false" aria-label="Madeira escura" title="Madeira escura" style="--m:#563C2A"></button><span id="nombrecolor">Madeira natural</span></div><p class="beneficio">Chega montado e pronto a pendurar, com acrílico. É só oferecer.</p></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="2"><span class="txt"><b>Só o póster</b><small>30 × 40 cm · papel mate</small></span><span class="pr" data-precio="39"><s hidden></s><b>39 €</b></span></label></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="3"><span class="txt"><b>Digital</b><small>Ficheiro JPG e PDF em 24 horas</small></span><span class="pr" data-precio="19"><s hidden></s><b>19 €</b></span></label></div></fieldset>
@@ -131,6 +131,7 @@ footer .org{display:inline-block;margin-top:10px;padding:6px 2px;font-size:14px;
 <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
 <button class="enlace" id="descargar" type="button">Guardar o meu póster</button>
 
+<figure class="real"><img src="img/real-ejemplo.jpg" alt="Lâmina da Maratón 45K de Canfranc impressa, segura com a mão" loading="lazy" width="640" height="800"><figcaption>Foto real de uma lâmina impressa, sem moldura: a da Maratón 45K de Canfranc. A tua chega igual, com a tua prova. O nome e o tempo são de exemplo.</figcaption></figure>
 <p class="nota">Pré-visualização. Cada póster é revisto à mão antes de ser impresso. Também em metal (30 × 40 cm, 89 €) e em pack de clube, o digital de 5, 10 ou 25 atletas da mesma distância (69, 119 ou 249 €), no mesmo anúncio.</p>
 </div>
 </main>

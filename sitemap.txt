@@ -30,6 +30,7 @@ https://mattehaven.com/tu-lamina/alta-via-1
 https://mattehaven.com/tu-lamina/angliru
 https://mattehaven.com/tu-lamina/annapurna
 https://mattehaven.com/tu-lamina/appalachian
+https://mattehaven.com/tu-lamina/aubisque
 https://mattehaven.com/tu-lamina/ben-nevis
 https://mattehaven.com/tu-lamina/c2c
 https://mattehaven.com/tu-lamina/camino
@@ -41,6 +42,7 @@ https://mattehaven.com/tu-lamina/galibier
 https://mattehaven.com/tu-lamina/grandcanyon
 https://mattehaven.com/tu-lamina/haute-route
 https://mattehaven.com/tu-lamina/inca
+https://mattehaven.com/tu-lamina/izoard
 https://mattehaven.com/tu-lamina/jmt
 https://mattehaven.com/tu-lamina/kilimanjaro
 https://mattehaven.com/tu-lamina/kungsleden
@@ -66,6 +68,8 @@ https://mattehaven.com/3d/marao-utme
 https://mattehaven.com/3d/mijas-media
 https://mattehaven.com/3d/remences
 https://mattehaven.com/3d/rocacorba
+https://mattehaven.com/3d/route
+https://mattehaven.com/3d/ruta
 https://mattehaven.com/3d/sacalobra
 https://mattehaven.com/3d/saomacario
 https://mattehaven.com/3d/teide
