@@ -12,6 +12,9 @@
 <meta property="og:type" content="product"><meta property="product:price:amount" content="79.00"><meta property="product:price:currency" content="EUR"><meta property="og:site_name" content="MatteHaven"><meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mattehaven.com/tu-lamina/ventoux">
+<link rel="alternate" hreflang="en" href="https://mattehaven.com/tu-lamina/ventoux">
+<link rel="alternate" hreflang="es" href="https://mattehaven.com/tu-lamina/ventoux-es">
+<link rel="alternate" hreflang="x-default" href="https://mattehaven.com/tu-lamina/ventoux">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Personalised Mont Ventoux print","sku":"mattehaven-ventoux","image":["https://mattehaven.com/tu-lamina/img/ventoux.jpg"],"description":"A personalised Mont Ventoux cycling print: the climb in 3D over the real relief, with your name and your time. A gift for anyone who rode it. From €39, shipping included.","brand":{"@type":"Brand","name":"MatteHaven"},"offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://mattehaven.etsy.com/listing/4635162079"}}</script>
@@ -98,7 +101,7 @@ footer a{color:inherit}
 </style>
 </head>
 <body data-tipo="puerto" data-nombre="Mont Ventoux">
-<nav class="migas" aria-label="Breadcrumb"><a href="../">MatteHaven</a> › <span aria-current="page">Mont Ventoux</span></nav>
+<nav class="migas" aria-label="Breadcrumb"><a href="../">MatteHaven</a> › <span aria-current="page">Mont Ventoux</span> · <a href="ventoux-es" hreflang="es" lang="es">En español</a></nav>
 <main>
 <section class="vista-sec">
 <figure class="vista" id="vista" data-f="marco" data-c="madera"><div class="cuadro"><canvas id="lienzo" width="1200" height="1600" role="img" aria-label="Your Mont Ventoux print"></canvas></div><figcaption id="pie-vista">Framed in natural wood · 30 × 40 cm</figcaption></figure>
@@ -153,7 +156,7 @@ function caja(t){if(t!==t.toUpperCase())return t;return t.toLowerCase().split(/(
 function cargar(i){if(imgs[i])return imgs[i];const base='img/'+D.productos[i].slug;imgs[i]=new Promise((ok,mal)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{im.onerror=mal;im.src=base+'.jpg'};im.src=base+'.webp'});return imgs[i]}
 // Lo que se imprime: el nombre y, debajo, la fecha (en Kilimanjaro y Everest con «Summit · » o «Base Camp · » delante).
 function textos(){const p=D.productos[actual],n=nombre.value.trim(),f=fechas.value.trim();
-  return {nom:n?caja(n):'Your Name',det:(f?p.prefijo+caja(f):p.prefijo+p.ejemplo),tiempo:!p.prefijo&&/^\d{1,2}:\d{2}(:\d{2})?$/.test(f||p.ejemplo)}}
+  return {nom:n?caja(n):"Your Name",det:(f?p.prefijo+caja(f):p.prefijo+p.ejemplo),tiempo:!p.prefijo&&/^\d{1,2}:\d{2}(:\d{2})?$/.test(f||p.ejemplo)}}
 // Sin ligaduras (fi, ff, ft…): el motor dibuja letra a letra; un separador invisible (U+200C) tras la «f» las evita
 // en el navegador sin quitar el kerning del par (medido: sin él, «Griffiths» sale un 13 % de em más estrecho que impreso).
 function sinLig(t){return t.replace(/f(?=[fijlt])/g,'f\u200C')}
@@ -180,9 +183,9 @@ async function dibujar(){
 // El texto para la casilla de personalización de Etsy, como lo pide el anuncio: «Name — dates».
 function personalizacion(){return [nombre.value.trim(),fechas.value.trim()].filter(Boolean).join(' — ')}
 async function copiar(){const t=personalizacion();aviso.classList.remove('error');
-  if(!t){aviso.textContent='Type your name first.';aviso.classList.add('error');nombre.focus();return false}
-  try{await navigator.clipboard.writeText(t);aviso.textContent='Copied: «'+t+'». Paste it into the personalisation box on Etsy.'}
-  catch(e){aviso.textContent='Write this in the personalisation box on Etsy: «'+t+'»'}
+  if(!t){aviso.textContent="Type your name first.";aviso.classList.add('error');nombre.focus();return false}
+  try{await navigator.clipboard.writeText(t);aviso.textContent="Copied: «"+t+"». Paste it into the personalisation box on Etsy."}
+  catch(e){aviso.textContent="Write this in the personalisation box on Etsy: «"+t+'»'}
   return true}
 // Enlace personal: ?name=Laura%20Gil&dates=4–14%20July%202026&route=<ruta> abre la página con esa lámina. La dirección
 // se actualiza al escribir, así que «Share» manda la lámina de quien comparte y no la de muestra.
@@ -227,7 +230,7 @@ function iniciarFormatos(D, alCambiar) {
   pintar()
   return { actual }
 }
-function guia(){const g=document.getElementById('guia'),a=FMT&&FMT.actual();if(g&&a)escribirGuia(g,D.txtF,[D.productos[actual].opcion,a.etsy],TACTIL?'':'Etsy opens in a new tab.')}
+function guia(){const g=document.getElementById('guia'),a=FMT&&FMT.actual();if(g&&a)escribirGuia(g,D.txtF,[D.productos[actual].opcion,a.etsy],TACTIL?'':"Etsy opens in a new tab.")}
 function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.value.trim();if(n)q.set('name',n);if(f)q.set('dates',f);if(D.productos.length>1&&(n||f||actual))q.set('route',D.productos[actual].slug);const s=q.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
 {const Q=new URLSearchParams(location.search),qn=Q.get('name'),qf=Q.get('dates'),qr=(Q.get('route')||'').toLowerCase();
   if(qn)nombre.value=qn.slice(0,56);if(qf)fechas.value=qf.slice(0,40);
@@ -244,9 +247,9 @@ PEDIR.addEventListener('click',(e)=>{const c=personalizacion()?copiar():Promise.
 document.getElementById('copiar').addEventListener('click',copiar);
 document.getElementById('compartir').addEventListener('click',async()=>{
   const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));
-  const fichero=new File([blob],'my-print.jpg',{type:'image/jpeg'});
+  const fichero=new File([blob],"my-print.jpg",{type:'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[fichero]})){await navigator.share({files:[fichero],url:location.href});return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-print.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="my-print.jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
 // Primero las dos fuentes de la lámina: sin ellas el nombre saldría con otra letra y otro ancho.
 (document.fonts?Promise.all([document.fonts.load("40px 'MH Serif'"),document.fonts.load("600 40px 'MH Sans'")]).catch(()=>{}):Promise.resolve()).then(dibujar);
