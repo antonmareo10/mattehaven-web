@@ -118,6 +118,7 @@ footer a{color:inherit}
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4617854057" rel="noopener" data-evento="clic-etsy-tmb">Order yours on Etsy</a>
 <p class="ayuda guia" id="guia"></p>
 <p class="plazo" id="plazo" hidden>For Christmas: Spain, Portugal, France, Italy, Germany and the UK, order by 10 December; US, by 8 December; other countries, as soon as you can (<a href="../shipping.html">delivery details</a>).</p>
+<p class="plazo" id="regalo" hidden>Gifts: the arrival date that counts is the one Etsy shows you at checkout. If it is a gift and it arrives after the day, we send you a free printable card with your print on it, to give on the day.</p>
 <div class="dos"><button class="btn otro" id="copiar" type="button">Copy my text</button><button class="btn otro" id="compartir" type="button">Share</button></div>
 <p class="aviso" id="aviso" role="status"></p>
 <p class="nota">This is a preview of the real print file. We draw yours and check it by hand before it goes to print. 30 × 40 cm is about 12 × 16 in.</p>
@@ -233,7 +234,7 @@ function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.v
   if(qr){const i=D.productos.findIndex(p=>p.slug===qr);if(i>=0)elegir(i)}}
 for(const c of [nombre,fechas])c.addEventListener('input',()=>{aviso.textContent='';aviso.classList.remove('error');enlace();dibujar()});
 document.querySelectorAll('.rutas button').forEach(b=>b.addEventListener('click',()=>{elegir(+b.dataset.i);enlace();dibujar()}));
-{const h=new Date(),k=h.getMonth()*100+h.getDate();if(k>=900&&k<=1110)document.getElementById('plazo').hidden=false}
+{const h=new Date(),k=h.getMonth()*100+h.getDate();document.getElementById(k>=900&&k<=1110?'plazo':'regalo').hidden=false}
 // Al ir a Etsy se copia el texto si lo hay (sin estorbar la navegación si no lo hay). 28/11/2026 (plan n.º 21): en el
 // móvil, Etsy en esta misma pestaña (con «Back» vuelve su lámina: va en la dirección), esperando a que se copie como mucho
 // 0,7 s; en el ordenador, otra pestaña, con su flecha y dicho debajo.
