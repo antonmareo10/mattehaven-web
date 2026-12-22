@@ -6,6 +6,24 @@
 <title>Privacidad · MatteHaven</title>
 <meta name="description" content="Cómo trata MatteHaven tus datos: quién es el responsable, qué usamos y para qué, cuánto tiempo, quién más los ve y tus derechos. Sin cookies.">
 <link rel="canonical" href="https://mattehaven.com/privacidad">
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
 <link rel="alternate" hreflang="en" href="https://mattehaven.com/privacy.html">
 <link rel="alternate" hreflang="es" href="https://mattehaven.com/privacidad">
 <link rel="alternate" hreflang="x-default" href="https://mattehaven.com/privacy.html">
@@ -140,12 +158,12 @@ footer.pie nav a{color:var(--suave)}
 <h3>Tu visita a esta web</h3>
 <ul>
 <li>Qué datos: tu dirección IP, que recibe cualquier web para enviarte sus páginas</li>
-<li>Para qué: enseñarte las páginas y proteger la web; la recibe GitHub, que aloja la web</li>
+<li>Para qué: enseñarte las páginas y proteger la web; la recibe GitHub, que aloja la web, y GoatCounter, que cuenta las visitas, la recibe sin guardarla</li>
 <li>Base jurídica: interés legítimo (art. 6.1.f)</li>
 <li>Cuánto tiempo los conservamos: nosotros no la guardamos; GitHub guarda sus registros según su política de privacidad</li>
 </ul>
 <h2>3. Cookies y vistas previas</h2>
-<p>Esta web no usa cookies, ni analítica, ni publicidad. Lo único que guarda en tu navegador (localStorage) es, en la portada, que has cerrado el aviso de idioma: una preferencia técnica que no necesita consentimiento. Las fuentes se sirven desde nuestro propio dominio.</p>
+<p>Esta web no usa cookies ni publicidad. Contamos las visitas con GoatCounter, que no usa cookies y solo guarda totales (cuánta gente vio cada página y desde qué web llegó), no tu dirección IP. Lo único que guarda en tu navegador (localStorage) es, en la portada, que has cerrado el aviso de idioma: una preferencia técnica que no necesita consentimiento. Las fuentes se sirven desde nuestro propio dominio.</p>
 <p>Las páginas «Mira la tuya» dibujan la vista previa en tu navegador: lo que escribes no se envía a nadie. Si compartes el enlace de tu vista previa, el nombre y el tiempo van dentro de ese enlace y, en las páginas de rutas (puertos, el Camino y otras rutas), también llegan a GitHub cuando alguien lo abre.</p>
 <p>El visor GPX 3D gratis (/3d/ruta y /3d/route) lee tu archivo GPX dentro de tu navegador: ni el archivo ni tu ruta se nos envían a nosotros ni a nadie. Para dibujar el relieve, tu navegador descarga teselas públicas de altitud de Amazon Web Services (el conjunto abierto «Terrain Tiles»); como cualquier petición web, eso le dice a Amazon tu dirección IP y qué cuadros del mapa se están viendo, pero no tu archivo, ni tu nombre ni tu ruta.</p>
 <h2>4. Quién más ve tus datos</h2>
@@ -162,7 +180,7 @@ footer.pie nav a{color:var(--suave)}
 <p>GitHub y Cloudflare son empresas de EE. UU. Esas transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea. Si vives fuera de la UE (por ejemplo, en el Reino Unido, EE. UU. o Canadá), tu pedido suele imprimirse en tu país, y la imprenta de allí recibe tus datos de entrega para hacerlo y enviarlo.</p>
 <h2>6. Tus derechos</h2>
 <p>Puedes pedir ver, corregir o borrar tus datos, oponerte a su uso o limitarlo, o llevártelos, escribiendo a <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a> o por nuestra <a href="https://mattehaven.etsy.com">tienda de Etsy</a>. Te contestamos en un mes como máximo. Si no estás de acuerdo con la respuesta, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a> o ante la autoridad de tu país (en el Reino Unido, el ICO).</p>
-<p>Última actualización: 17 de diciembre de 2026.</p>
+<p>Última actualización: 22 de diciembre de 2026.</p>
 </div></main>
 <footer class="pie"><div class="envoltura">
 <span>Diseñada en Madrid por Antonio, amante de la montaña, de las carreras y del campo · cada lámina, revisada a mano · envíos a Europa, Reino Unido y Norteamérica</span>
