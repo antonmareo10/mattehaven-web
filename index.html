@@ -85,7 +85,7 @@ a{color:inherit}
 .heroe-rej{display:grid;gap:26px;position:relative;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "lamina" "cuerpo"}
 .heroe-titulo{grid-area:titulo}.heroe-lamina{grid-area:lamina}.heroe-cuerpo{grid-area:cuerpo;display:flex;flex-direction:column}
 @media(min-width:960px){.heroe-rej{grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);grid-template-areas:"titulo lamina" "cuerpo lamina";grid-template-rows:auto 1fr;column-gap:32px;row-gap:0;align-items:start}.heroe-lamina{align-self:center}}
-@media(max-width:959px){.precio-heroe{order:1}.plazo-heroe{order:2}.heroe-form{order:2}.heroe-cuerpo .entrada{order:3}.promos{order:4}.heroe .heroe-lamina figcaption{display:none}}
+@media(max-width:959px){.precio-heroe{order:1}.heroe-form{order:2;margin:10px 0 18px}.plazo-heroe{order:3}.heroe-cuerpo .entrada{order:4}.promos{order:5}.heroe .heroe-lamina figcaption{display:none}}
 .heroe-traza{position:absolute;z-index:-1;left:50%;top:47%;width:178%;transform:translate(-50%,-50%);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 98%);mask-image:radial-gradient(closest-side,#000 64%,transparent 98%)}
 .heroe-traza svg{width:100%;height:auto;opacity:.8}
 @media(max-width:959px){.heroe-traza{width:150%}.heroe-traza svg{opacity:.6}}

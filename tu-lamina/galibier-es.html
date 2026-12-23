@@ -116,10 +116,17 @@ footer a{color:inherit}
 .vista-sec .en3d{display:flex;width:max-content;align-items:center;gap:8px;margin:14px auto 0;padding:10px 18px;border-radius:999px;background:var(--tinta);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .vista-sec .en3d span{font-size:18px;line-height:1}
 .vista-sec .en3d:hover,.vista-sec .en3d:focus-visible{background:var(--acento)}.resumen+.btn{margin-top:12px}
+/* 23/12/2026 (auditoría de conversión, cambios 1 y 3): confianza bajo el botón y barra fija del móvil, como en las
+   páginas de carreras (vista-previa.mjs). En el móvil el botón quedaba a 1,7 pantallas. */
+.confianza{font-size:14px;color:#3F4347;margin:10px 0 0;text-align:center}.confianza a{color:inherit}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--papel);box-shadow:0 -1px 0 rgba(35,39,43,.12),0 -6px 18px rgba(35,39,43,.08)}
+.barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
+@media(min-width:900px){.barra{display:none!important}}
+@media(max-width:899px){footer{padding-bottom:96px}}
 </style>
 </head>
 <body data-tipo="puerto" data-nombre="Col du Galibier" data-idioma="es">
-<nav class="migas" aria-label="Migas de pan"><a href="../">MatteHaven</a> › <span aria-current="page">Col du Galibier</span> · <a href="galibier" hreflang="en" lang="en">In English</a></nav>
+<nav class="migas" aria-label="Migas de pan"><a href="../">MatteHaven</a> › <span aria-current="page">Col du Galibier</span> · <a href="galibier" hreflang="en" lang="en" onclick="try{localStorage.setItem('mh-idioma','en')}catch(e){}">In English</a></nav>
 <main>
 <section class="vista-sec">
 <figure class="vista" id="vista" data-f="marco" data-c="madera"><div class="cuadro"><canvas id="lienzo" width="1200" height="1600" role="img" aria-label="Tu lámina del Col du Galibier"></canvas></div><figcaption id="pie-vista">Enmarcada en madera natural · 30 × 40 cm</figcaption></figure>
@@ -138,6 +145,7 @@ footer a{color:inherit}
 <p class="resumen" id="resumen"></p>
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4635166770" rel="noopener" data-evento="clic-etsy-galibier-es">Pídela en Etsy</a>
 <p class="ayuda guia" id="guia"></p>
+<p class="confianza">Te mandamos la prueba antes de imprimirla · Si llega dañada o con un error nuestro, otra gratis · Pagas en Etsy, con su <a href="https://www.etsy.com/es/etsy-purchase-protection" rel="noopener">Protección de compras</a></p>
 <p class="plazo" id="plazo" hidden>Para Navidad: España, Portugal, Francia, Italia, Alemania y Reino Unido, pídela antes del 10 de diciembre; EE. UU., antes del 8 de diciembre; otros países, cuanto antes (<a href="../envios.html">plazos de entrega</a>).</p>
 <p class="plazo" id="regalo" hidden>Regalos y Reyes: la fecha de llegada que vale es la que te enseña Etsy al pagar. Si es un regalo y llega después del día, te mandamos gratis una tarjeta con tu lámina para imprimir y regalarla ese día.</p>
 <div class="dos"><button class="btn otro" id="copiar" type="button">Copiar mi texto</button><button class="btn otro" id="compartir" type="button">Compartir</button></div>
@@ -155,6 +163,7 @@ footer a{color:inherit}
 <h3>Mapas de esquí</h3><ul class="otras"><li><a href="esqui-tena-es">Valle de Tena</a></li><li><a href="esqui-rousses">Grandes Rousses</a></li></ul>
 <p class="fin"><a href="./">Todas las láminas: carreras, rutas y puertos</a> · <a href="../regalos">Ideas de regalo para ciclistas y corredores</a></p>
 </section>
+<div class="barra" id="barra" hidden><span id="barratxt">Enmarcada</span><a class="btn pedir" id="pedir2" href="https://mattehaven.etsy.com/listing/4635166770" rel="noopener" data-evento="clic-etsy-galibier-es-barra">Pídela en Etsy</a></div>
 <footer>Relieve 3D con datos reales de elevación · revisada a mano · Imagen de satélite: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0 · © OpenStreetMap contributors · Un diseño independiente, sin relación con ningún parque, estación de esquí, carrera o evento de esta página ni respaldado por ellos · <a href="https://mattehaven.etsy.com">MatteHaven</a> · <a href="../envios.html">Envíos, garantía y devoluciones</a> · <a href="../privacidad">Privacidad</a> · <a href="../aviso-legal">Aviso legal</a></footer>
 <script>
 const D={"productos":[{"slug":"galibier","etiqueta":"Col du Galibier","opcion":null,"w":1200,"h":1600,"prefijo":"","ejemplo":"1:31:05","grande":true}],"etsy":"https://mattehaven.etsy.com/listing/4635166770","color":"#B23A22","rebaja":null,"formatos":[{"id":"grande","etsy":"Black frame · 60 × 80 cm","precio":149,"label":"Grande enmarcada","sub":"60 × 80 cm · marco negro","corto":"Grande enmarcada, 60 × 80 cm","pie":"Grande enmarcada · 60 × 80 cm · marco negro","barra":"Grande 60 × 80"},{"id":"lienzo","etsy":"Canvas · 60 × 80 cm","precio":139,"label":"Lienzo","sub":"60 × 80 cm","corto":"Lienzo de 60 × 80 cm","pie":"Lienzo · 60 × 80 cm","barra":"Lienzo"},{"id":"marco","etsy":"Wood frame","precio":79,"marcos":[{"color":"madera","etsy":"Wood frame","precio":79,"nombre":"Madera natural","sub":"30 × 40 cm · marco de madera natural","corto":"Enmarcada en madera natural","pie":"Enmarcada en madera natural · 30 × 40 cm"},{"color":"negro","etsy":"Black frame","precio":79,"nombre":"Negro","sub":"30 × 40 cm · marco negro","corto":"Enmarcada en negro","pie":"Enmarcada en negro · 30 × 40 cm"},{"color":"blanco","etsy":"White frame","precio":79,"nombre":"Blanco","sub":"30 × 40 cm · marco blanco","corto":"Enmarcada en blanco","pie":"Enmarcada en blanco · 30 × 40 cm"},{"color":"oscura","etsy":"Dark wood frame","precio":79,"nombre":"Madera oscura","sub":"30 × 40 cm · marco de madera oscura","corto":"Enmarcada en madera oscura","pie":"Enmarcada en madera oscura · 30 × 40 cm"}],"label":"Enmarcada · lista para colgar","barra":"Enmarcada","sub":"30 × 40 cm · marco de madera natural","corto":"Enmarcada en madera natural","pie":"Enmarcada en madera natural · 30 × 40 cm"},{"id":"lamina","etsy":"No frame (print only)","precio":39,"label":"Solo la lámina","sub":"30 × 40 cm · papel mate","corto":"Solo la lámina, 30 × 40 cm","pie":"Solo la lámina · 30 × 40 cm · papel mate","barra":"Lámina"}],"txtF":{"envio":"envío incluido","entrega":"por mensaje de Etsy en 24 horas","antes":"(antes §)","elige":"En Etsy elige §.","y":" y ","pre":"","post":" €","dec":","}};
@@ -260,8 +269,11 @@ document.querySelectorAll('.rutas button').forEach(b=>b.addEventListener('click'
 // móvil, Etsy en esta misma pestaña (con «Back» vuelve su lámina: va en la dirección), esperando a que se copie como mucho
 // 0,7 s; en el ordenador, otra pestaña, con su flecha y dicho debajo.
 const PEDIR=document.getElementById('pedir');
-if(!TACTIL){PEDIR.target='_blank';const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.textContent=' ↗';PEDIR.append(f)}
-PEDIR.addEventListener('click',(e)=>{const c=personalizacion()?copiar():Promise.resolve();if(!TACTIL)return;e.preventDefault();Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=PEDIR.href})});
+if(!TACTIL){PEDIR.target='_blank';document.getElementById('pedir2').target='_blank';const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.textContent=' ↗';PEDIR.append(f)}
+function irEtsy(e){const c=personalizacion()?copiar():Promise.resolve();if(!TACTIL)return;e.preventDefault();const href=e.currentTarget.href;Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=href})}
+PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
+// Barra fija del móvil (23/12/2026): sale cuando el botón principal no está en pantalla, como en las páginas de carreras.
+if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}
 document.getElementById('copiar').addEventListener('click',copiar);
 document.getElementById('compartir').addEventListener('click',async()=>{
   const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const q=localStorage.getItem('mh-idioma');if(q==='es'||(!q&&(navigator.language||'').slice(0,2).toLowerCase()==='es'))location.replace("angliru-es"+location.search+location.hash)}catch(e){}</script>
 <title>Angliru cycling print in 3D with your name and time</title>
 <meta name="description" content="A personalised Angliru cycling print: the climb in 3D over the real relief, with your name and your time. A gift for anyone who rode it. From €39, shipping included.">
 <meta property="og:title" content="Your Angliru print">
@@ -116,10 +117,17 @@ footer a{color:inherit}
 .vista-sec .en3d{display:flex;width:max-content;align-items:center;gap:8px;margin:14px auto 0;padding:10px 18px;border-radius:999px;background:var(--tinta);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .vista-sec .en3d span{font-size:18px;line-height:1}
 .vista-sec .en3d:hover,.vista-sec .en3d:focus-visible{background:var(--acento)}.resumen+.btn{margin-top:12px}
+/* 23/12/2026 (auditoría de conversión, cambios 1 y 3): confianza bajo el botón y barra fija del móvil, como en las
+   páginas de carreras (vista-previa.mjs). En el móvil el botón quedaba a 1,7 pantallas. */
+.confianza{font-size:14px;color:#3F4347;margin:10px 0 0;text-align:center}.confianza a{color:inherit}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--papel);box-shadow:0 -1px 0 rgba(35,39,43,.12),0 -6px 18px rgba(35,39,43,.08)}
+.barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
+@media(min-width:900px){.barra{display:none!important}}
+@media(max-width:899px){footer{padding-bottom:96px}}
 </style>
 </head>
 <body data-tipo="puerto" data-nombre="Angliru">
-<nav class="migas" aria-label="Breadcrumb"><a href="../">MatteHaven</a> › <span aria-current="page">Angliru</span> · <a href="angliru-es" hreflang="es" lang="es">En español</a></nav>
+<nav class="migas" aria-label="Breadcrumb"><a href="../">MatteHaven</a> › <span aria-current="page">Angliru</span> · <a href="angliru-es" hreflang="es" lang="es" onclick="try{localStorage.setItem('mh-idioma','es')}catch(e){}">En español</a></nav>
 <main>
 <section class="vista-sec">
 <figure class="vista" id="vista" data-f="marco" data-c="madera"><div class="cuadro"><canvas id="lienzo" width="1200" height="1600" role="img" aria-label="Your Angliru print"></canvas></div><figcaption id="pie-vista">Framed in natural wood · 30 × 40 cm</figcaption></figure>
@@ -138,6 +146,7 @@ footer a{color:inherit}
 <p class="resumen" id="resumen"></p>
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4618817803" rel="noopener" data-evento="clic-etsy-angliru">Order yours on Etsy</a>
 <p class="ayuda guia" id="guia"></p>
+<p class="confianza">We send you a proof before printing · If it arrives damaged or with a mistake of ours, a new one free · You pay on Etsy, with its <a href="https://www.etsy.com/etsy-purchase-protection" rel="noopener">Purchase Protection</a></p>
 <p class="plazo" id="plazo" hidden>For Christmas: Spain, Portugal, France, Italy, Germany and the UK, order by 10 December; US, by 8 December; other countries, as soon as you can (<a href="../shipping.html">delivery details</a>).</p>
 <p class="plazo" id="regalo" hidden>Gifts: the arrival date that counts is the one Etsy shows you at checkout. If it is a gift and it arrives after the day, we send you a free printable card with your print on it, to give on the day.</p>
 <div class="dos"><button class="btn otro" id="copiar" type="button">Copy my text</button><button class="btn otro" id="compartir" type="button">Share</button></div>
@@ -155,6 +164,7 @@ footer a{color:inherit}
 <h3>Ski maps</h3><ul class="otras"><li><a href="esqui-tena">Valle de Tena</a></li><li><a href="esqui-rousses">Grandes Rousses</a></li></ul>
 <p class="fin"><a href="../#races">Finisher prints of trail and cycling races</a> · <a href="../">All MatteHaven prints</a></p>
 </section>
+<div class="barra" id="barra" hidden><span id="barratxt">Framed</span><a class="btn pedir" id="pedir2" href="https://mattehaven.etsy.com/listing/4618817803" rel="noopener" data-evento="clic-etsy-angliru-barra">Order yours on Etsy</a></div>
 <footer>3D relief from real elevation data · checked by hand · Satellite imagery: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0 · © OpenStreetMap contributors · An independent design, not affiliated with or endorsed by any park, ski resort, race or event named on this page · <a href="https://mattehaven.etsy.com">MatteHaven</a> · <a href="../shipping.html">Delivery, guarantee and returns</a> · <a href="../privacy.html">Privacy</a> · <a href="../legal">Legal notice</a></footer>
 <script>
 const D={"productos":[{"slug":"angliru","etiqueta":"Angliru","opcion":null,"w":1200,"h":1600,"prefijo":"","ejemplo":"1:12:34","grande":true}],"etsy":"https://mattehaven.etsy.com/listing/4618817803","color":"#B23A22","rebaja":null,"formatos":[{"id":"grande","etsy":"Black frame · 60 × 80 cm","precio":149,"label":"Large framed","sub":"60 × 80 cm · black frame","corto":"Large framed, 60 × 80 cm","pie":"Large framed · 60 × 80 cm · black frame","barra":"Large 60 × 80"},{"id":"lienzo","etsy":"Canvas · 60 × 80 cm","precio":139,"label":"Canvas","sub":"60 × 80 cm","corto":"Canvas, 60 × 80 cm","pie":"Canvas · 60 × 80 cm","barra":"Canvas"},{"id":"marco","etsy":"Wood frame","precio":79,"marcos":[{"color":"madera","etsy":"Wood frame","precio":79,"nombre":"Natural wood","sub":"30 × 40 cm · natural wood frame","corto":"Framed in natural wood","pie":"Framed in natural wood · 30 × 40 cm"},{"color":"negro","etsy":"Black frame","precio":79,"nombre":"Black","sub":"30 × 40 cm · black frame","corto":"Framed in black","pie":"Framed in black · 30 × 40 cm"},{"color":"blanco","etsy":"White frame","precio":79,"nombre":"White","sub":"30 × 40 cm · white frame","corto":"Framed in white","pie":"Framed in white · 30 × 40 cm"},{"color":"oscura","etsy":"Dark wood frame","precio":79,"nombre":"Dark wood","sub":"30 × 40 cm · dark wood frame","corto":"Framed in dark wood","pie":"Framed in dark wood · 30 × 40 cm"}],"label":"Framed · ready to hang","barra":"Framed","sub":"30 × 40 cm · natural wood frame","corto":"Framed in natural wood","pie":"Framed in natural wood · 30 × 40 cm"},{"id":"lamina","etsy":"No frame (print only)","precio":39,"label":"Print only","sub":"30 × 40 cm · matte paper","corto":"Print only, 30 × 40 cm","pie":"Print only · 30 × 40 cm · matte paper","barra":"Print"}],"txtF":{"envio":"shipping included","entrega":"by Etsy message within 24 hours","antes":"(was §)","elige":"On Etsy choose §.","y":" and ","pre":"€","post":"","dec":"."}};
@@ -260,8 +270,11 @@ document.querySelectorAll('.rutas button').forEach(b=>b.addEventListener('click'
 // móvil, Etsy en esta misma pestaña (con «Back» vuelve su lámina: va en la dirección), esperando a que se copie como mucho
 // 0,7 s; en el ordenador, otra pestaña, con su flecha y dicho debajo.
 const PEDIR=document.getElementById('pedir');
-if(!TACTIL){PEDIR.target='_blank';const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.textContent=' ↗';PEDIR.append(f)}
-PEDIR.addEventListener('click',(e)=>{const c=personalizacion()?copiar():Promise.resolve();if(!TACTIL)return;e.preventDefault();Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=PEDIR.href})});
+if(!TACTIL){PEDIR.target='_blank';document.getElementById('pedir2').target='_blank';const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.textContent=' ↗';PEDIR.append(f)}
+function irEtsy(e){const c=personalizacion()?copiar():Promise.resolve();if(!TACTIL)return;e.preventDefault();const href=e.currentTarget.href;Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=href})}
+PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
+// Barra fija del móvil (23/12/2026): sale cuando el botón principal no está en pantalla, como en las páginas de carreras.
+if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}
 document.getElementById('copiar').addEventListener('click',copiar);
 document.getElementById('compartir').addEventListener('click',async()=>{
   const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));
