@@ -338,7 +338,7 @@ function iniciarMandar(T, pag, fichero) {
   texto(); return refresca
 }
 function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.value.trim();if(n)q.set('name',n);if(f)q.set('dates',f);if(D.productos.length>1&&(n||f||actual))q.set('route',D.productos[actual].slug);const s=q.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
-{const Q=new URLSearchParams(location.search),qn=Q.get('name'),qf=Q.get('dates'),qr=(Q.get('route')||'').toLowerCase();
+{const Q=new URLSearchParams(location.search),qn=Q.get('name')||new URLSearchParams(location.hash.slice(1)).get('name'),qf=Q.get('dates'),qr=(Q.get('route')||'').toLowerCase();
   if(qn)nombre.value=qn.slice(0,56);if(qf)fechas.value=qf.slice(0,40);
   if(qr){const i=D.productos.findIndex(p=>p.slug===qr);if(i>=0)elegir(i)}}
 for(const c of [nombre,fechas])c.addEventListener('input',()=>{aviso.textContent='';aviso.classList.remove('error');enlace();dibujar()});
