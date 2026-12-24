@@ -123,7 +123,7 @@ footer a{color:inherit}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--papel);box-shadow:0 -1px 0 rgba(35,39,43,.12),0 -6px 18px rgba(35,39,43,.08)}
 .barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
 @media(min-width:900px){.barra{display:none!important}}
-@media(max-width:899px){footer{padding-bottom:96px}}
+@media(max-width:899px){footer{padding-bottom:96px}}.duda{font-size:16px;line-height:1.45;margin:14px 0 0;text-align:center}.duda a{color:inherit;display:inline-block;padding:10px 0;margin:-10px 0}
 .mandar{margin:26px 0 0;padding:20px 18px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(35,39,43,.07),0 14px 34px rgba(35,39,43,.09)}
 .mandar h2{font-family:'MH Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.12;margin:0 0 6px}
 .mandar .m-sub{margin:0 0 14px;font-size:16px;line-height:1.4;color:#3F4347}
@@ -162,6 +162,7 @@ body.para-otro h1{font-size:clamp(32px,5vw,46px)}
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4641865897" rel="noopener" data-evento="clic-etsy-aubisque">Order yours on Etsy</a>
 <p class="ayuda guia" id="guia"></p>
 <p class="confianza">We send you a proof before printing · If it arrives damaged or with a mistake of ours, a new one free · You pay on Etsy, with its <a href="https://www.etsy.com/etsy-purchase-protection" rel="noopener">Purchase Protection</a></p>
+<p class="duda">Any questions? I answer them myself, Antonio: <a href="https://m.me/61596694529988" rel="noopener" data-evento="duda-messenger-aubisque">on Messenger</a> or at <a href="mailto:antonio@mattehaven.com" data-evento="duda-correo-aubisque">antonio@mattehaven.com</a>.</p>
 <p class="plazo" id="plazo" hidden>For Christmas: Spain, Portugal, France, Italy, Germany and the UK, order by 10 December; US, by 8 December; other countries, as soon as you can (<a href="../shipping.html">delivery details</a>).</p>
 <p class="plazo" id="regalo" hidden>Gifts: the arrival date that counts is the one Etsy shows you at checkout. If it is a gift and it arrives after the day, we send you a free printable card with your print on it, to give on the day.</p>
 <button class="btn otro" id="copiar" type="button">Copy my text</button>
@@ -350,6 +351,10 @@ document.querySelectorAll('.rutas button').forEach(b=>b.addEventListener('click'
 const PEDIR=document.getElementById('pedir');
 if(!TACTIL){PEDIR.target='_blank';document.getElementById('pedir2').target='_blank';const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.textContent=' ↗';PEDIR.append(f)}
 function irEtsy(e){const c=personalizacion()?copiar():Promise.resolve();if(!TACTIL)return;e.preventDefault();const href=e.currentTarget.href;Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=href})}
+{const b=document.getElementById('pedir2'),n=document.getElementById('nombre'),t0=b.innerHTML,e0=b.dataset.evento;
+const ver=()=>{const v=n.value.trim();b.innerHTML=v?t0:"Add the name";b.dataset.evento=v?e0:'pon-nombre-aubisque'};
+n.addEventListener('input',ver);ver();
+b.addEventListener('click',e=>{if(n.value.trim())return;e.preventDefault();e.stopImmediatePropagation();n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});n.focus({preventScroll:true})})}
 PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
 // Barra fija del móvil (23/12/2026): sale cuando el botón principal no está en pantalla, como en las páginas de carreras.
 if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}

@@ -64,6 +64,7 @@ input:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px color-m
 .btn{display:flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:18px;font-weight:700;letter-spacing:.02em;padding:15px 18px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;margin-top:14px}
 .pedir{background:var(--acento);color:var(--sobre-acento,#fff)}.pedir:hover{filter:brightness(1.07)}
 .guia{font-size:14px;color:var(--tinta);margin:10px 0 0}
+.duda{font-size:16px;line-height:1.45;margin:14px 0 0;text-align:center}.duda a{color:inherit;display:inline-block;padding:10px 0;margin:-10px 0}
 .confianza{font-size:14px;color:#3F4347;margin:8px 0 0}.confianza a{color:inherit}
 .wa{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta);margin-top:18px;font-size:16px}
 .enlace{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-size:14px;color:var(--suave);text-decoration:underline;cursor:pointer}
@@ -145,6 +146,7 @@ footer .org{display:inline-block;margin-top:10px;padding:6px 2px;font-size:14px;
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4616483284" rel="noopener" data-evento="clic-etsy-saomacario">Encomendar o meu na Etsy</a>
 <p class="guia" id="guia"></p>
 <p class="confianza">Enviamos-te a prova antes de imprimir · Se chegar danificado ou com um erro nosso, outro sem custo · Pagas na Etsy, com a <a href="https://www.etsy.com/etsy-purchase-protection" rel="noopener">Proteção de compras</a> da Etsy</p>
+<p class="duda">Alguma dúvida? Sou eu, o Antonio, que respondo: <a href="https://m.me/61596694529988" rel="noopener" data-evento="duda-messenger-saomacario">no Messenger</a> ou em <a href="mailto:antonio@mattehaven.com" data-evento="duda-correo-saomacario">antonio@mattehaven.com</a>.</p>
 <p class="aviso" id="aviso" role="status"></p>
 <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
 <button class="enlace" id="descargar" type="button">Guardar o meu póster</button>
@@ -279,6 +281,10 @@ async function copiar(){const t=personalizacion();if(!t)return;try{await navigat
 // En el móvil se espera a que se copie (como mucho 0,7 s) antes de ir a Etsy en esta misma pestaña: al salir de la
 // página, el portapapeles podría quedarse a medias.
 function irEtsy(e){const c=copiar();if(!TACTIL)return;e.preventDefault();const href=e.currentTarget.href;Promise.race([c,new Promise(ok=>setTimeout(ok,700))]).catch(()=>{}).then(()=>{location.href=href})}
+{const b=document.getElementById('pedir2'),n=document.getElementById('nombre'),t0=b.innerHTML,e0=b.dataset.evento;
+const ver=()=>{const v=n.value.trim();b.innerHTML=v?t0:"Põe o nome";b.dataset.evento=v?e0:'pon-nombre-saomacario'};
+n.addEventListener('input',ver);ver();
+b.addEventListener('click',e=>{if(n.value.trim())return;e.preventDefault();e.stopImmediatePropagation();n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});n.focus({preventScroll:true})})}
 document.getElementById('pedir').addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
 document.getElementById('descargar').addEventListener('click',async()=>{
   const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));
@@ -318,7 +324,7 @@ function iniciarFormatos(D, alCambiar) {
   document.querySelectorAll('#formatos input[name=formato]').forEach((r) => r.addEventListener('change', () => { i = +r.value; pintar() }))
   document.querySelectorAll('#formatos .colores button').forEach((b) => b.addEventListener('click', () => { color = b.dataset.c; i = F.findIndex((f) => f.marcos); pintar() }))
   pintar()
-  return { actual }
+  return { actual, dinero, precio: () => rebajado(actual().precio) }   // dinero y precio: los usa mandar.mjs
 }
 let FMT=null;FMT=iniciarFormatos(D,()=>guia());
 sinNombre();plazo();enlace();guia();
