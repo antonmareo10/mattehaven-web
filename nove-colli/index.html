@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nove Colli: prova con il tuo nome</title>
+<meta name="description" content="Scrivi il tuo nome e guarda il tuo poster della Nove Colli, all’alba o di notte.">
+<meta name="theme-color" content="#120F18">
+<meta property="og:title" content="Nove Colli. Una luce per ognuno.">
+<meta property="og:description" content="Scrivi il tuo nome e guarda il tuo poster.">
+<meta property="og:image" content="https://mattehaven.com/nove-colli/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="I nove colli della Romagna all’alba, visti dall’alto, con il percorso acceso">
+<meta property="og:url" content="https://mattehaven.com/nove-colli/"><meta property="og:type" content="website"><meta property="og:site_name" content="MatteHaven"><meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mattehaven.com/nove-colli/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="letra/serif.woff2" crossorigin>
+<link rel="preload" as="image" href="img/poster-lungo-alba.webp" fetchpriority="high">
+<style>
+@font-face{font-family:SerifD;src:url(letra/serif.woff2) format("woff2");font-display:block}
+@font-face{font-family:Sans;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sans;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--notte:#120F18;--notte2:#1C1824;--riga:#3A3346;--carta:#FBF5E8;--piano:#C9BFD0;--luce:#FFC062}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--notte);color:var(--carta);font:400 17px/1.45 Sans,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:0 max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+header{display:flex;justify-content:space-between;gap:12px;padding:16px 0 12px;font-size:15px;color:var(--piano)}
+header b{font-weight:600;color:var(--carta)}
+main{display:grid;gap:18px;align-content:start}
+.scena{position:relative;z-index:0;height:min(58svh,124vw);display:grid;place-items:center}
+.scena figure{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.scena figure.vis{opacity:1;visibility:visible;transition:opacity .35s ease}
+canvas{display:block;max-width:100%;max-height:100%;height:100%;width:auto;object-fit:contain}
+#poster{cursor:pointer;border-radius:3px;box-shadow:0 18px 60px -12px #000c}
+#casa{border-radius:6px}
+.tel{position:relative;height:100%;aspect-ratio:1290/2796;container-type:size;border-radius:clamp(26px,4.4svh,44px);overflow:hidden;box-shadow:0 0 0 2px #4A4257,0 0 0 7px #0A080E,0 24px 60px -14px #000}
+.tel canvas{width:100%;height:100%;max-width:none}
+.ora{position:absolute;inset:7.6% 0 auto;text-align:center;color:#fff;text-shadow:0 1px 14px #3a1f4a55;pointer-events:none}
+.ora span{display:block;font-weight:600;font-size:2.5cqh;opacity:.95}
+.ora strong{display:block;font:600 11cqh/1.02 Sans,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font:400 clamp(30px,8.2vw,46px)/1.08 SerifD,serif;letter-spacing:-.005em;text-wrap:balance}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--notte2);border-radius:12px;padding:4px}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:11px 6px;border-radius:9px;color:var(--piano);font-weight:600;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.tabs button[aria-selected=true]{background:var(--carta);color:#1B1622}
+form{position:relative;z-index:1;display:grid;gap:12px}
+.due{display:grid;grid-template-columns:1fr 8.2em;gap:10px}
+label span{display:block;font-weight:600;margin-bottom:5px}
+input[type=text]{width:100%;font:400 19px/1.2 Sans,system-ui,sans-serif;color:var(--carta);background:var(--notte2);border:1.5px solid var(--riga);border-radius:12px;padding:14px;outline:0;transition:border-color .2s}
+input[type=text]::placeholder{color:#93889E}
+input[type=text]:focus{border-color:var(--luce)}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;background:var(--notte2);border-radius:12px;padding:4px;min-width:0}
+legend{position:absolute;clip-path:inset(50%)}
+.perc{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.perc input{position:absolute;opacity:0;inset:0}
+.perc i{font-style:normal;display:block;text-align:center;padding:11px 4px;border-radius:9px;color:var(--piano);font-weight:600;transition:background .2s,color .2s}
+.perc input:checked+i{background:var(--carta);color:#1B1622}
+.azioni{display:grid;gap:10px}
+.salva,.manda{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:12px;padding:16px 18px;font-weight:600;font-size:18px;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .12s}
+.salva{background:var(--luce);color:#24180A}
+.salva:active,.manda:active{transform:scale(.985)}
+.manda{border:1.5px solid var(--riga)}
+:is(.salva,.manda,.tabs button,summary,a):focus-visible,.perc input:focus-visible+i{outline:3px solid var(--luce);outline-offset:3px}
+@media(hover:hover){.salva:hover{background:#FFD08A}.manda:hover{border-color:var(--piano)}.tabs button[aria-selected=false]:hover{color:var(--carta)}}
+.nota{color:var(--piano);font-size:15px}
+footer{color:var(--piano);font-size:15px;border-top:1px solid var(--riga);margin-top:8px;padding-top:16px;display:grid;gap:8px}
+footer a{color:var(--carta)}
+summary{cursor:pointer}
+@media(min-width:860px){
+ main{grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;align-content:center}
+ .scena{height:min(86svh,900px)}
+ header{padding:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<header><b>MatteHaven per la Nove Colli</b><span>Prova privata</span></header>
+<main>
+ <div class="scena" id="scena">
+  <figure class="vis" data-v="poster"><canvas id="poster" width="1500" height="2000" role="img" aria-label="Il poster: i nove colli all’alba, il percorso acceso e il tuo nome"></canvas></figure>
+  <figure data-v="casa"><canvas id="casa" width="1200" height="1500" role="img" aria-label="Il poster con cornice nera, appeso sopra una scrivania"></canvas></figure>
+  <figure data-v="telefono"><div class="tel"><canvas id="telefono" width="1290" height="2796" role="img" aria-label="Lo sfondo per il telefono con il tuo nome"></canvas><div class="ora" aria-hidden="true"><span>lunedì 24 maggio</span><strong>7:00</strong></div></div></figure>
+ </div>
+ <div>
+  <form id="f" autocomplete="off">
+   <h1>Scrivi il tuo nome.</h1>
+   <div class="due">
+    <label><span>Nome</span><input type="text" id="nome" maxlength="28" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Il tuo nome"></label>
+    <label><span>Tempo</span><input type="text" id="tempo" maxlength="8" inputmode="numeric" enterkeyhint="done" placeholder="8:12:47"></label>
+   </div>
+   <div class="scelte">
+    <fieldset><legend>Percorso</legend><label class="perc"><input type="radio" name="p" value="lungo" checked><i>Lungo</i></label><label class="perc"><input type="radio" name="p" value="medio"><i>Medio</i></label></fieldset>
+    <fieldset><legend>Luce</legend><label class="perc"><input type="radio" name="l" value="alba" checked><i>Alba</i></label><label class="perc"><input type="radio" name="l" value="notte"><i>Notte</i></label></fieldset>
+   </div>
+   <div class="tabs" role="tablist" aria-label="Dove lo vuoi vedere">
+    <button type="button" role="tab" aria-selected="true" data-v="poster">Poster</button><button type="button" role="tab" aria-selected="false" data-v="casa">In cornice</button><button type="button" role="tab" aria-selected="false" data-v="telefono">Telefono</button>
+   </div>
+   <div class="azioni"><button class="salva" type="button" id="salva">Sfondo gratis per il telefono</button><button class="manda" type="button" id="manda" hidden>Mandalo a un amico</button></div>
+   <p class="nota">Il tuo nome resta qui: non viene inviato a nessuno.</p>
+  </form>
+  <footer>
+   <p>Pagina di prova: qui non si vende niente. L’ha preparata Antonio, di MatteHaven: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p>
+   <details><summary>Da dove vengono i dati</summary><p>Percorso: novecolli.it. Rilievo: TINITALY 1.1, INGV (CC BY 4.0). Colori: contiene dati Copernicus Sentinel del 27 maggio 2026, modificati. Alba: Poly Haven (CC0). Notte: luci dei paesi dalla mappa Black Marble della NASA e stelle al loro posto la sera del 23 maggio 2027 (Yale Bright Star Catalogue). Stanza: Pexels. I caratteri sono sul nostro sito e <a href="../privacy" hreflang="en">contiamo le visite senza cookie</a>.</p></details>
+  </footer>
+ </div>
+</main>
+<script>
+const VIA={"lungo":{"via":[[0.7489,0.5158],[0.7369,0.5165],[0.7244,0.5147],[0.7131,0.5143],[0.7064,0.5178],[0.7002,0.5215],[0.6885,0.522],[0.6745,0.5192],[0.6606,0.5164],[0.6468,0.5137],[0.6334,0.511],[0.6215,0.5099],[0.6144,0.5131],[0.6047,0.516],[0.5938,0.5187],[0.5838,0.5219],[0.5736,0.5252],[0.5606,0.5272],[0.5437,0.5275],[0.5269,0.528],[0.5121,0.5301],[0.5026,0.5273],[0.4884,0.525],[0.4732,0.5232],[0.4608,0.5255],[0.4467,0.5279],[0.4377,0.5314],[0.4274,0.5296],[0.4121,0.528],[0.398,0.5261],[0.3841,0.5241],[0.3704,0.5218],[0.358,0.5206],[0.3488,0.5244],[0.3419,0.5279],[0.3395,0.5317],[0.3501,0.5333],[0.351,0.5343],[0.3603,0.5373],[0.366,0.5423],[0.3648,0.5449],[0.36,0.5484],[0.3569,0.5516],[0.341,0.5507],[0.3397,0.5477],[0.3317,0.5447],[0.326,0.5417],[0.3115,0.5439],[0.2963,0.5427],[0.2909,0.5415],[0.2754,0.5442],[0.2626,0.548],[0.2518,0.5516],[0.2335,0.5542],[0.2392,0.5565],[0.2432,0.5604],[0.2495,0.5641],[0.252,0.5693],[0.2524,0.5747],[0.2534,0.5797],[0.2565,0.5849],[0.2505,0.5903],[0.2482,0.5954],[0.2391,0.5991],[0.241,0.5992],[0.2435,0.6011],[0.2487,0.6031],[0.245,0.6058],[0.2434,0.6118],[0.2377,0.6189],[0.2283,0.627],[0.2071,0.6307],[0.1903,0.6355],[0.2093,0.6373],[0.2302,0.64],[0.2502,0.6397],[0.2687,0.6387],[0.2692,0.6418],[0.2553,0.6475],[0.2563,0.6478],[0.2661,0.6459],[0.2723,0.6455],[0.2782,0.6483],[0.2792,0.6538],[0.2895,0.6575],[0.3079,0.6526],[0.327,0.6557],[0.3457,0.658],[0.3646,0.6598],[0.3806,0.6643],[0.3957,0.6692],[0.4002,0.6763],[0.4113,0.6774],[0.4113,0.6861],[0.422,0.6865],[0.4219,0.6865],[0.4201,0.6923],[0.4311,0.6928],[0.4487,0.6944],[0.4602,0.6993],[0.4788,0.6982],[0.4875,0.6887],[0.4935,0.6791],[0.4947,0.6707],[0.5129,0.6684],[0.5273,0.667],[0.5392,0.6727],[0.5561,0.68],[0.567,0.6837],[0.5811,0.6854],[0.5937,0.6819],[0.5926,0.6857],[0.5812,0.692],[0.5619,0.6986],[0.5485,0.7043],[0.5348,0.7096],[0.5285,0.7176],[0.5237,0.7134],[0.5168,0.7201],[0.5047,0.7231],[0.5146,0.7328],[0.5283,0.7386],[0.5353,0.7488],[0.5455,0.751],[0.5566,0.7538],[0.5836,0.7587],[0.6105,0.759],[0.6016,0.7638],[0.5947,0.7715],[0.613,0.7779],[0.6259,0.7899],[0.6303,0.803],[0.6459,0.8124],[0.6678,0.8071],[0.6793,0.8],[0.693,0.7908],[0.7104,0.791],[0.7363,0.7905],[0.755,0.7834],[0.7801,0.7798],[0.8016,0.7862],[0.8223,0.7813],[0.8267,0.7796],[0.8128,0.7711],[0.8002,0.7635],[0.7846,0.7552],[0.7775,0.7493],[0.7596,0.7448],[0.7466,0.7459],[0.7244,0.7422],[0.7045,0.7408],[0.683,0.7334],[0.6986,0.7253],[0.6786,0.7201],[0.6799,0.7131],[0.6759,0.7014],[0.6793,0.6947],[0.6758,0.6896],[0.6815,0.6837],[0.6743,0.6807],[0.6647,0.6733],[0.649,0.6679],[0.6426,0.6693],[0.6413,0.6621],[0.6593,0.6584],[0.6749,0.6548],[0.6976,0.6545],[0.7199,0.6544],[0.7418,0.6569],[0.763,0.6582],[0.77,0.6515],[0.7744,0.6443],[0.7822,0.638],[0.7826,0.6303],[0.7707,0.6251],[0.7598,0.6265],[0.7423,0.6271],[0.7257,0.6293],[0.7187,0.6326],[0.7012,0.6339],[0.6796,0.632],[0.6674,0.6282],[0.6709,0.6239],[0.6835,0.619],[0.6923,0.6168],[0.7088,0.6157],[0.7255,0.6126],[0.7348,0.6084],[0.7465,0.606],[0.7423,0.6002],[0.7474,0.5955],[0.7501,0.591],[0.758,0.5871],[0.7589,0.5821],[0.7567,0.5763],[0.7532,0.5711],[0.7479,0.5656],[0.7412,0.5604],[0.7483,0.5563],[0.756,0.5532],[0.7581,0.5485],[0.7575,0.5438],[0.7612,0.5394],[0.7675,0.5361],[0.7587,0.5337],[0.7565,0.5301],[0.7451,0.5262],[0.7507,0.5237],[0.7574,0.5205],[0.7592,0.5189],[0.7547,0.5173]],"cime":[0.2009,0.3467,0.4043,0.4811,0.5305,0.5782,0.6743,0.7484,0.8542],"num":[[1,0.3908,0.5614],[2,0.1986,0.6104],[3,0.3006,0.6269],[4,0.4884,0.6624],[5,0.5917,0.6583],[6,0.5624,0.75],[7,0.8335,0.7513],[8,0.7128,0.7006],[9,0.704,0.608]]},"medio":{"via":[[0.7538,0.517],[0.7452,0.515],[0.7371,0.5165],[0.7287,0.5149],[0.7193,0.5136],[0.7124,0.5145],[0.7084,0.517],[0.7032,0.5194],[0.6992,0.5219],[0.6908,0.5225],[0.6812,0.5205],[0.6715,0.5186],[0.6618,0.5167],[0.6523,0.5148],[0.6428,0.5129],[0.6335,0.5111],[0.6242,0.5092],[0.618,0.511],[0.6144,0.5133],[0.608,0.5155],[0.5993,0.5169],[0.5925,0.5191],[0.5856,0.5213],[0.5784,0.5236],[0.5714,0.5258],[0.5621,0.5272],[0.5504,0.5274],[0.5387,0.5276],[0.5271,0.528],[0.5169,0.5294],[0.5108,0.5286],[0.5015,0.5272],[0.4921,0.5254],[0.4817,0.5241],[0.4709,0.5232],[0.4626,0.525],[0.4539,0.5269],[0.4439,0.5284],[0.4379,0.531],[0.4324,0.5306],[0.4225,0.5295],[0.4124,0.5281],[0.4026,0.5268],[0.3931,0.5253],[0.3833,0.5239],[0.3737,0.5224],[0.3648,0.5207],[0.3568,0.5212],[0.3503,0.5238],[0.345,0.5262],[0.3403,0.5288],[0.3397,0.5314],[0.3447,0.5326],[0.3542,0.5332],[0.3509,0.5341],[0.3555,0.536],[0.3632,0.5385],[0.3662,0.5424],[0.3678,0.544],[0.3642,0.5467],[0.3598,0.549],[0.3603,0.5514],[0.3494,0.5518],[0.339,0.5502],[0.3403,0.5482],[0.3375,0.5458],[0.33,0.5442],[0.326,0.5422],[0.3167,0.5433],[0.3064,0.544],[0.2963,0.5429],[0.2961,0.5408],[0.2846,0.5422],[0.2745,0.5445],[0.2646,0.5469],[0.2588,0.5498],[0.2492,0.5521],[0.2365,0.5537],[0.2349,0.5553],[0.2399,0.5573],[0.2424,0.56],[0.2479,0.5621],[0.249,0.5659],[0.252,0.5693],[0.2544,0.5731],[0.2516,0.5766],[0.2534,0.5802],[0.255,0.5837],[0.2564,0.5876],[0.2494,0.5912],[0.2467,0.5947],[0.2445,0.5978],[0.2378,0.5993],[0.2424,0.5989],[0.2404,0.5996],[0.2461,0.6008],[0.249,0.603],[0.2434,0.6046],[0.2469,0.6076],[0.2432,0.6121],[0.2371,0.6176],[0.2345,0.6227],[0.2255,0.6273],[0.2105,0.6297],[0.1975,0.6337],[0.1931,0.6356],[0.2069,0.6371],[0.2216,0.6391],[0.2337,0.6387],[0.2494,0.6397],[0.2621,0.6399],[0.2724,0.6383],[0.2682,0.6419],[0.26,0.6461],[0.2506,0.6501],[0.2545,0.6488],[0.2614,0.6466],[0.2661,0.6469],[0.274,0.6458],[0.2773,0.6474],[0.275,0.6513],[0.2813,0.6552],[0.2887,0.6569],[0.3019,0.6544],[0.3118,0.6543],[0.3273,0.6556],[0.3404,0.6559],[0.3532,0.6584],[0.3648,0.6606],[0.3795,0.6627],[0.3854,0.6667],[0.3946,0.6712],[0.3971,0.6758],[0.4094,0.6754],[0.4101,0.6804],[0.4105,0.6859],[0.4205,0.6838],[0.419,0.6898],[0.4142,0.6915],[0.4179,0.6926],[0.4257,0.6908],[0.4306,0.6927],[0.444,0.6929],[0.4545,0.696],[0.4604,0.6994],[0.4717,0.6986],[0.4864,0.6943],[0.4864,0.6879],[0.4899,0.6818],[0.4921,0.6754],[0.497,0.67],[0.5099,0.6681],[0.5239,0.6674],[0.5272,0.6629],[0.5258,0.6618],[0.5221,0.6581],[0.5313,0.6541],[0.5312,0.6482],[0.5428,0.6448],[0.5586,0.6444],[0.5689,0.6419],[0.5838,0.6434],[0.5966,0.6422],[0.6096,0.6424],[0.6173,0.6415],[0.6222,0.6375],[0.6333,0.6334],[0.6472,0.6322],[0.656,0.6292],[0.6696,0.6277],[0.6702,0.6251],[0.6793,0.6217],[0.6861,0.6179],[0.6903,0.6174],[0.7036,0.6161],[0.7126,0.614],[0.7253,0.6126],[0.7352,0.61],[0.7379,0.608],[0.7466,0.6059],[0.7422,0.6012],[0.7458,0.5979],[0.7473,0.5949],[0.7508,0.592],[0.7514,0.5881],[0.7575,0.586],[0.7578,0.5825],[0.7572,0.5787],[0.7572,0.5747],[0.7533,0.5712],[0.7492,0.5674],[0.7457,0.5637],[0.7408,0.5601],[0.7461,0.5574],[0.7535,0.5554],[0.7571,0.5526],[0.7577,0.5493],[0.7576,0.546],[0.7586,0.5429],[0.7602,0.5397],[0.7665,0.5374],[0.7623,0.5358],[0.7582,0.5339],[0.7608,0.5316],[0.7528,0.5289],[0.7449,0.5262],[0.747,0.5243],[0.7526,0.5223],[0.7559,0.5204],[0.7617,0.5195],[0.7591,0.5184]],"cime":[0.2933,0.5041,0.5876,0.6997],"num":[[1,0.3908,0.5614],[2,0.1986,0.6104],[3,0.3006,0.6269],[4,0.4884,0.6624]]}};
+const $=s=>document.querySelector(s),img={},HUECO=[332,210,533,711],LUCE='255,192,98',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const carica=n=>img[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=no;i.src='img/'+n+'.webp'});
+const E={nome:'',tempo:'',p:'lungo',l:'alba',v:'poster',caldo:0};
+const conta=e=>{try{window.mhCuenta&&window.mhCuenta(e,true)}catch(_){}};
+const tela=(w,h)=>{const t=document.createElement('canvas');t.width=w;t.height=h;return t},PW=1500,PH=2000;
+// Le stesse misure del poster da stampare (3543 × 4724): la prova è quello che esce dalla stampante.
+const W=3543,M=212,Y=4270;
+function testo(c,s,x,y,t,al,op=1){c.font=t+'px SerifD, serif';c.textAlign=al;c.textBaseline='alphabetic';c.globalAlpha=op;const k=E.caldo;
+ if(k>.01){c.save();c.shadowColor=`rgba(${LUCE},${.9*k})`;c.shadowBlur=t*c.getTransform().a*(.12+.5*k);c.fillStyle=`rgb(255,${Math.round(245-20*k)},${Math.round(232-80*k)})`;c.fillText(s,x,y);c.fillText(s,x,y);c.restore()}
+ c.fillStyle='#FBF5E8';c.fillText(s,x,y);c.globalAlpha=1}
+function firma(c,k){const n=E.nome||'Il tuo nome',t0=E.tempo;let t=236;c.save();c.scale(k,k);const mis=()=>{c.font=t+'px SerifD, serif';return c.measureText(n).width+(t0?c.measureText(t0).width:0)};
+ while(t>110&&mis()>W-2*M-(t0?260:0))t-=4;testo(c,n,M,Y,t,'left',E.nome?1:.5);if(t0)testo(c,t0,W-M,Y,t,'right');c.restore()}
+// I numeri dei colli: spenti finché la luce non arriva in cima.
+function numero(c,q,k,caldo){const x=q[1]*PW,y=q[2]*PH,t=40.6*(1+.28*caldo);c.save();c.globalAlpha=k;c.font=t+'px SerifD, serif';c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#FFF6E2';c.shadowColor='#0A1020';c.shadowBlur=20;c.fillText(q[0],x,y);c.shadowColor='#FFB95E';c.shadowBlur=15+40*caldo;c.fillText(q[0],x,y);if(caldo>.05)c.fillText(q[0],x,y);c.restore()}
+// Lo stato del poster: P è quello che è già acceso; F il poster finito.
+const P=tela(PW,PH),F=tela(PW,PH),K=tela(PW/2,PH/2),T=tela(PW,PH),pc=P.getContext('2d'),fc=F.getContext('2d'),kc=K.getContext('2d'),tc=T.getContext('2d'),mc=$('#poster').getContext('2d');
+let caso='',S=null,L=null,av=0,viva=0,calore=[];
+const penna=(()=>{const r=64,t=tela(2*r,2*r),c=t.getContext('2d'),g=c.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.45,'rgba(0,0,0,.26)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,2*r,2*r);return t})();
+const testa=(()=>{const r=120,t=tela(2*r,2*r),c=t.getContext('2d'),g=c.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(255,250,232,1)');g.addColorStop(.07,'rgba(255,238,196,.95)');g.addColorStop(.2,'rgba(255,200,116,.42)');g.addColorStop(.5,'rgba(255,170,80,.12)');g.addColorStop(1,'rgba(255,160,70,0)');c.fillStyle=g;c.fillRect(0,0,2*r,2*r);return t})();
+const punto=p=>{const v=VIA[E.p].via,u=Math.min(Math.max(p,0),1)*(v.length-1),i=Math.min(u|0,v.length-2),f=u-i;return[(v[i][0]+(v[i+1][0]-v[i][0])*f)*PW,(v[i][1]+(v[i+1][1]-v[i][1])*f)*PH]};
+const numeri=(c,quando)=>VIA[E.p].num.forEach((q,i)=>{const h=calore[i];if(h==null&&!quando)return;const d=h==null?9e9:performance.now()-h;numero(c,q,Math.min(1,d/90),viva?Math.exp(-d/260):0)});
+function intero(c){c.drawImage(P,0,0);numeri(c);firma(c,PW/W)}
+async function monta(){const k=E.p+'-'+E.l;if(caso===k)return;const [s,l]=await Promise.all([carica('poster-'+k),carica('luce-'+k)]);if(E.p+'-'+E.l!==k)return monta();caso=k;S=s;L=l;fc.globalCompositeOperation='source-over';fc.drawImage(S,0,0);fc.globalCompositeOperation='lighter';fc.drawImage(L,0,0);fc.globalCompositeOperation='source-over';numeriFissi()}
+const finito=tela(PW,PH);function numeriFissi(){const c=finito.getContext('2d');c.drawImage(F,0,0);VIA[E.p].num.forEach(q=>numero(c,q,1,0))}
+// La corsa: parte da Cesenatico, tocca ogni cima a tempo e torna al mare.
+async function corri(){const k=E.p+'-'+E.l;carica('poster-'+k).then(s=>{if(caso!==k&&E.v==='poster'){mc.drawImage(s,0,0);firma(mc,PW/W)}});await monta();if(caso!==E.p+'-'+E.l)return;
+ const d=VIA[E.p],n=d.cime.length;if(calmo){pc.drawImage(F,0,0);calore=d.cime.map(()=>-1e9);viva=0;poster();return}
+ const io=++viva,colpo=n>4?345:470,tt=[0,...d.cime.map((_,i)=>1.5+i),n+2.1],pp=[0,...d.cime,1],fine=tt.at(-1)*colpo,t0=performance.now()+180;calore=d.cime.map(()=>null);pc.globalCompositeOperation='source-over';pc.drawImage(S,0,0);kc.clearRect(0,0,K.width,K.height);av=0;let prima=null;mc.drawImage(P,0,0);firma(mc,PW/W);
+ const passo=()=>{if(io!==viva)return;const t=Math.max(0,performance.now()-t0),b=t/colpo;let i=0;while(i<tt.length-2&&b>tt[i+1])i++;const f=Math.min(1,(b-tt[i])/(tt[i+1]-tt[i])),e=.38*f+.62*f*f*(3-2*f),p=Math.min(1,pp[i]+(pp[i+1]-pp[i])*e);
+  d.cime.forEach((c,j)=>{if(p>=c-1e-4&&calore[j]==null){calore[j]=performance.now();navigator.userActivation?.hasBeenActive&&navigator.vibrate?.(9)}});
+  let x0=9e9,y0=9e9,x1=0,y1=0;const [ax]=[0],m=Math.max(1,Math.ceil((p-av)*VIA[E.p].via.length*2.2));for(let q=1;q<=m;q++){const [x,y]=punto(av+(p-av)*q/m);kc.drawImage(penna,x/2-64,y/2-64);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}av=p;
+  x0=Math.max(0,Math.floor(x0-132)&~1);y0=Math.max(0,Math.floor(y0-132)&~1);x1=Math.min(PW,Math.ceil(x1+132));y1=Math.min(PH,Math.ceil(y1+132));const w=(x1-x0+1)&~1,h=(y1-y0+1)&~1;
+  tc.globalCompositeOperation='copy';tc.save();tc.beginPath();tc.rect(0,0,w,h);tc.clip();tc.drawImage(L,x0,y0,w,h,0,0,w,h);tc.globalCompositeOperation='destination-in';tc.drawImage(K,x0/2,y0/2,w/2,h/2,0,0,w,h);tc.restore();
+  pc.drawImage(S,x0,y0,w,h,x0,y0,w,h);pc.globalCompositeOperation='lighter';pc.drawImage(T,0,0,w,h,x0,y0,w,h);pc.globalCompositeOperation='source-over';
+  if(E.v==='poster'){const ora=[x0,y0,x0+w,y0+h];let z=prima?[Math.min(prima[0],x0),Math.min(prima[1],y0),Math.max(prima[2],x0+w),Math.max(prima[3],y0+h)]:ora;d.num.forEach((q,j)=>{if(calore[j]!=null&&performance.now()-calore[j]<1300){z=[Math.min(z[0],q[1]*PW-90),Math.min(z[1],q[2]*PH-100),Math.max(z[2],q[1]*PW+90),Math.max(z[3],q[2]*PH+60)]}});z=z.map(Math.round);
+   mc.save();mc.beginPath();mc.rect(z[0],z[1],z[2]-z[0],z[3]-z[1]);mc.clip();mc.drawImage(P,z[0],z[1],z[2]-z[0],z[3]-z[1],z[0],z[1],z[2]-z[0],z[3]-z[1]);numeri(mc);if(z[3]>1650)firma(mc,PW/W);const [hx,hy]=punto(p);mc.globalCompositeOperation='lighter';mc.drawImage(testa,hx-120,hy-120);mc.restore();prima=[Math.round(hx-122),Math.round(hy-122),Math.round(hx+122),Math.round(hy+122)]}
+  if(t<fine)requestAnimationFrame(passo);else sfuma(io,performance.now())};requestAnimationFrame(passo)}
+function sfuma(io,t0){if(io!==viva)return;const a=Math.min(1,(performance.now()-t0)/420);pc.globalAlpha=Math.max(.12,a*a);pc.drawImage(F,0,0);pc.globalAlpha=1;if(a<1){E.v==='poster'&&intero(mc);requestAnimationFrame(()=>sfuma(io,t0))}else{pc.drawImage(F,0,0);viva=0;accendi()}}
+const poster=async()=>{intero(mc)};
+async function casa(){await monta();const [b,l]=await Promise.all([carica('casa'),carica('luz')]),c=$('#casa').getContext('2d'),[x,y,w,h]=HUECO;c.imageSmoothingQuality='high';c.drawImage(b,0,0);
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const t=tela(w*2,h*2),q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(finito,0,0,w*2,h*2);const g=E.caldo;E.caldo=0;firma(q,w*2/W);E.caldo=g;c.drawImage(t,x,y,w,h);c.globalCompositeOperation='multiply';c.drawImage(l,x,y,w,h);c.globalCompositeOperation='screen';c.fillStyle='rgba(255,250,246,.035)';c.fillRect(x,y,w,h);c.restore()}
+async function telefono(){const b=await carica('telefono-'+E.p+'-'+E.l),c=$('#telefono').getContext('2d'),n=E.nome||'Il tuo nome';c.drawImage(b,0,0);let t=124;c.font=t+'px SerifD, serif';while(t>64&&c.measureText(n).width>1290-180){t-=4;c.font=t+'px SerifD, serif'}
+ testo(c,n,645,2468,t,'center',E.nome?1:.6);if(E.tempo)testo(c,E.tempo,645,2468+92,76,'center',.96);c.font='600 33px Sans, sans-serif';c.fillStyle='rgba(251,245,232,.86)';c.textAlign='center';try{c.letterSpacing='7px'}catch(_){}c.fillText((E.p==='lungo'?'199 KM':'137 KM')+'   ·   23 MAGGIO 2027',645,2468+(E.tempo?156:84));try{c.letterSpacing='0px'}catch(_){}}
+const DIS={poster,casa,telefono};let vivo=0,in_corso=false,ancora=false;
+async function dipingi(){if(in_corso){ancora=true;return}in_corso=true;do{ancora=false;await DIS[E.v]()}while(ancora);in_corso=false}
+function accendi(){if(calmo){E.caldo=0;dipingi();return}E.caldo=1;const io=vivo=performance.now();const giro=()=>{if(io!==vivo)return;const d=performance.now()-io;E.caldo=Math.exp(-d/340);if(E.caldo<.012)E.caldo=0;dipingi();if(E.caldo)requestAnimationFrame(giro)};giro()}
+function vedi(v){E.v=v;document.querySelectorAll('.scena figure').forEach(f=>f.classList.toggle('vis',f.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>{const s=b.dataset.v===v;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});$('#salva').textContent=v==='telefono'?'Scarica lo sfondo gratis':'Sfondo gratis per il telefono';E.caldo=0;dipingi();conta('nc-vede-'+v)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)vedi(b.dataset.v)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const l=[...document.querySelectorAll('.tabs button')],b=l[(l.indexOf(document.activeElement)+d+3)%3];b.focus();vedi(b.dataset.v)});
+let scritto=false;
+$('#nome').addEventListener('input',e=>{E.nome=e.target.value.replace(/\s+/g,' ').trimStart();accendi();if(!scritto&&E.nome.trim().length>2){scritto=true;conta('nc-scrive')}});
+$('#tempo').addEventListener('input',e=>{const g=e.target.value.replace(/\D/g,'').slice(0,6);let s=g;if(g.length>4)s=g.slice(0,-4)+':'+g.slice(-4,-2)+':'+g.slice(-2);else if(g.length>2)s=g.slice(0,-2)+':'+g.slice(-2);e.target.value=s;E.tempo=s;accendi()});
+document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{E[r.name]=r.value;E.caldo=0;conta('nc-'+r.value);if(E.v==='poster')corri();else{corri();dipingi()}}));
+$('#poster').addEventListener('click',()=>{if(!viva){corri();conta('nc-ancora')}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
+const nomeFile=()=>'nove-colli-'+((E.nome||'poster').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'poster')+'.jpg';
+const file=async v=>{const p=E.v;E.v=v;E.caldo=0;if(v==='poster'){await monta();viva=0;pc.drawImage(F,0,0);calore=VIA[E.p].cime.map(()=>-1e9)}await DIS[v]();E.v=p;const b=await new Promise(o=>$('#'+v).toBlob(o,'image/jpeg',.92));return new File([b],nomeFile(),{type:'image/jpeg'})};
+const tocca=matchMedia('(pointer:coarse)').matches,puo=f=>{try{return navigator.canShare&&navigator.canShare({files:[f]})}catch(_){return false}};
+$('#salva').addEventListener('click',async()=>{if(E.v!=='telefono'){vedi('telefono');$('#scena').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});return}
+ conta('nc-salva');const f=await file('telefono');if(tocca&&puo(f)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)});
+if(tocca&&puo(new File([new Blob(['x'])],'x.jpg',{type:'image/jpeg'})))$('#manda').hidden=false;
+$('#manda').addEventListener('click',async()=>{conta('nc-manda');const f=await file(E.v);try{await navigator.share({files:[f],text:'mattehaven.com/nove-colli'})}catch(_){}});
+// Il nome può arrivare nel link, dopo il cancelletto: così non passa da nessun server.
+const h=new URLSearchParams(location.hash.slice(1));if(h.get('nome')){E.nome=$('#nome').value=h.get('nome').slice(0,28)}if(h.get('tempo')){E.tempo=$('#tempo').value=h.get('tempo').slice(0,8)}if(h.get('percorso')==='medio'){E.p='medio';$('input[value=medio]').checked=true}if(h.get('luce')==='notte'){E.l='notte';$('input[value=notte]').checked=true}
+document.fonts.load('236px SerifD','Il tuo nome').catch(()=>{}).then(()=>{if(['casa','telefono'].includes(h.get('vedi')))vedi(h.get('vedi'));corri();setTimeout(()=>{carica('casa');carica('luz');carica('telefono-'+E.p+'-'+E.l);carica('poster-'+E.p+(E.l==='alba'?'-notte':'-alba'));carica('luce-'+E.p+(E.l==='alba'?'-notte':'-alba'))},2600)});
+</script>
+</body>
+</html>
