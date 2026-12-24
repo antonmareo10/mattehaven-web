@@ -123,6 +123,20 @@ footer a{color:inherit}
 .barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
 @media(min-width:900px){.barra{display:none!important}}
 @media(max-width:899px){footer{padding-bottom:96px}}
+.mandar{margin:26px 0 0;padding:20px 18px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(35,39,43,.07),0 14px 34px rgba(35,39,43,.09)}
+.mandar h2{font-family:'MH Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.12;margin:0 0 6px}
+.mandar .m-sub{margin:0 0 14px;font-size:16px;line-height:1.4;color:#3F4347}
+.m-para{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.m-para button{font:inherit;font-size:16px;min-height:44px;padding:9px 15px;border-radius:999px;border:1.5px solid #CFC8BB;background:#fff;color:var(--tinta);cursor:pointer}
+.m-para button:hover{border-color:var(--tinta)}.m-para button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.m-para button:focus-visible,.m-guardar:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.m-globo{width:min(100%,308px);margin:0 0 0 auto;padding:5px 5px 10px;border-radius:16px 16px 4px 16px;background:#E8EFDF}
+.m-globo canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:12px;background:#ECE7E2}
+.m-globo p{margin:9px 8px 0;font-size:16px;line-height:1.38;color:#23272B;overflow-wrap:anywhere}
+.mandar .btn{background:var(--tinta);color:#fff;margin-top:16px}.mandar .btn:hover{filter:brightness(1.25)}
+.m-guardar{display:block;margin:4px auto 0;padding:11px 14px;min-height:44px;font:inherit;font-size:16px;color:var(--tinta);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.m-falta{margin:8px 0 0;font-size:15px;font-weight:600;color:#A4271B}
+body.para-otro h1{font-size:clamp(32px,5vw,46px)}
 </style>
 </head>
 <body data-tipo="puerto" data-nombre="Col d'Aubisque" data-idioma="es">
@@ -139,6 +153,7 @@ footer a{color:inherit}
 <label for="nombre">Nombre</label>
 <input id="nombre" autocomplete="name" maxlength="56" placeholder="Laura Gil" aria-describedby="juntos">
 <p class="ayuda" id="juntos">¿Lo subisteis juntos? Escribe los dos nombres. Si es un regalo, con el nombre basta.</p>
+<p class="m-falta" id="m-falta" role="alert" hidden>Escribe primero el nombre.</p>
 <label for="fechas">Año o tiempo, si lo sabes</label>
 <input id="fechas" inputmode="text" autocomplete="off" maxlength="40" placeholder="2019 · 1:12:34 · 7 subidas">
 <fieldset class="formatos" id="formatos"><legend>Formato</legend><div class="opcion"><label class="op"><input type="radio" name="formato" value="0"><span class="txt"><b>Grande enmarcada</b><small>60 × 80 cm · marco negro</small></span><span class="pr" data-precio="149"><s hidden></s><b>149 €</b></span></label></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="1"><span class="txt"><b>Lienzo</b><small>60 × 80 cm</small></span><span class="pr" data-precio="139"><s hidden></s><b>139 €</b></span></label></div><div class="opcion principal activa"><label class="op"><input type="radio" name="formato" value="2" checked><span class="txt"><b>Enmarcada · lista para colgar</b><small id="submarco">30 × 40 cm · marco de madera natural</small></span><span class="pr" data-precio="79"><s hidden></s><b>79 €</b></span></label><div class="colores" role="group" aria-label="Color del marco"><button type="button" data-c="madera" aria-pressed="true" aria-label="Madera natural" title="Madera natural" style="--m:#D4B288"></button><button type="button" data-c="negro" aria-pressed="false" aria-label="Negro" title="Negro" style="--m:#18181A"></button><button type="button" data-c="blanco" aria-pressed="false" aria-label="Blanco" title="Blanco" style="--m:#EEECE7"></button><button type="button" data-c="oscura" aria-pressed="false" aria-label="Madera oscura" title="Madera oscura" style="--m:#563C2A"></button><span id="nombrecolor">Madera natural</span></div><p class="beneficio">Llega montada y lista para colgar, con metacrilato. El regalo ya listo.</p></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="3"><span class="txt"><b>Solo la lámina</b><small>30 × 40 cm · papel mate</small></span><span class="pr" data-precio="39"><s hidden></s><b>39 €</b></span></label></div></fieldset>
@@ -148,8 +163,16 @@ footer a{color:inherit}
 <p class="confianza">Te mandamos la prueba antes de imprimirla · Si llega dañada o con un error nuestro, otra gratis · Pagas en Etsy, con su <a href="https://www.etsy.com/es/etsy-purchase-protection" rel="noopener">Protección de compras</a></p>
 <p class="plazo" id="plazo" hidden>Para Navidad: España, Portugal, Francia, Italia, Alemania y Reino Unido, pídela antes del 10 de diciembre; EE. UU., antes del 8 de diciembre; otros países, cuanto antes (<a href="../envios.html">plazos de entrega</a>).</p>
 <p class="plazo" id="regalo" hidden>Regalos y Reyes: la fecha de llegada que vale es la que te enseña Etsy al pagar. Si es un regalo y llega después del día, te mandamos gratis una tarjeta con tu lámina para imprimir y regalarla ese día.</p>
-<div class="dos"><button class="btn otro" id="copiar" type="button">Copiar mi texto</button><button class="btn otro" id="compartir" type="button">Compartir</button></div>
+<button class="btn otro" id="copiar" type="button">Copiar mi texto</button>
 <p class="aviso" id="aviso" role="status"></p>
+<section class="mandar" id="mandar" aria-labelledby="m-tit">
+<h2 id="m-tit">¿Te la tienen que regalar?</h2>
+<p class="m-sub">Mándala ya hecha, enmarcada y con el nombre puesto. Sale de tu móvil, por donde tú quieras.</p>
+<div class="m-para" role="group" aria-label="Para qué la mandas"><button type="button" data-m="indirecta" aria-pressed="true">Lánzale la indirecta</button><button type="button" data-m="gustara" aria-pressed="false">¿Le gustará?</button><button type="button" data-m="sorpresa" aria-pressed="false">Es sorpresa</button><button type="button" data-m="varios" aria-pressed="false">Entre varios</button></div>
+<div class="m-globo"><canvas id="m-lienzo" width="1080" height="1350" role="img" aria-label="La lámina enmarcada, en una pared con sol"></canvas><p id="m-texto">Por si andas pensando en qué regalarme: esta.</p></div>
+<button class="btn" id="m-mandar" type="button">Lanzar la indirecta</button>
+<button class="m-guardar" id="m-guardar" type="button">Guardar la foto</button>
+</section>
 <p class="nota">Es una vista previa del archivo real de la lámina. La tuya la dibujamos y la revisamos a mano antes de imprimirla. También enmarcada en 45 × 60 cm (109 €), en el mismo anuncio.</p>
 <figure class="real"><img src="img/real-ejemplo.jpg" alt="Una lámina 3D de MatteHaven impresa, en la mano" loading="lazy" width="640" height="800"><figcaption>Foto real de una de nuestras láminas, sin marco: esta es de una carrera (los 45K de CanfrancCanfranc). La tuya llega igual, con tu puerto. El nombre y el tiempo son de ejemplo.</figcaption></figure>
 </aside>
@@ -169,7 +192,7 @@ footer a{color:inherit}
 const D={"productos":[{"slug":"aubisque","etiqueta":"Col d'Aubisque","opcion":null,"w":1200,"h":1600,"prefijo":"","ejemplo":"1:24:30","grande":true,"solo":true}],"etsy":"https://mattehaven.etsy.com/listing/4641865897","color":"#B23A22","rebaja":null,"formatos":[{"id":"grande","etsy":"Black frame · 60 × 80 cm","precio":149,"label":"Grande enmarcada","sub":"60 × 80 cm · marco negro","corto":"Grande enmarcada, 60 × 80 cm","pie":"Grande enmarcada · 60 × 80 cm · marco negro","barra":"Grande 60 × 80"},{"id":"lienzo","etsy":"Canvas · 60 × 80 cm","precio":139,"label":"Lienzo","sub":"60 × 80 cm","corto":"Lienzo de 60 × 80 cm","pie":"Lienzo · 60 × 80 cm","barra":"Lienzo"},{"id":"marco","etsy":"Wood frame","precio":79,"marcos":[{"color":"madera","etsy":"Wood frame","precio":79,"nombre":"Madera natural","sub":"30 × 40 cm · marco de madera natural","corto":"Enmarcada en madera natural","pie":"Enmarcada en madera natural · 30 × 40 cm"},{"color":"negro","etsy":"Black frame","precio":79,"nombre":"Negro","sub":"30 × 40 cm · marco negro","corto":"Enmarcada en negro","pie":"Enmarcada en negro · 30 × 40 cm"},{"color":"blanco","etsy":"White frame","precio":79,"nombre":"Blanco","sub":"30 × 40 cm · marco blanco","corto":"Enmarcada en blanco","pie":"Enmarcada en blanco · 30 × 40 cm"},{"color":"oscura","etsy":"Dark wood frame","precio":79,"nombre":"Madera oscura","sub":"30 × 40 cm · marco de madera oscura","corto":"Enmarcada en madera oscura","pie":"Enmarcada en madera oscura · 30 × 40 cm"}],"label":"Enmarcada · lista para colgar","barra":"Enmarcada","sub":"30 × 40 cm · marco de madera natural","corto":"Enmarcada en madera natural","pie":"Enmarcada en madera natural · 30 × 40 cm"},{"id":"lamina","etsy":"No frame (print only)","precio":39,"label":"Solo la lámina","sub":"30 × 40 cm · papel mate","corto":"Solo la lámina, 30 × 40 cm","pie":"Solo la lámina · 30 × 40 cm · papel mate","barra":"Lámina"}],"txtF":{"envio":"envío incluido","entrega":"por mensaje de Etsy en 24 horas","antes":"(antes §)","elige":"En Etsy elige §.","y":" y ","pre":"","post":" €","dec":","}};
 const lienzo=document.getElementById('lienzo'),ctx=lienzo.getContext('2d');
 const nombre=document.getElementById('nombre'),fechas=document.getElementById('fechas'),aviso=document.getElementById('aviso');
-let actual=0,imgs=[],FMT=null;
+let actual=0,imgs=[],FMT=null,MANDA=null;
 // Pantalla táctil (28/11/2026): en el móvil, Etsy se abre en esta misma pestaña (ver «pedir», más abajo).
 const TACTIL=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 // La maqueta del motor (topo-3d.mjs, estilo atlas), en píxeles de la lámina impresa: 3543 × 4724.
@@ -206,6 +229,7 @@ async function dibujar(){
   escribir(t.nom,SERIF,tam,YN,'#23272B',s);
   const g=t.tiempo&&D.productos[actual].grande?1.4:1;
   escribir(t.det,SANS,A*(t.tiempo?0.028*g:0.019),YN+H*(t.tiempo?0.036+0.009*(g-1)/0.4:0.031),D.color,s);
+  if(MANDA)MANDA();
 }
 // El texto para la casilla de personalización de Etsy, como lo pide el anuncio: «Name — dates».
 function personalizacion(){return [nombre.value.trim(),fechas.value.trim()].filter(Boolean).join(' — ')}
@@ -255,9 +279,61 @@ function iniciarFormatos(D, alCambiar) {
   document.querySelectorAll('#formatos input[name=formato]').forEach((r) => r.addEventListener('change', () => { i = +r.value; pintar() }))
   document.querySelectorAll('#formatos .colores button').forEach((b) => b.addEventListener('click', () => { color = b.dataset.c; i = F.findIndex((f) => f.marcos); pintar() }))
   pintar()
-  return { actual }
+  return { actual, dinero, precio: () => rebajado(actual().precio) }   // dinero y precio: los usa mandar.mjs
 }
-function guia(){const g=document.getElementById('guia'),a=FMT&&FMT.actual();if(g&&a)escribirGuia(g,D.txtF,[D.productos[actual].opcion,a.etsy],TACTIL?'':"Etsy se abre en otra pestaña.")}
+function guia(){const g=document.getElementById('guia'),a=FMT&&FMT.actual();if(g&&a)escribirGuia(g,D.txtF,[D.productos[actual].opcion,a.etsy],TACTIL?'':"Etsy se abre en otra pestaña.");if(MANDA)MANDA()}
+function iniciarMandar(T, pag, fichero) {
+  const id = (x) => document.getElementById(x), bloque = id('mandar'), tela = id('m-lienzo'), g = tela.getContext('2d'), fotos = {}
+  let tipo = 'indirecta', listo = null, cerca = false, reloj = 0, turno = 0
+  const foto = (src) => fotos[src] || (fotos[src] = new Promise((ok, mal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = mal; im.src = src }))
+  const cuenta = (e) => { if (window.mhCuenta) window.mhCuenta(e + '-' + pag, true) }
+  const quien = () => nombre.value.trim().replace(/\s*[&+]\s*/g, ' y ')
+  const precio = () => { const a = FMT && FMT.actual(); if (!a || !FMT.precio) return null; const v = FMT.precio(); return [FMT.dinero(v), FMT.dinero(Math.floor(v / 8) + 1)] }
+  const rellena = (t) => { const p = precio() || ['', '']; return t.replace('§n', quien()).replace('§x', T.lugar).replace('§p', p[0]).replace('§c', p[1]) }
+  function direccion() {
+    const u = new URL(location.href); for (const k of [...u.searchParams.keys()]) if (/^(fbclid|gclid|mibextid|i|s|utm_.*)$/.test(k)) u.searchParams.delete(k)
+    if (tipo === 'indirecta') u.searchParams.set('i', '1'); if (tipo === 'sorpresa') u.searchParams.set('s', '1'); return u.href
+  }
+  // La escena: pared con sol de ventana (foto), sombra del cuadro, moldura del color elegido y la lámina, multiplicadas por la luz.
+  async function pinta() {
+    const mio = ++turno, a = FMT && FMT.actual(), con = (D.formatos || []).find((f) => f.marcos), color = (a && a.color) || (con && con.marcos[0].color) || 'madera'
+    const [pared, marco] = await Promise.all([foto('img/pared-luz.jpg'), foto('img/marco-' + color + '.jpg')]); if (mio !== turno) return
+    const X = 104, Y = 96, W = 872, H = Math.round(W * marco.naturalHeight / marco.naturalWidth), e = Math.round(W * 48 / marco.naturalWidth), x = X + e, y = Y + e, w = W - 2 * e, h = H - 2 * e
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.imageSmoothingQuality = 'high'; g.drawImage(pared, 0, 0, 1080, 1350)
+    g.save(); g.beginPath(); g.rect(0, 0, 1080, 1350); g.rect(X, Y, W, H); g.clip('evenodd')
+    for (const [dx, dy, b, o] of [[3, 5, 8, .34], [14, 22, 34, .30], [30, 48, 90, .22]]) { g.shadowColor = 'rgba(52,44,58,' + o + ')'; g.shadowBlur = b; g.shadowOffsetX = dx; g.shadowOffsetY = dy; g.fillStyle = '#000'; g.fillRect(X, Y, W, H) }
+    g.restore(); g.globalCompositeOperation = 'multiply'
+    g.save(); g.beginPath(); g.rect(X, Y, W, H); g.rect(x, y, w, h); g.clip('evenodd'); g.drawImage(marco, X, Y, W, H); g.restore()
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); const k = Math.max(w / lienzo.width, h / lienzo.height); g.drawImage(lienzo, x + (w - lienzo.width * k) / 2, y + (h - lienzo.height * k) / 2, lienzo.width * k, lienzo.height * k)
+    for (const [x0, y0, x1, y1, o, n] of [[x, y, x, y + 26, .42, 26], [x, y, x + 18, y, .30, 18]]) { const s = g.createLinearGradient(x0, y0, x1, y1); s.addColorStop(0, 'rgba(40,34,44,' + o + ')'); s.addColorStop(1, 'rgba(40,34,44,0)'); g.fillStyle = s; g.fillRect(x, y, x1 === x0 ? w : n, x1 === x0 ? n : h) }
+    g.restore(); g.globalCompositeOperation = 'source-over'
+    listo = null; tela.toBlob((b) => { if (b && mio === turno) listo = new File([b], fichero, { type: 'image/jpeg' }) }, 'image/jpeg', .9)
+  }
+  function texto() { id('m-texto').textContent = rellena(quien() ? T.tipos[tipo][2] : T.tipos[tipo][2].replace('§n', '…')); id('m-mandar').textContent = T.tipos[tipo][1] }
+  function refresca() { texto(); if (!cerca) return; clearTimeout(reloj); reloj = setTimeout(() => pinta().catch(() => {}), 220) }
+  function falta() { if (quien()) return false; const f = id('m-falta'); f.hidden = false; nombre.focus(); nombre.scrollIntoView({ block: 'center' }); return true }
+  document.querySelectorAll('.m-para button').forEach((b) => b.addEventListener('click', () => { tipo = b.dataset.m; document.querySelectorAll('.m-para button').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); texto() }))
+  nombre.addEventListener('input', () => { id('m-falta').hidden = true })
+  id('m-mandar').addEventListener('click', async () => {
+    if (falta()) return
+    const t = rellena(T.tipos[tipo][2]) + ' ' + direccion(); cuenta('mandar-' + tipo)
+    if (listo && navigator.canShare && navigator.canShare({ files: [listo] })) { try { await navigator.share({ files: [listo], text: t }); return } catch (e) { if (e && e.name === 'AbortError') return } }
+    const u = 'https://wa.me/?text=' + encodeURIComponent(t); if (TACTIL) location.href = u; else window.open(u, '_blank', 'noopener')
+  })
+  id('m-guardar').addEventListener('click', async () => {
+    if (falta()) return
+    if (!listo) { await pinta().catch(() => {}); await new Promise((ok) => setTimeout(ok, 350)) } if (!listo) return
+    cuenta('guardar-foto'); const a = document.createElement('a'); a.href = URL.createObjectURL(listo); a.download = fichero; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+  })
+  if ('IntersectionObserver' in window) { const o = new IntersectionObserver(([v]) => { if (v.isIntersecting) { cerca = true; o.disconnect(); refresca() } }, { rootMargin: '500px' }); o.observe(bloque) } else cerca = true
+  // Quien llega por un enlace mandado: la página le habla a él o a ella.
+  const q = new URLSearchParams(location.search), l = q.get('i') === '1' ? 'indirecta' : q.get('s') === '1' ? 'sorpresa' : ''
+  if (l && quien()) {
+    document.body.classList.add('para-otro'); document.querySelector('h1').textContent = rellena(T.llega[l][0]); document.querySelector('p.sub').textContent = rellena(T.llega[l][1]); cuenta('llega-' + l)
+    if (l === 'sorpresa') { tipo = 'vuelta'; bloque.querySelector('h2').hidden = true; bloque.querySelector('.m-sub').hidden = true; bloque.querySelector('.m-para').hidden = true } else bloque.hidden = true
+  }
+  texto(); return refresca
+}
 function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.value.trim();if(n)q.set('name',n);if(f)q.set('dates',f);if(D.productos.length>1&&(n||f||actual))q.set('route',D.productos[actual].slug);const s=q.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
 {const Q=new URLSearchParams(location.search),qn=Q.get('name'),qf=Q.get('dates'),qr=(Q.get('route')||'').toLowerCase();
   if(qn)nombre.value=qn.slice(0,56);if(qf)fechas.value=qf.slice(0,40);
@@ -275,16 +351,11 @@ PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEven
 // Barra fija del móvil (23/12/2026): sale cuando el botón principal no está en pantalla, como en las páginas de carreras.
 if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}
 document.getElementById('copiar').addEventListener('click',copiar);
-document.getElementById('compartir').addEventListener('click',async()=>{
-  const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));
-  const fichero=new File([blob],"mi-lamina.jpg",{type:'image/jpeg'});
-  try{if(navigator.canShare&&navigator.canShare({files:[fichero]})){await navigator.share({files:[fichero],url:location.href});return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="mi-lamina.jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-});
 // Primero las dos fuentes de la lámina: sin ellas el nombre saldría con otra letra y otro ancho.
 (document.fonts?Promise.all([document.fonts.load("40px 'MH Serif'"),document.fonts.load("600 40px 'MH Sans'")]).catch(()=>{}):Promise.resolve()).then(dibujar);
 D.productos.forEach((_,i)=>{if(i!==actual)cargar(i).catch(()=>{})});
 if(D.formatos.length){FMT=iniciarFormatos(D,()=>guia());guia();if(D.rebaja&&new Date().toLocaleDateString('sv')<=D.rebaja.hasta)document.getElementById('rebaja').hidden=false}
+MANDA=iniciarMandar({"titulo":"¿Te la tienen que regalar?","sub":"Mándala ya hecha, enmarcada y con el nombre puesto. Sale de tu móvil, por donde tú quieras.","grupo":"Para qué la mandas","guardar":"Guardar la foto","falta":"Escribe primero el nombre.","alt":"La lámina enmarcada, en una pared con sol","tipos":{"indirecta":["Lánzale la indirecta","Lanzar la indirecta","Por si andas pensando en qué regalarme: esta."],"gustara":["¿Le gustará?","Preguntar","¿Qué te parece esta para §n? Es la lámina §x, con su nombre."],"sorpresa":["Es sorpresa","Preguntar en secreto","No digas nada: es para §n. ¿Te acuerdas de en qué año lo subió, o de cuánto tardó? Ponlo aquí y me la devuelves:"],"varios":["Entre varios","Mandar al grupo","Para §n: §p entre ocho son menos de §c por cabeza. ¿Os gusta? Decídmelo por privado."],"vuelta":["","Devolver","Ya está. Así queda:"]},"llega":{"indirecta":["Una indirecta de §n","Es la lámina §x, con su nombre ya puesto. La prueba te la mando a ti antes de imprimirla, y en el paquete no va ningún precio."],"sorpresa":["Es una sorpresa para §n","¿Te acuerdas de en qué año lo subió, o de cuánto tardó? Escríbelo aquí abajo y toca «Devolver»."]},"lugar":"del Col d'Aubisque"},'aubisque-es',"mi-lamina.jpg");
 </script>
 </body>
 </html>
