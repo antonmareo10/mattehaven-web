@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Run the Borders: see it with your name</title>
+<meta name="description" content="Type your name and see your 109K loop at sunrise, or at moonrise.">
+<meta name="theme-color" content="#120F18">
+<meta property="og:title" content="Run the Borders. One loop, sunrise to moonrise.">
+<meta property="og:description" content="Type your name and see your print.">
+<meta property="og:image" content="https://mattehaven.com/run-the-borders/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Scottish Borders at sunrise from above, with the whole 109K loop lit up">
+<meta property="og:url" content="https://mattehaven.com/run-the-borders/"><meta property="og:type" content="website"><meta property="og:site_name" content="MatteHaven"><meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mattehaven.com/run-the-borders/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="letra/serif.woff2" crossorigin>
+<link rel="preload" as="image" href="img/poster-loop-alba.webp" fetchpriority="high">
+<style>
+@font-face{font-family:SerifD;src:url(letra/serif.woff2) format("woff2");font-display:block}
+@font-face{font-family:Sans;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sans;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--notte:#120F18;--notte2:#1C1824;--riga:#3A3346;--carta:#FBF5E8;--piano:#C9BFD0;--luce:#FFC062}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--notte);color:var(--carta);font:400 17px/1.45 Sans,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:0 max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+header{display:flex;justify-content:space-between;gap:12px;padding:16px 0 12px;font-size:15px;color:var(--piano)}
+header b{font-weight:600;color:var(--carta)}
+main{display:grid;gap:18px;align-content:start}
+.scena{position:relative;z-index:0;height:min(56svh,124vw);display:grid;place-items:center}
+.scena figure{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.scena figure.vis{opacity:1;visibility:visible;transition:opacity .35s ease}
+canvas{display:block;max-width:100%;max-height:100%;height:100%;width:auto;object-fit:contain}
+#poster{cursor:pointer;border-radius:3px;box-shadow:0 18px 60px -12px #000c}
+#casa{border-radius:6px}
+.tel{position:relative;height:100%;aspect-ratio:1290/2796;container-type:size;border-radius:clamp(26px,4.4svh,44px);overflow:hidden;box-shadow:0 0 0 2px #4A4257,0 0 0 7px #0A080E,0 24px 60px -14px #000}
+.tel canvas{width:100%;height:100%;max-width:none}
+.ora{position:absolute;inset:7.6% 0 auto;text-align:center;color:#fff;text-shadow:0 1px 14px #3a1f4a55;pointer-events:none}
+.ora span{display:block;font-weight:600;font-size:2.5cqh;opacity:.95}
+.ora strong{display:block;font:600 11cqh/1.02 Sans,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font:400 clamp(30px,8.2vw,46px)/1.08 SerifD,serif;letter-spacing:-.005em;text-wrap:balance}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--notte2);border-radius:12px;padding:4px}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:11px 6px;border-radius:9px;color:var(--piano);font-weight:600;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.tabs button[aria-selected=true]{background:var(--carta);color:#1B1622}
+.dice{min-height:2.9em;margin:-4px 0 12px;font:400 19px/1.45 SerifD,serif;color:var(--luce);text-wrap:balance}
+form{position:relative;z-index:1;display:grid;gap:12px}
+.due{display:grid;grid-template-columns:1fr 8.2em;gap:10px}
+label span{display:block;font-weight:600;margin-bottom:5px}
+input[type=text]{width:100%;font:400 19px/1.2 Sans,system-ui,sans-serif;color:var(--carta);background:var(--notte2);border:1.5px solid var(--riga);border-radius:12px;padding:14px;outline:0;transition:border-color .2s}
+input[type=text]::placeholder{color:#93889E}
+input[type=text]:focus{border-color:var(--luce)}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;background:var(--notte2);border-radius:12px;padding:4px;min-width:0}
+legend{position:absolute;clip-path:inset(50%)}
+.perc{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.perc input{position:absolute;opacity:0;inset:0}
+.perc i{font-style:normal;display:block;text-align:center;padding:11px 4px;border-radius:9px;color:var(--piano);font-weight:600;transition:background .2s,color .2s}
+.perc input:checked+i{background:var(--carta);color:#1B1622}
+.azioni{display:grid;gap:10px}
+.salva,.manda{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:12px;padding:16px 18px;font-weight:600;font-size:18px;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .12s}
+.salva{background:var(--luce);color:#24180A}
+.salva:active,.manda:active{transform:scale(.985)}
+.manda{border:1.5px solid var(--riga)}
+:is(.salva,.manda,.tabs button,summary,a):focus-visible,.perc input:focus-visible+i{outline:3px solid var(--luce);outline-offset:3px}
+@media(hover:hover){.salva:hover{background:#FFD08A}.manda:hover{border-color:var(--piano)}.tabs button[aria-selected=false]:hover{color:var(--carta)}}
+.nota{color:var(--piano);font-size:15px}
+footer{color:var(--piano);font-size:15px;border-top:1px solid var(--riga);margin-top:8px;padding-top:16px;display:grid;gap:8px}
+footer a{color:var(--carta)}
+summary{cursor:pointer}
+@media(min-width:860px){
+ main{grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;align-content:center}
+ .scena{height:min(86svh,900px)}
+ header{padding:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<header><b>MatteHaven for Run the Borders</b><span>Private preview</span></header>
+<main>
+ <div class="scena" id="scena">
+  <figure class="vis" data-v="poster"><canvas id="poster" width="1500" height="2000" role="img" aria-label="The print: the Borders at sunrise, the loop lit up and your name"></canvas></figure>
+  <figure data-v="casa"><canvas id="casa" width="1200" height="1500" role="img" aria-label="The print in a black frame, hanging above a desk"></canvas></figure>
+  <figure data-v="telefono"><div class="tel"><canvas id="telefono" width="1290" height="2796" role="img" aria-label="The phone wallpaper with your name"></canvas><div class="ora" aria-hidden="true"><span>Sunday 22 August</span><strong>7:00</strong></div></div></figure>
+ </div>
+ <div>
+  <p class="dice" id="dice"></p>
+  <form id="f" autocomplete="off">
+   <h1>Type your name.</h1>
+   <div class="due">
+    <label><span>Name</span><input type="text" id="nome" maxlength="28" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name"></label>
+    <label><span>Time</span><input type="text" id="tempo" maxlength="8" inputmode="numeric" enterkeyhint="done" placeholder="17:42:08"></label>
+   </div>
+   <div class="scelte" style="grid-template-columns:1fr"><fieldset><legend>Light</legend><label class="perc"><input type="radio" name="l" value="alba" checked><i>Sunrise</i></label><label class="perc"><input type="radio" name="l" value="notte"><i>Moonrise</i></label></fieldset></div>
+   <div class="tabs" role="tablist" aria-label="Where you want to see it">
+    <button type="button" role="tab" aria-selected="true" data-v="poster">Print</button><button type="button" role="tab" aria-selected="false" data-v="casa">On the wall</button><button type="button" role="tab" aria-selected="false" data-v="telefono">Phone</button>
+   </div>
+   <div class="azioni"><button class="salva" type="button" id="salva">Free wallpaper for your phone</button><button class="manda" type="button" id="manda" hidden>Send it to a friend</button></div>
+   <p class="nota">Your name stays on your phone. We don’t send it anywhere.</p>
+  </form>
+  <footer>
+   <p>This is a preview, so nothing is for sale here. Made by Antonio, from MatteHaven: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p>
+   <details><summary>Where it all comes from</summary><p>Route: the 109K GPX from breakingstrain.co.uk. Hills and trees: Scottish Government laser survey, phases 1, 3 and 4 (Crown copyright Scottish Government, SEPA and Scottish Water 2012; Crown copyright Scottish Government, SEPA and Fugro 2020; <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3</a>); further away, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Rivers: contains OS data © Crown copyright and database right 2026. Colours: contains modified Copernicus Sentinel data, July 2026. Sunrise and moonrise in Melrose on 21 August 2027: US Naval Observatory. Sky: Poly Haven (CC0). Moon and town lights: NASA. Stars: Yale Bright Star Catalogue. Room: Pexels. The fonts are on our own site and <a href="../privacy">we count visits without cookies</a>.</p></details>
+  </footer>
+ </div>
+</main>
+<script>
+const C={"slug":"run-the-borders","ev":"rb","nombre0":"Your name","ruta0":"loop","rutas":{"loop":{"via":[[0.2197,0.5999],[0.2235,0.5991],[0.2309,0.5971],[0.2378,0.597],[0.2443,0.5945],[0.2487,0.5921],[0.2549,0.59],[0.2604,0.5877],[0.2648,0.5856],[0.2708,0.584],[0.2753,0.5832],[0.2834,0.5829],[0.2914,0.5807],[0.2999,0.5814],[0.308,0.5815],[0.3166,0.5801],[0.3252,0.5808],[0.3339,0.5817],[0.3425,0.5828],[0.3506,0.5834],[0.3589,0.584],[0.3666,0.5851],[0.3714,0.5838],[0.3708,0.5826],[0.3735,0.5811],[0.3745,0.579],[0.378,0.5755],[0.377,0.575],[0.3836,0.5732],[0.3914,0.573],[0.3989,0.5732],[0.3998,0.5709],[0.3995,0.569],[0.3991,0.5667],[0.4,0.5644],[0.3997,0.5622],[0.4042,0.5594],[0.4121,0.5594],[0.4134,0.5565],[0.4108,0.5544],[0.4153,0.5541],[0.4213,0.5538],[0.4263,0.552],[0.4292,0.5499],[0.4365,0.55],[0.4442,0.5495],[0.4518,0.5491],[0.4594,0.5494],[0.4664,0.549],[0.4725,0.5477],[0.478,0.5462],[0.4819,0.5445],[0.4819,0.5425],[0.4829,0.5404],[0.4839,0.5384],[0.4824,0.5357],[0.4811,0.5329],[0.4816,0.5304],[0.4841,0.5285],[0.4915,0.5282],[0.494,0.5267],[0.4976,0.5249],[0.5039,0.5257],[0.5067,0.5257],[0.5063,0.5239],[0.5058,0.5222],[0.5054,0.5207],[0.505,0.5191],[0.5043,0.5174],[0.4982,0.5158],[0.4941,0.5142],[0.492,0.5124],[0.4901,0.5106],[0.4874,0.5092],[0.4856,0.5074],[0.4842,0.5061],[0.4833,0.5049],[0.4824,0.5034],[0.4815,0.5019],[0.48,0.5005],[0.4788,0.499],[0.4773,0.4976],[0.4773,0.496],[0.4763,0.4948],[0.4761,0.4936],[0.4801,0.4928],[0.4795,0.4912],[0.4789,0.4897],[0.4786,0.4884],[0.4783,0.4873],[0.4781,0.4863],[0.4784,0.4852],[0.484,0.4849],[0.4904,0.4856],[0.4951,0.4846],[0.4948,0.4835],[0.4994,0.4826],[0.5044,0.4827],[0.5038,0.4814],[0.5087,0.4809],[0.5148,0.4808],[0.519,0.4812],[0.5212,0.4818],[0.5271,0.4814],[0.5293,0.4819],[0.5344,0.4815],[0.5367,0.483],[0.5344,0.4844],[0.5342,0.4865],[0.5397,0.4867],[0.5445,0.4873],[0.5505,0.4869],[0.5552,0.4863],[0.5616,0.4864],[0.5641,0.4876],[0.5577,0.488],[0.5544,0.4889],[0.5554,0.4903],[0.5534,0.491],[0.5476,0.4912],[0.5415,0.4917],[0.5418,0.4931],[0.5455,0.4943],[0.55,0.4954],[0.5544,0.4965],[0.5567,0.4979],[0.5613,0.4988],[0.5668,0.4998],[0.5725,0.5007],[0.5773,0.5019],[0.579,0.5032],[0.579,0.5045],[0.582,0.5056],[0.5883,0.5064],[0.59,0.5079],[0.5931,0.5091],[0.5979,0.5096],[0.6032,0.5107],[0.6077,0.5122],[0.6126,0.5135],[0.6184,0.5145],[0.6227,0.5154],[0.6243,0.5171],[0.629,0.5183],[0.6355,0.5185],[0.6388,0.5187],[0.6458,0.5195],[0.652,0.52],[0.6584,0.5208],[0.6651,0.5218],[0.6718,0.5229],[0.6785,0.5239],[0.6845,0.5252],[0.6892,0.5268],[0.6924,0.5286],[0.6951,0.5305],[0.6974,0.5324],[0.6977,0.5343],[0.6956,0.5362],[0.6934,0.5379],[0.6928,0.5398],[0.6906,0.5417],[0.6895,0.5439],[0.6914,0.5456],[0.6939,0.547],[0.6988,0.5488],[0.7022,0.5508],[0.6986,0.5522],[0.6928,0.5533],[0.6948,0.5554],[0.6996,0.557],[0.7035,0.5591],[0.7104,0.5604],[0.7162,0.5616],[0.7236,0.5611],[0.731,0.5591],[0.7383,0.5574],[0.7452,0.5561],[0.748,0.5579],[0.7514,0.5598],[0.7557,0.562],[0.7603,0.5651],[0.7655,0.5675],[0.7723,0.5696],[0.7778,0.5722],[0.7854,0.5734],[0.7877,0.5772],[0.7876,0.5791],[0.7889,0.5811],[0.793,0.5831],[0.7997,0.5834],[0.804,0.5837],[0.812,0.5852],[0.8146,0.5871],[0.8066,0.5864],[0.8126,0.5871],[0.8202,0.5883],[0.8291,0.59],[0.8369,0.5907],[0.8432,0.5916],[0.8496,0.594],[0.8483,0.5932],[0.8471,0.5928],[0.8513,0.5948],[0.8464,0.595],[0.8408,0.5961],[0.8334,0.5948],[0.8304,0.5952],[0.8369,0.5973],[0.8435,0.5994],[0.8502,0.601],[0.8573,0.6034],[0.8645,0.6071],[0.8719,0.6102],[0.8783,0.6137],[0.8724,0.614],[0.8662,0.6129],[0.86,0.612],[0.8591,0.6127],[0.8582,0.6152],[0.8591,0.6209],[0.8562,0.6262],[0.8518,0.6321],[0.8543,0.6363],[0.8602,0.6391],[0.8529,0.6428],[0.8457,0.6465],[0.8429,0.6504],[0.8412,0.6548],[0.8461,0.6559],[0.8427,0.6574],[0.8463,0.6602],[0.8443,0.6626],[0.8476,0.6647],[0.8374,0.6656],[0.8275,0.6662],[0.8203,0.6658],[0.8122,0.6661],[0.8086,0.6673],[0.7991,0.6713],[0.7935,0.6761],[0.7899,0.6807],[0.7794,0.6834],[0.7732,0.6859],[0.7694,0.6865],[0.762,0.6849],[0.751,0.6849],[0.7405,0.6853],[0.7348,0.687],[0.7376,0.6903],[0.7383,0.6946],[0.7425,0.6987],[0.7517,0.7019],[0.755,0.706],[0.7579,0.7105],[0.7568,0.7147],[0.7561,0.7184],[0.7465,0.7201],[0.7406,0.7235],[0.7462,0.7278],[0.7541,0.7319],[0.7636,0.7356],[0.771,0.7401],[0.7787,0.7443],[0.7819,0.7493],[0.7812,0.7537],[0.7812,0.7589],[0.777,0.7626],[0.7839,0.7674],[0.7928,0.7721],[0.7983,0.7777],[0.8047,0.7831],[0.8085,0.7888],[0.8109,0.7947],[0.8116,0.8006],[0.8083,0.8058],[0.8103,0.812],[0.8109,0.8182],[0.8095,0.8244],[0.8037,0.8283],[0.805,0.8331],[0.7923,0.8331],[0.7792,0.8277],[0.7661,0.8261],[0.7528,0.8261],[0.7391,0.8242],[0.7267,0.8179],[0.7155,0.8122],[0.7036,0.8068],[0.692,0.8053],[0.6804,0.8033],[0.6664,0.8032],[0.6524,0.8034],[0.6389,0.8036],[0.6268,0.8031],[0.6169,0.8069],[0.6045,0.8035],[0.5927,0.799],[0.5794,0.7964],[0.5659,0.7973],[0.553,0.7984],[0.5408,0.8009],[0.5297,0.8033],[0.5188,0.8069],[0.5064,0.8104],[0.4925,0.812],[0.4784,0.8132],[0.4645,0.8121],[0.454,0.8175],[0.4428,0.823],[0.4298,0.8253],[0.421,0.8212],[0.4151,0.8155],[0.4049,0.8116],[0.3942,0.8095],[0.3858,0.8023],[0.3751,0.7998],[0.3635,0.8005],[0.3524,0.804],[0.3398,0.8077],[0.3321,0.8134],[0.3271,0.8175],[0.3128,0.817],[0.2989,0.8193],[0.2847,0.8202],[0.2703,0.8209],[0.2555,0.8212],[0.2408,0.8217],[0.2268,0.8246],[0.2129,0.8241],[0.2135,0.8181],[0.2164,0.811],[0.2162,0.8065],[0.2046,0.8107],[0.1977,0.8099],[0.1885,0.8091],[0.1763,0.8138],[0.1742,0.8106],[0.1762,0.8042],[0.1747,0.7998],[0.1736,0.795],[0.1771,0.7896],[0.1773,0.7841],[0.1747,0.7789],[0.1802,0.7765],[0.1889,0.7708],[0.1952,0.7648],[0.2007,0.7597],[0.2086,0.7556],[0.2084,0.7507],[0.2049,0.747],[0.1935,0.7453],[0.1926,0.7404],[0.1881,0.7367],[0.1761,0.7357],[0.1721,0.7342],[0.1754,0.7314],[0.1663,0.7321],[0.1707,0.7261],[0.1826,0.7233],[0.1943,0.7208],[0.2056,0.7182],[0.2121,0.7159],[0.2113,0.7115],[0.2086,0.7091],[0.2105,0.7034],[0.2071,0.7016],[0.2094,0.6984],[0.2046,0.6949],[0.2024,0.6904],[0.201,0.6869],[0.1909,0.6846],[0.1971,0.6797],[0.2032,0.6743],[0.2114,0.6699],[0.2214,0.6669],[0.229,0.6626],[0.2279,0.6609],[0.2255,0.6581],[0.223,0.6533],[0.2217,0.6497],[0.2198,0.6468],[0.2174,0.6443],[0.2119,0.642],[0.2029,0.642],[0.1932,0.6437],[0.1862,0.6423],[0.1818,0.6382],[0.1772,0.6361],[0.1789,0.6342],[0.1769,0.6311],[0.1696,0.6314],[0.1678,0.6303],[0.1716,0.6283],[0.1769,0.6261],[0.1681,0.6258],[0.162,0.6247],[0.154,0.6262],[0.1468,0.628],[0.1398,0.6297],[0.1357,0.6298],[0.1285,0.6308],[0.1226,0.6299],[0.1244,0.6268],[0.1274,0.6248],[0.127,0.6219],[0.1233,0.6195],[0.1253,0.6168],[0.1336,0.6146],[0.1424,0.6127],[0.1512,0.6109],[0.16,0.6111],[0.1682,0.6108],[0.175,0.6088],[0.1785,0.6067],[0.1863,0.6047],[0.1947,0.6034],[0.204,0.6027],[0.2118,0.6014],[0.2192,0.5994]],"cime":[0.006,0.0705,0.269,0.4619,0.668,0.8544],"num":[["Melrose",0.2317,0.5614],["Dryburgh",0.3946,0.5387],["Kelso",0.5604,0.458],["Jedburgh",0.8334,0.5475],["Hawick",0.8824,0.7983],["Selkirk",0.1357,0.6815]]}},"tam":27,"crece":0.9,"zona":190,"golpe":{"loop":620},"sitios":{"loop":["Melrose, km 1","Dryburgh, km 8","Kelso, km 30","Jedburgh, km 51","Hawick, km 73","Selkirk, km 94"]},"salida":{"loop":"Melrose, 6:00. Off you go."},"dice":{"alba":"5:54. The sun comes up six minutes before you start.","notte":"21:03. The moon comes up where the sun did."},"tel":{"loop":"109 KM   ·   21 AUGUST 2027"},"salva1":"Free wallpaper for your phone","salva2":"Download the free wallpaper"},VIA=C.rutas;
+const $=s=>document.querySelector(s),img={},HUECO=[332,210,533,711],LUCE='255,192,98',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const carica=n=>img[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=no;i.src='img/'+n+'.webp'});
+const E={nome:'',tempo:'',p:C.ruta0,l:'alba',v:'poster',caldo:0};
+const conta=e=>{try{window.mhCuenta&&window.mhCuenta(e,true)}catch(_){}};
+const tela=(w,h)=>{const t=document.createElement('canvas');t.width=w;t.height=h;return t},PW=1500,PH=2000;
+// Le stesse misure del poster da stampare (3543 × 4724): la prova è quello che esce dalla stampante.
+const W=3543,M=212,Y=4270;
+function testo(c,s,x,y,t,al,op=1){c.font=t+'px SerifD, serif';c.textAlign=al;c.textBaseline='alphabetic';c.globalAlpha=op;const k=E.caldo;
+ if(k>.01){c.save();c.shadowColor=`rgba(${LUCE},${.9*k})`;c.shadowBlur=t*c.getTransform().a*(.12+.5*k);c.fillStyle=`rgb(255,${Math.round(245-20*k)},${Math.round(232-80*k)})`;c.fillText(s,x,y);c.fillText(s,x,y);c.restore()}
+ c.fillStyle='#FBF5E8';c.fillText(s,x,y);c.globalAlpha=1}
+function firma(c,k){const n=E.nome||C.nombre0,t0=E.tempo;let t=236;c.save();c.scale(k,k);const mis=()=>{c.font=t+'px SerifD, serif';return c.measureText(n).width+(t0?c.measureText(t0).width:0)};
+ while(t>110&&mis()>W-2*M-(t0?260:0))t-=4;testo(c,n,M,Y,t,'left',E.nome?1:.5);if(t0)testo(c,t0,W-M,Y,t,'right');c.restore()}
+// I numeri dei colli: spenti finché la luce non arriva in cima.
+function numero(c,q,k,caldo){const y=q[2]*PH,t=C.tam*(1+C.crece*caldo);c.save();c.globalAlpha=k;c.font=t+'px SerifD, serif';c.textAlign='center';c.textBaseline='alphabetic';const mw=c.measureText(q[0]).width/2+24,x=Math.min(Math.max(q[1]*PW,mw),PW-mw);c.fillStyle='#FFF6E2';c.shadowColor='#0A1020';c.shadowBlur=20;c.fillText(q[0],x,y);c.shadowColor='#FFB95E';c.shadowBlur=15+40*caldo;c.fillText(q[0],x,y);if(caldo>.05)c.fillText(q[0],x,y);c.restore()}
+// Lo stato del poster: P è quello che è già acceso; F il poster finito.
+const P=tela(PW,PH),F=tela(PW,PH),K=tela(PW/2,PH/2),T=tela(PW,PH),pc=P.getContext('2d'),fc=F.getContext('2d'),kc=K.getContext('2d'),tc=T.getContext('2d'),mc=$('#poster').getContext('2d');
+let caso='',S=null,L=null,av=0,viva=0,calore=[];
+const penna=(()=>{const r=64,t=tela(2*r,2*r),c=t.getContext('2d'),g=c.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.45,'rgba(0,0,0,.26)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,2*r,2*r);return t})();
+const testa=(()=>{const r=120,t=tela(2*r,2*r),c=t.getContext('2d'),g=c.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(255,250,232,1)');g.addColorStop(.07,'rgba(255,238,196,.95)');g.addColorStop(.2,'rgba(255,200,116,.42)');g.addColorStop(.5,'rgba(255,170,80,.12)');g.addColorStop(1,'rgba(255,160,70,0)');c.fillStyle=g;c.fillRect(0,0,2*r,2*r);return t})();
+const punto=p=>{const v=VIA[E.p].via,u=Math.min(Math.max(p,0),1)*(v.length-1),i=Math.min(u|0,v.length-2),f=u-i;return[(v[i][0]+(v[i+1][0]-v[i][0])*f)*PW,(v[i][1]+(v[i+1][1]-v[i][1])*f)*PH]};
+const numeri=(c,quando)=>VIA[E.p].num.forEach((q,i)=>{const h=calore[i];if(h==null&&!quando)return;const d=h==null?9e9:performance.now()-h;numero(c,q,Math.min(1,d/90),viva?Math.exp(-d/260):0)});
+function intero(c){c.drawImage(P,0,0);numeri(c);firma(c,PW/W)}
+async function monta(){const k=E.p+'-'+E.l;if(caso===k)return;const [s,l]=await Promise.all([carica('poster-'+k),carica('luce-'+k)]);if(E.p+'-'+E.l!==k)return monta();caso=k;S=s;L=l;fc.globalCompositeOperation='source-over';fc.drawImage(S,0,0);fc.globalCompositeOperation='lighter';fc.drawImage(L,0,0);fc.globalCompositeOperation='source-over';numeriFissi()}
+const finito=tela(PW,PH);function numeriFissi(){const c=finito.getContext('2d');c.drawImage(F,0,0);VIA[E.p].num.forEach(q=>numero(c,q,1,0))}
+// La corsa: parte da Cesenatico, tocca ogni cima a tempo e torna al mare.
+const dice=t=>{const d=$('#dice');if(d.textContent!==t)d.textContent=t};
+async function corri(){const k=E.p+'-'+E.l;dice(C.salida[E.p]);carica('poster-'+k).then(s=>{if(caso!==k&&E.v==='poster'){mc.drawImage(s,0,0);firma(mc,PW/W)}});await monta();if(caso!==E.p+'-'+E.l)return;
+ const d=VIA[E.p],n=d.cime.length;if(calmo){pc.drawImage(F,0,0);calore=d.cime.map(()=>-1e9);viva=0;poster();dice(C.dice[E.l]);return}
+ const io=++viva,colpo=C.golpe[E.p],tt=[0,...d.cime.map((_,i)=>1.5+i),n+2.1],pp=[0,...d.cime,1],fine=tt.at(-1)*colpo,t0=performance.now()+180;calore=d.cime.map(()=>null);pc.globalCompositeOperation='source-over';pc.drawImage(S,0,0);kc.clearRect(0,0,K.width,K.height);av=0;let prima=null;mc.drawImage(P,0,0);firma(mc,PW/W);
+ const passo=()=>{if(io!==viva)return;const t=Math.max(0,performance.now()-t0),b=t/colpo;let i=0;while(i<tt.length-2&&b>tt[i+1])i++;const f=Math.min(1,(b-tt[i])/(tt[i+1]-tt[i])),e=.38*f+.62*f*f*(3-2*f),p=Math.min(1,pp[i]+(pp[i+1]-pp[i])*e);
+  d.cime.forEach((c,j)=>{if(p>=c-1e-4&&calore[j]==null){calore[j]=performance.now();dice(C.sitios[E.p][j]);navigator.userActivation?.hasBeenActive&&navigator.vibrate?.(9)}});
+  let x0=9e9,y0=9e9,x1=0,y1=0;const [ax]=[0],m=Math.max(1,Math.ceil((p-av)*VIA[E.p].via.length*2.2));for(let q=1;q<=m;q++){const [x,y]=punto(av+(p-av)*q/m);kc.drawImage(penna,x/2-64,y/2-64);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}av=p;
+  x0=Math.max(0,Math.floor(x0-132)&~1);y0=Math.max(0,Math.floor(y0-132)&~1);x1=Math.min(PW,Math.ceil(x1+132));y1=Math.min(PH,Math.ceil(y1+132));const w=(x1-x0+1)&~1,h=(y1-y0+1)&~1;
+  tc.globalCompositeOperation='copy';tc.save();tc.beginPath();tc.rect(0,0,w,h);tc.clip();tc.drawImage(L,x0,y0,w,h,0,0,w,h);tc.globalCompositeOperation='destination-in';tc.drawImage(K,x0/2,y0/2,w/2,h/2,0,0,w,h);tc.restore();
+  pc.drawImage(S,x0,y0,w,h,x0,y0,w,h);pc.globalCompositeOperation='lighter';pc.drawImage(T,0,0,w,h,x0,y0,w,h);pc.globalCompositeOperation='source-over';
+  if(E.v==='poster'){const ora=[x0,y0,x0+w,y0+h];let z=prima?[Math.min(prima[0],x0),Math.min(prima[1],y0),Math.max(prima[2],x0+w),Math.max(prima[3],y0+h)]:ora;d.num.forEach((q,j)=>{if(calore[j]!=null&&performance.now()-calore[j]<1300){z=[Math.max(0,Math.min(z[0],q[1]*PW-C.zona)),Math.min(z[1],q[2]*PH-110),Math.min(PW,Math.max(z[2],q[1]*PW+C.zona)),Math.max(z[3],q[2]*PH+60)]}});z=z.map(Math.round);
+   mc.save();mc.beginPath();mc.rect(z[0],z[1],z[2]-z[0],z[3]-z[1]);mc.clip();mc.drawImage(P,z[0],z[1],z[2]-z[0],z[3]-z[1],z[0],z[1],z[2]-z[0],z[3]-z[1]);numeri(mc);if(z[3]>1650)firma(mc,PW/W);const [hx,hy]=punto(p);mc.globalCompositeOperation='lighter';mc.drawImage(testa,hx-120,hy-120);mc.restore();prima=[Math.round(hx-122),Math.round(hy-122),Math.round(hx+122),Math.round(hy+122)]}
+  if(t<fine)requestAnimationFrame(passo);else sfuma(io,performance.now())};requestAnimationFrame(passo)}
+function sfuma(io,t0){if(io!==viva)return;const a=Math.min(1,(performance.now()-t0)/420);pc.globalAlpha=Math.max(.12,a*a);pc.drawImage(F,0,0);pc.globalAlpha=1;if(a<1){E.v==='poster'&&intero(mc);requestAnimationFrame(()=>sfuma(io,t0))}else{pc.drawImage(F,0,0);viva=0;accendi();setTimeout(()=>{if(!viva)dice(C.dice[E.l])},700)}}
+const poster=async()=>{intero(mc)};
+async function casa(){await monta();const [b,l]=await Promise.all([carica('casa'),carica('luz')]),c=$('#casa').getContext('2d'),[x,y,w,h]=HUECO;c.imageSmoothingQuality='high';c.drawImage(b,0,0);
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const t=tela(w*2,h*2),q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(finito,0,0,w*2,h*2);const g=E.caldo;E.caldo=0;firma(q,w*2/W);E.caldo=g;c.drawImage(t,x,y,w,h);c.globalCompositeOperation='multiply';c.drawImage(l,x,y,w,h);c.globalCompositeOperation='screen';c.fillStyle='rgba(255,250,246,.035)';c.fillRect(x,y,w,h);c.restore()}
+async function telefono(){const b=await carica('telefono-'+E.p+'-'+E.l),c=$('#telefono').getContext('2d'),n=E.nome||C.nombre0;c.drawImage(b,0,0);let t=124;c.font=t+'px SerifD, serif';while(t>64&&c.measureText(n).width>1290-180){t-=4;c.font=t+'px SerifD, serif'}
+ testo(c,n,645,2468,t,'center',E.nome?1:.6);if(E.tempo)testo(c,E.tempo,645,2468+92,76,'center',.96);c.font='600 33px Sans, sans-serif';c.fillStyle='rgba(251,245,232,.86)';c.textAlign='center';try{c.letterSpacing='7px'}catch(_){}c.fillText(C.tel[E.p],645,2468+(E.tempo?156:84));try{c.letterSpacing='0px'}catch(_){}}
+const DIS={poster,casa,telefono};let vivo=0,in_corso=false,ancora=false;
+async function dipingi(){if(in_corso){ancora=true;return}in_corso=true;do{ancora=false;await DIS[E.v]()}while(ancora);in_corso=false}
+function accendi(){if(calmo){E.caldo=0;dipingi();return}E.caldo=1;const io=vivo=performance.now();const giro=()=>{if(io!==vivo)return;const d=performance.now()-io;E.caldo=Math.exp(-d/340);if(E.caldo<.012)E.caldo=0;dipingi();if(E.caldo)requestAnimationFrame(giro)};giro()}
+function vedi(v){E.v=v;document.querySelectorAll('.scena figure').forEach(f=>f.classList.toggle('vis',f.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>{const s=b.dataset.v===v;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});$('#salva').textContent=v==='telefono'?C.salva2:C.salva1;E.caldo=0;dipingi();conta(C.ev+'-vede-'+v)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)vedi(b.dataset.v)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const l=[...document.querySelectorAll('.tabs button')],b=l[(l.indexOf(document.activeElement)+d+3)%3];b.focus();vedi(b.dataset.v)});
+let scritto=false;
+$('#nome').addEventListener('input',e=>{E.nome=e.target.value.replace(/\s+/g,' ').trimStart();accendi();if(!scritto&&E.nome.trim().length>2){scritto=true;conta(C.ev+'-scrive')}});
+$('#tempo').addEventListener('input',e=>{const g=e.target.value.replace(/\D/g,'').slice(0,6);let s=g;if(g.length>4)s=g.slice(0,-4)+':'+g.slice(-4,-2)+':'+g.slice(-2);else if(g.length>2)s=g.slice(0,-2)+':'+g.slice(-2);e.target.value=s;E.tempo=s;accendi()});
+document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{E[r.name]=r.value;E.caldo=0;conta(C.ev+'-'+r.value);if(E.v==='poster')corri();else{corri();dipingi()}}));
+$('#poster').addEventListener('click',()=>{if(!viva){corri();conta(C.ev+'-ancora')}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
+const nomeFile=()=>C.slug+'-'+((E.nome||'poster').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'poster')+'.jpg';
+const file=async v=>{const p=E.v;E.v=v;E.caldo=0;if(v==='poster'){await monta();viva=0;pc.drawImage(F,0,0);calore=VIA[E.p].cime.map(()=>-1e9)}await DIS[v]();E.v=p;const b=await new Promise(o=>$('#'+v).toBlob(o,'image/jpeg',.92));return new File([b],nomeFile(),{type:'image/jpeg'})};
+const tocca=matchMedia('(pointer:coarse)').matches,puo=f=>{try{return navigator.canShare&&navigator.canShare({files:[f]})}catch(_){return false}};
+$('#salva').addEventListener('click',async()=>{if(E.v!=='telefono'){vedi('telefono');$('#scena').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});return}
+ conta(C.ev+'-salva');const f=await file('telefono');if(tocca&&puo(f)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)});
+if(tocca&&puo(new File([new Blob(['x'])],'x.jpg',{type:'image/jpeg'})))$('#manda').hidden=false;
+$('#manda').addEventListener('click',async()=>{conta(C.ev+'-manda');const f=await file(E.v);try{await navigator.share({files:[f],text:'mattehaven.com/'+C.slug})}catch(_){}});
+// Il nome può arrivare nel link, dopo il cancelletto: così non passa da nessun server.
+const h=new URLSearchParams(location.hash.slice(1));const pide=(...k)=>k.map(q=>h.get(q)).find(Boolean)||'',marca=v=>{const i=[...document.querySelectorAll('input[type=radio]')].find(r=>r.value===v);if(i){i.checked=true;E[i.name]=v}};{const n=pide('name','nome','nombre'),t=pide('time','tempo','tiempo');if(n)E.nome=$('#nome').value=n.slice(0,28);if(t)E.tempo=$('#tempo').value=t.slice(0,8);marca(pide('route','percorso'));marca({night:'notte',moon:'notte',notte:'notte'}[pide('light','luce')])}
+document.fonts.load('236px SerifD',C.nombre0).catch(()=>{}).then(()=>{{const v={wall:'casa',phone:'telefono',casa:'casa',telefono:'telefono'}[pide('see','vedi')];if(v)vedi(v)}corri();setTimeout(()=>{carica('casa');carica('luz');carica('telefono-'+E.p+'-'+E.l);carica('poster-'+E.p+(E.l==='alba'?'-notte':'-alba'));carica('luce-'+E.p+(E.l==='alba'?'-notte':'-alba'))},2600)});
+</script>
+</body>
+</html>
