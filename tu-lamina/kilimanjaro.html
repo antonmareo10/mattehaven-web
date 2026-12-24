@@ -35,13 +35,16 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Personalised Kilimanjaro print","sku":"mattehaven-kilimanjaro","image":["https://mattehaven.com/tu-lamina/img/kili-machame.jpg","https://mattehaven.com/tu-lamina/img/kili-lemosho.jpg","https://mattehaven.com/tu-lamina/img/kili-marangu.jpg"],"description":"A personalised Kilimanjaro print: the route in 3D over the real relief, with your name and summit date. A gift for anyone who climbed it. From €39, shipping included.","brand":{"@type":"Brand","name":"MatteHaven"},"offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://mattehaven.etsy.com/listing/4617711416"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MatteHaven","item":"https://mattehaven.com/"},{"@type":"ListItem","position":2,"name":"Kilimanjaro","item":"https://mattehaven.com/tu-lamina/kilimanjaro"}]}</script>
 <link rel="preload" href="img/kili-machame.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preload" href="../fuentes/SourceSerif4Display-Regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="../fuentes/SourceSans3-Semibold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="../fuentes/mh-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/mh-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Las mismas fuentes que la lámina (Source Serif 4 y Source Sans 3, de Adobe, licencia OFL: ../fuentes/LICENSE-*.txt). */
-@font-face{font-family:'MH Serif';src:url(../fuentes/SourceSerif4Display-Regular.otf) format('opentype');font-weight:400;font-display:swap}
-@font-face{font-family:'MH Sans';src:url(../fuentes/SourceSans3-Regular.otf) format('opentype');font-weight:400;font-display:swap}
-@font-face{font-family:'MH Sans';src:url(../fuentes/SourceSans3-Semibold.otf) format('opentype');font-weight:600;font-display:swap}
+/* La misma letra que la lámina, recortada para la web (de Source Serif 4 y Source Sans 3, de Adobe, licencia OFL: ../fuentes/LICENSE-*.txt). */
+@font-face{font-family:'MH Serif';src:url(../fuentes/mh-serif.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+0259,U+02B0-02FF,U+0300-036F,U+1E00-1EFF,U+2000-209F,U+20A0-20CF,U+2113,U+2116,U+2122,U+2190-2199,U+21BA-21BB,U+2212,U+2215,U+FB00-FB04,U+FEFF,U+FFFD}
+@font-face{font-family:'MH Serif';src:url(../fuentes/mh-serif-resto.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0250-0258,U+025A-02AF,U+0370-1DFF,U+1F00-1FFF}
+@font-face{font-family:'MH Sans';src:url(../fuentes/mh-sans.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+0259,U+02B0-02FF,U+0300-036F,U+1E00-1EFF,U+2000-209F,U+20A0-20CF,U+2113,U+2116,U+2122,U+2190-2199,U+21BA-21BB,U+2212,U+2215,U+FB00-FB04,U+FEFF,U+FFFD}
+@font-face{font-family:'MH Sans';src:url(../fuentes/mh-sans-resto.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0250-0258,U+025A-02AF,U+0370-1DFF,U+1F00-1FFF}
+@font-face{font-family:'MH Sans';src:url(../fuentes/mh-sans-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-024F,U+0259,U+02B0-02FF,U+0300-036F,U+1E00-1EFF,U+2000-209F,U+20A0-20CF,U+2113,U+2116,U+2122,U+2190-2199,U+21BA-21BB,U+2212,U+2215,U+FB00-FB04,U+FEFF,U+FFFD}
+@font-face{font-family:'MH Sans';src:url(../fuentes/mh-sans-600-resto.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0250-0258,U+025A-02AF,U+0370-1DFF,U+1F00-1FFF}
 :root{--papel:#F2EEE6;--tinta:#23272B;--suave:#5E6266;--acento:#B23A22}
 *{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{background:var(--papel);color:var(--tinta);font-family:'MH Sans','Source Sans 3','Segoe UI',Arial,sans-serif;line-height:1.45}
@@ -210,7 +213,9 @@ function textos(){const p=D.productos[actual],n=nombre.value.trim(),f=fechas.val
 function sinLig(t){return t.replace(/f(?=[fijlt])/g,'f\u200C')}
 function escribir(t,fuente,tam,y,color,s){ctx.font=fuente.replace('§',tam*s);ctx.fillStyle=color;ctx.fillText(sinLig(t),lienzo.width/2,y*s)}
 let turno=0;
+let FOTO=null;
 async function dibujar(){
+  if(FOTO){await FOTO.pinta();if(MANDA)MANDA();return}
   const mio=++turno,im=await cargar(actual);if(mio!==turno)return;
   if(lienzo.width!==im.naturalWidth||lienzo.height!==im.naturalHeight){lienzo.width=im.naturalWidth;lienzo.height=im.naturalHeight}
   ctx.drawImage(im,0,0);
@@ -230,7 +235,7 @@ async function dibujar(){
   if(MANDA)MANDA();
 }
 // El texto para la casilla de personalización de Etsy, como lo pide el anuncio: «Name — dates».
-function personalizacion(){return [nombre.value.trim(),fechas.value.trim()].filter(Boolean).join(' — ')}
+function personalizacion(){const t=[nombre.value.trim(),fechas.value.trim()].filter(Boolean);if(t.length&&FOTO&&FOTO.luz()==='anochecer')t.push("");return t.join(' — ')}
 async function copiar(){const t=personalizacion();aviso.classList.remove('error');
   if(!t){aviso.textContent="Type your name first.";aviso.classList.add('error');nombre.focus();return false}
   try{await navigator.clipboard.writeText(t);aviso.textContent="Copied: «"+t+"». Paste it into the personalisation box on Etsy."}
@@ -332,11 +337,13 @@ function iniciarMandar(T, pag, fichero) {
   }
   texto(); return refresca
 }
-function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.value.trim();if(n)q.set('name',n);if(f)q.set('dates',f);if(D.productos.length>1&&(n||f||actual))q.set('route',D.productos[actual].slug);const s=q.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
+function enlace(){const q=new URLSearchParams(),n=nombre.value.trim(),f=fechas.value.trim();if(n)q.set('name',n);if(f)q.set('dates',f);if(FOTO&&FOTO.luz()==='anochecer')q.set('light','dusk');if(D.productos.length>1&&(n||f||actual))q.set('route',D.productos[actual].slug);const s=q.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
 {const Q=new URLSearchParams(location.search),qn=Q.get('name')||new URLSearchParams(location.hash.slice(1)).get('name'),qf=Q.get('dates'),qr=(Q.get('route')||'').toLowerCase();
   if(qn)nombre.value=qn.slice(0,56);if(qf)fechas.value=qf.slice(0,40);
   if(qr){const i=D.productos.findIndex(p=>p.slug===qr);if(i>=0)elegir(i)}}
-for(const c of [nombre,fechas])c.addEventListener('input',()=>{aviso.textContent='';aviso.classList.remove('error');enlace();dibujar()});
+const OTRA_LETRA=/[\u0250-\u0258\u025A-\u02AF\u0370-\u1DFF\u1F00-\u1FFF]/;
+function otraLetra(){const t=nombre.value+fechas.value;return document.fonts&&OTRA_LETRA.test(t)?Promise.all(["40px 'MH Serif'","400 40px 'MH Sans'","600 40px 'MH Sans'"].map(f=>document.fonts.load(f,t))).then(()=>true).catch(()=>false):Promise.resolve(false)}
+for(const c of [nombre,fechas])c.addEventListener('input',()=>{aviso.textContent='';aviso.classList.remove('error');enlace();dibujar();otraLetra().then(si=>{if(si)dibujar()})});
 document.querySelectorAll('.rutas button').forEach(b=>b.addEventListener('click',()=>{elegir(+b.dataset.i);enlace();dibujar()}));
 {const h=new Date(),k=h.getMonth()*100+h.getDate();document.getElementById(k>=900&&k<=1110?'plazo':'regalo').hidden=false}
 // Al ir a Etsy se copia el texto si lo hay (sin estorbar la navegación si no lo hay). 28/11/2026 (plan n.º 21): en el
@@ -354,7 +361,7 @@ PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEven
 if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}
 document.getElementById('copiar').addEventListener('click',copiar);
 // Primero las dos fuentes de la lámina: sin ellas el nombre saldría con otra letra y otro ancho.
-(document.fonts?Promise.all([document.fonts.load("40px 'MH Serif'"),document.fonts.load("600 40px 'MH Sans'")]).catch(()=>{}):Promise.resolve()).then(dibujar);
+(document.fonts?Promise.all([document.fonts.load("40px 'MH Serif'"),document.fonts.load("600 40px 'MH Sans'"),otraLetra()]).catch(()=>{}):Promise.resolve()).then(dibujar);
 D.productos.forEach((_,i)=>{if(i!==actual)cargar(i).catch(()=>{})});
 if(D.formatos.length){FMT=iniciarFormatos(D,()=>guia());guia();if(D.rebaja&&new Date().toLocaleDateString('sv')<=D.rebaja.hasta)document.getElementById('rebaja').hidden=false}
 MANDA=iniciarMandar({"titulo":"Hoping to get it as a gift?","sub":"Send it ready-made, framed and with the name on it. It goes from your phone, any way you like.","grupo":"Why you are sending it","guardar":"Save the picture","falta":"Type the name first.","alt":"The framed print on a sunlit wall","tipos":{"indirecta":["Drop a hint","Drop the hint","In case you are wondering what to get me: this one."],"gustara":["Would they like it?","Ask","What do you think of this one for §n? It is the §x print, with the name on it."],"sorpresa":["It is a surprise","Ask in secret","Not a word: it is for §n. Do you remember the dates? Add them here and send it back to me:"],"varios":["Chip in together","Send to the group","For §n: §p between eight of us is under §c each. Like it? Tell me privately."],"vuelta":["","Send it back","Done. This is how it looks:"]},"llega":{"indirecta":["A hint from §n","It is the §x print, with the name already on it. I send the proof to you before printing, and there is no price in the parcel."],"sorpresa":["A surprise for §n","Do you remember the dates? Type it below and tap “Send it back”."]},"lugar":"Kilimanjaro"},'kilimanjaro',"my-print.jpg");
