@@ -107,7 +107,7 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
   <form id="f" autocomplete="off">
    <h1>Type your name.</h1>
    <div class="due">
-    <label><span>Name</span><input type="text" id="nome" maxlength="28" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name"></label>
+    <label><span>Name</span><input type="text" id="nome" maxlength="40" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name"></label>
     <label><span>Time</span><input type="text" id="tempo" maxlength="8" inputmode="numeric" enterkeyhint="done" placeholder="17:42:08"></label>
    </div>
    <div class="scelte" style="grid-template-columns:1fr"><fieldset><legend>Light</legend><label class="perc"><input type="radio" name="l" value="alba" checked><i>Sunrise</i></label><label class="perc"><input type="radio" name="l" value="notte"><i>Moonrise</i></label></fieldset></div>
@@ -167,7 +167,7 @@ function sfuma(io,t0){if(io!==viva)return;const a=Math.min(1,(performance.now()-
 const poster=async()=>{intero(mc)};
 async function casa(){await monta();const [b,l]=await Promise.all([carica('casa'),carica('luz')]),c=$('#casa').getContext('2d'),[x,y,w,h]=HUECO;c.imageSmoothingQuality='high';c.drawImage(b,0,0);
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const t=tela(w*2,h*2),q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(finito,0,0,w*2,h*2);const g=E.caldo;E.caldo=0;firma(q,w*2/W);E.caldo=g;c.drawImage(t,x,y,w,h);c.globalCompositeOperation='multiply';c.drawImage(l,x,y,w,h);c.globalCompositeOperation='screen';c.fillStyle='rgba(255,250,246,.035)';c.fillRect(x,y,w,h);c.restore()}
-async function telefono(){const b=await carica('telefono-'+E.p+'-'+E.l),c=$('#telefono').getContext('2d'),n=E.nome||C.nombre0;c.drawImage(b,0,0);let t=124;c.font=t+'px SerifD, serif';while(t>64&&c.measureText(n).width>1290-180){t-=4;c.font=t+'px SerifD, serif'}
+async function telefono(){const b=await carica('telefono-'+E.p+'-'+E.l),c=$('#telefono').getContext('2d'),n=E.nome||C.nombre0;c.drawImage(b,0,0);let t=124;c.font=t+'px SerifD, serif';while(t>50&&c.measureText(n).width>1290-180){t-=4;c.font=t+'px SerifD, serif'}
  testo(c,n,645,2468,t,'center',E.nome?1:.6);if(E.tempo)testo(c,E.tempo,645,2468+92,76,'center',.96);c.font='600 33px Sans, sans-serif';c.fillStyle='rgba(251,245,232,.86)';c.textAlign='center';try{c.letterSpacing='7px'}catch(_){}c.fillText(C.tel[E.p],645,2468+(E.tempo?156:84));try{c.letterSpacing='0px'}catch(_){}}
 const DIS={poster,casa,telefono};let vivo=0,in_corso=false,ancora=false;
 async function dipingi(){if(in_corso){ancora=true;return}in_corso=true;do{ancora=false;await DIS[E.v]()}while(ancora);in_corso=false}
@@ -190,7 +190,7 @@ $('#salva').addEventListener('click',async()=>{if(E.v!=='telefono'){vedi('telefo
 if(tocca&&puo(new File([new Blob(['x'])],'x.jpg',{type:'image/jpeg'})))$('#manda').hidden=false;
 $('#manda').addEventListener('click',async()=>{conta(C.ev+'-manda');const f=await file(E.v);try{await navigator.share({files:[f],text:'mattehaven.com/'+C.slug})}catch(_){}});
 // Il nome può arrivare nel link, dopo il cancelletto: così non passa da nessun server.
-const h=new URLSearchParams(location.hash.slice(1));const pide=(...k)=>k.map(q=>h.get(q)).find(Boolean)||'',marca=v=>{const i=[...document.querySelectorAll('input[type=radio]')].find(r=>r.value===v);if(i){i.checked=true;E[i.name]=v}};{const n=pide('name','nome','nombre'),t=pide('time','tempo','tiempo');if(n)E.nome=$('#nome').value=n.slice(0,28);if(t)E.tempo=$('#tempo').value=t.slice(0,8);marca(pide('route','percorso'));marca({night:'notte',moon:'notte',notte:'notte'}[pide('light','luce')])}
+const h=new URLSearchParams(location.hash.slice(1));const pide=(...k)=>k.map(q=>h.get(q)).find(Boolean)||'',marca=v=>{const i=[...document.querySelectorAll('input[type=radio]')].find(r=>r.value===v);if(i){i.checked=true;E[i.name]=v}};{const n=pide('name','nome','nombre'),t=pide('time','tempo','tiempo');if(n)E.nome=$('#nome').value=n.slice(0,40);if(t)E.tempo=$('#tempo').value=t.slice(0,8);marca(pide('route','percorso'));marca({night:'notte',moon:'notte',notte:'notte'}[pide('light','luce')])}
 document.fonts.load('236px SerifD',C.nombre0).catch(()=>{}).then(()=>{{const v={wall:'casa',phone:'telefono',casa:'casa',telefono:'telefono'}[pide('see','vedi')];if(v)vedi(v)}corri();setTimeout(()=>{carica('casa');carica('luz');carica('telefono-'+E.p+'-'+E.l);carica('poster-'+E.p+(E.l==='alba'?'-notte':'-alba'));carica('luce-'+E.p+(E.l==='alba'?'-notte':'-alba'))},2600)});
 </script>
 </body>
