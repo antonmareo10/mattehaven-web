@@ -105,7 +105,9 @@ async function busca(t) {
   const v = new Set(), nota = (s) => s.p + (s.q === q ? 1.5 : s.q2 === q ? 1.2 : 0); return L.filter((s) => s.q.startsWith(q) || s.q2.startsWith(q)).sort((a, b) => nota(b) - nota(a)).filter((s) => { const k = s.la.toFixed(1) + s.lo.toFixed(1), n = s.n + s.z + s.c; if (v.has(k) || v.has(n)) return false; v.add(k).add(n); return true }).slice(0, 7)
 }
 const donde = (s, R) => { const z = (s.z || '').replace(/^Prov[ií]n[cz]ia (de |d['’])/i, ''); return s.c === 'ES' ? z || 'España' : (z && R.some((q) => q !== s && q.q === s.q && q.c === s.c) ? z + ', ' : '') + PAIS(s.c) }
-const UL = $('#sitios'), PH = ['El primer sitio', 'El segundo', 'Otro sitio más']
+// quien llega por mattehaven.com/pueblo viene del vídeo: la misma pregunta que acaba de oír
+const PUEBLO = location.hash === '#pueblo'; if (PUEBLO) { $('h1').textContent = '¿De dónde a dónde fueron los tuyos?'; $('.sub').textContent = 'Escribe el pueblo del que salieron y adónde llegaron. Lo ves al momento.'; setTimeout(() => cuenta('pueblo'), 1200) }
+const UL = $('#sitios'), PH = PUEBLO ? ['El pueblo del que salieron', 'Adónde fueron', 'Y después'] : ['El primer sitio', 'El segundo', 'Otro sitio más']
 function filas() {
   UL.innerHTML = st.s.map((s, i) => `<li class="${s ? 'puesto' : ''}"><div class="campo"><label class="oculto" for="s${i}">Sitio ${i + 1}</label><input id="s${i}" data-i="${i}" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="l${i}" aria-autocomplete="list" placeholder="${PH[Math.min(i, 2)]}" value="${s ? esc(s[0]).replaceAll('"', '&quot;') : ''}">${i > 1 || s ? `<button type="button" class="quita" data-q="${i}" aria-label="Quitar este sitio">×</button>` : ''}<ul class="lista" id="l${i}" role="listbox" aria-label="Sitios" hidden></ul></div></li>`).join(''); $('#otro').hidden = st.s.length >= 9
 }
