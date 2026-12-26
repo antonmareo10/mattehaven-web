@@ -38,7 +38,7 @@ function cuadro(t) {
   raf = 0; if (!listo) return; const dt = min(60, t - antes || 16), E = V.E.st; antes = t; let vivo = false
   if (corre) { const q = max(0, (t - corre.t0) / corre.dura); if (q < 1) { const p = corre.vuela ? q : .45 * q + .55 * suave(q); estado(p); u = p; V.az = corre.az + corre.gira * (corre.vuela ? sin(2 * PI * q) : sale(q) - 1); vivo = true } else acaba() }
   if (abs(imp) > .002 && !dedo) { V.az += imp * dt; imp *= Math.exp(-dt / 260); vivo = true; if (abs(imp) <= .002) { imp = 0; asienta() } }
-  if (E.ve < 1) { E.ve = min(1, E.ve + dt / 900); vivo = true } const n = noche - E.noche; if (abs(n) > .004) { E.noche += Math.sign(n) * min(abs(n), dt / 1100); vivo = true } else E.noche = noche
+  if (E.ve < 1) { E.ve = min(1, E.ve + dt / 900); vivo = true } const n = noche - E.noche; if (abs(n) > .004) { E.noche += Math.sign(n) * min(abs(n), dt / 2200); vivo = true } else E.noche = noche
   cifra(tierra.width / tierra.height); V.pinta(); rotula(); cabeza(); lleva(); if (vivo) raf = requestAnimationFrame(cuadro); else antes = 0
 }
 function quieta() { if (corre) V.az = corre.az; corre = null; mapa.classList.remove('corriendo') }   // la entrada y el paseo acaban donde empezaron: el sol y el cielo, en su sitio
@@ -112,7 +112,7 @@ async function abre(c, { horneada = '', muda = false } = {}) {   // c: { lugar, 
   try {
     await prepara(); talla(); V.inicio = tierra.width / tierra.height; const dia = /^\d{4}-\d\d-\d\d$/.test(c.dia || '') ? new Date(c.dia + 'T12:00:00') : null, P = lee(ruta.r)
     await V.carga({ puntos: P, ...(c.rutas.length > 1 && { cubre: c.rutas.flatMap((r) => lee(r.r)) }), km: ruta.km, sube: ruta.sube, fecha: dia, ...(horneada && { horno: [DATOS, horneada] }) }, (v) => { if (plano) plano.p = max(plano.p, v) }); if (dia) V.fecha(dia)
-    V.az = rumbo(ruta) ?? c.az ?? V.az; V.luz(true); V.E.azCielo = V.az * rad; noche = c.noche ? 1 : 0; Object.assign(V.E.st, { noche, ve: muda ? 1 : 0, P: 1, luzC: 1, cabeza: null }); listo = true; plano = null; V.alCambiar = mueve; viste(); pintaLuz(); cifra(tierra.width / tierra.height); const t = performance.now(); V.pinta(); V.E.lee(); V.pinta(); V.E.lee(); if (!lento && (performance.now() - t) / 2 > 60) { lento = true; talla() }
+    V.az = rumbo(ruta) ?? c.az ?? V.az; V.luz(true); V.E.azCielo = V.az * rad; noche = c.noche ? 1 : 0; Object.assign(V.E.st, { noche, ve: muda ? 1 : 0, P: 1, luzC: 1, cabeza: null }); listo = true; plano = null; V.alCambiar = mueve; viste(); pintaLuz(); cifra(tierra.width / tierra.height); const t = performance.now(); V.pinta(); V.E.lee(); V.pinta(); V.E.lee(); if (!lento && (performance.now() - t) / 2 > 60) { lento = true; V.E.quieto = true; talla() }
     mapa.classList.add('vivo'); if (muda) acaba(); else alVerse(() => { cuenta('visto'); recorre(6200) }); return true
   } catch (e) { console.warn(e); mapa.classList.add('falla'); $('#aviso').textContent = e.message === 'sinwebgl' ? T.sin3d : T.red; plano = null; cuenta('error'); return false }
 }
