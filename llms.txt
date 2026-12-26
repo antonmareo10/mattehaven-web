@@ -101,6 +101,8 @@ La montaña real de cada carrera, con su recorrido, para girarla en el navegador
 - [Mapa del Tour del Mont Blanc: enciende los refugios donde dormiste](https://mattehaven.com/tour-del-mont-blanc/): Mapa y etapas del Tour del Mont Blanc, gratis. Toca los refugios donde dormiste, o donde vas a dormir, y mira tu vuelta de noche con tus luces, y los kilómetros y el desnivel de cada día.
 - [Visor GPX en 3D, gratis: tu carrera sobre el relieve real](https://mattehaven.com/tu-carrera/): Visor GPX en 3D, gratis y sin registro. Suelta tu GPX, FIT, TCX o KML, mira tu carrera o tu ruta sobre el relieve real y guarda el vídeo.
 - [GPX 3D viewer, free: your race on the real terrain](https://mattehaven.com/your-race/): Free GPX viewer in 3D, no account. Drop a GPX, FIT, TCX or KML file, see your race, ride or hike on the real terrain and save the video.
+- [Mapa 3D de tu ruta para tu web: pega una línea, gratis](https://mattehaven.com/mapa-3d-para-tu-web/): Pon tu carrera o tu ruta en 3D dentro de tu web. Sueltas el GPX, copias una línea y la pegas en WordPress, Wix o donde quieras. Gratis y sin cookies.
+- [Embed your GPX route in 3D on your website, free](https://mattehaven.com/3d-map-for-your-website/): Put your race or your route in 3D on your own website. Drop the GPX, copy one line and paste it into WordPress, Wix or any other site. Free, no cookies.
 
 ## Colección de arte «Tiny people, one colour»
 

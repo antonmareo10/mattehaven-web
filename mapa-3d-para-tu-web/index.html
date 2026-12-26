@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa 3D de tu ruta para tu web: pega una línea, gratis</title>
+<meta name="description" content="Pon tu carrera o tu ruta en 3D dentro de tu web. Sueltas el GPX, copias una línea y la pegas en WordPress, Wix o donde quieras. Gratis y sin cookies.">
+<link rel="canonical" href="https://mattehaven.com/mapa-3d-para-tu-web/">
+<meta name="theme-color" content="#12172B">
+<link rel="alternate" hreflang="es" href="https://mattehaven.com/mapa-3d-para-tu-web/"><link rel="alternate" hreflang="en" href="https://mattehaven.com/3d-map-for-your-website/"><link rel="alternate" hreflang="fr" href="https://mattehaven.com/carte-3d-pour-votre-site/"><link rel="alternate" hreflang="it" href="https://mattehaven.com/mappa-3d-per-il-tuo-sito/"><link rel="alternate" hreflang="de" href="https://mattehaven.com/3d-karte-fuer-deine-website/"><link rel="alternate" hreflang="x-default" href="https://mattehaven.com/3d-map-for-your-website/">
+<meta property="og:type" content="website"><meta property="og:title" content="Tu recorrido en 3D, dentro de tu web"><meta property="og:description" content="Sueltas el GPX, copias una línea y la pegas. Gratis."><meta property="og:image" content="https://mattehaven.com/mapa-3d-para-tu-web/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Mapa 3D para tu web · MatteHaven","url":"https://mattehaven.com/mapa-3d-para-tu-web/","description":"Pon tu carrera o tu ruta en 3D dentro de tu web. Sueltas el GPX, copias una línea y la pegas en WordPress, Wix o donde quieras. Gratis y sin cookies.","inLanguage":"es","applicationCategory":"BusinessApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://mattehaven.com/mapa-3d-para-tu-web/img/compartir.jpg","publisher":{"@type":"Organization","name":"MatteHaven","url":"https://mattehaven.com/"}},{"@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Hace más lenta mi web?","acceptedAnswer":{"@type":"Answer","text":"No. El mapa no pide nada hasta que alguien llega a él."}},{"@type":"Question","name":"¿Pone cookies?","acceptedAnswer":{"@type":"Answer","text":"Ninguna. Para dibujarlo, el navegador de quien mira pide las imágenes a mattehaven.com y a los mapas públicos de Mapterhorn, OpenFreeMap y la NASA; con tu marca, todo el mapa sale de mattehaven.com. Cuento cuántas veces se abre, sin saber quién, con GoatCounter."}},{"@type":"Question","name":"¿Y si cambia el recorrido?","acceptedAnswer":{"@type":"Answer","text":"Sueltas el archivo nuevo, copias otra línea y sustituyes la de antes. Con tu marca, me lo mandas y lo cambio yo."}},{"@type":"Question","name":"¿Se ve bien en el móvil?","acceptedAnswer":{"@type":"Answer","text":"Está pensado para el móvil: se gira con un dedo y la página sigue bajando con normalidad."}},{"@type":"Question","name":"¿Puedo poner varios?","acceptedAnswer":{"@type":"Answer","text":"Los que quieras, uno por línea."}},{"@type":"Question","name":"¿De dónde sale el relieve?","acceptedAnswer":{"@type":"Answer","text":"De medidas de láser y de satélite, dibujadas 1,2 veces para que destaquen. Los colores son los que ve el satélite y las luces de los pueblos, las de verdad."}}]}]}</script>
+<link rel="preload" href="../tu-carrera/letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(../tu-carrera/letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(../tu-carrera/letra/serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#12172B;--linea:#343D63;--crema:#FBF5E8;--piedra:#B9C0DA;--oro:#FFC873}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:20px;background:var(--noche);color:var(--crema);font:400 17px/1.5 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.ancho{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding-top:env(safe-area-inset-top)}
+.marca{font-weight:600;font-size:12px;letter-spacing:.22em;text-decoration:none;opacity:.86;padding:14px 0}
+.barra .otra{font-weight:600;font-size:15px;text-underline-offset:3px;padding:12px 0}
+.hero{display:grid;gap:18px;padding-top:12px;padding-bottom:30px}
+h1{font:600 clamp(36px,10.4vw,72px)/1.01 MHS,Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+.sub{color:#D5DAEC;font-size:18px;line-height:1.45;text-wrap:pretty}
+.elegir{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border-radius:99px;background:var(--oro);color:#1A1208;font-weight:600;font-size:18px;cursor:pointer;position:relative;text-align:center;line-height:1.15;padding:8px 26px;margin-top:20px}
+.elegir:hover{background:#FFD592}
+.elegir svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.elegir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.elegir:has(input:focus-visible){outline:2px solid var(--crema);outline-offset:3px}
+.nota{color:#A3ABC9;font-size:14.5px;margin-top:10px;text-wrap:pretty}
+.vista{display:inline-flex;border:1px solid var(--linea);border-radius:99px;font-size:15px;font-weight:600}
+.vista button{min-height:44px;padding:0 17px;border-radius:99px;white-space:nowrap}
+.vista button:hover{color:#FFE9C6}
+.vista [aria-pressed=true],.vista [aria-pressed=true]:hover{background:var(--crema);color:#14100A}
+.sobre{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+/* una web cualquiera, con el mapa puesto */
+.ventana{position:relative;margin-inline:auto;border-radius:14px;overflow:hidden;background:#F4F0E6;box-shadow:0 0 0 1px #3A4470,0 40px 130px rgba(60,72,170,.34)}
+.ventana.movil{max-width:404px;border-radius:26px}
+.chapa{display:flex;align-items:center;gap:7px;height:42px;padding:0 16px;background:#232A4A}
+.chapa i{width:10px;height:10px;border-radius:50%;background:#4C5789}
+.chapa span{margin-inline:auto;padding:3px 26px;border-radius:99px;background:#171D36;color:#A3ABC9;font-size:13px;transform:translateX(-22px)}
+.hoja{padding:22px clamp(14px,3.4vw,44px) 30px}
+.relleno{display:flex;gap:16px;align-items:center}
+.relleno u{height:9px;border-radius:9px;background:#DCD5C5;flex:0 0 72px;text-decoration:none}
+.relleno b{width:30px;height:30px;border-radius:50%;background:#CFC7B4;margin-right:auto}
+.relleno.texto{flex-direction:column;align-items:flex-start;gap:11px}
+.relleno.texto u{flex:none;width:min(100%,560px)}
+.relleno.texto u:last-child{width:min(64%,360px)}
+.titular{font:600 clamp(26px,3.6vw,40px)/1.1 MHS,Georgia,serif;color:#22263A;margin:26px 0 16px}
+.ventana iframe{display:block;width:100%;height:min(78vh,680px);border:0;border-radius:14px;background:#12172B;margin:22px 0}
+.ventana.movil .relleno.cabeza u{display:none}
+.sueltala{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,23,43,.8);border:3px dashed var(--oro);border-radius:inherit;font:600 clamp(26px,4vw,44px)/1.1 MHS,Georgia,serif;color:#FFE9C6;opacity:0;pointer-events:none;transition:opacity .18s}
+.soltando .sueltala{opacity:1}
+.estado{text-align:center;color:var(--piedra);padding:16px 0 0;min-height:44px;text-wrap:balance}
+.estado.mal{color:#FFB9A0;font-weight:600}
+.obra{display:grid;gap:40px;padding-top:44px}
+h2{font:600 clamp(26px,3.4vw,38px)/1.12 MHS,Georgia,serif;letter-spacing:-.01em;margin-bottom:12px;text-wrap:balance}
+label,.rotulo{display:block;font-weight:600;font-size:14.5px;color:var(--piedra)}
+input[type=text],input[type=date],input[type=number]{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--linea);font:400 21px/1.2 MHS,Georgia,serif;border-radius:0;outline:0;-webkit-appearance:none;appearance:none;color-scheme:dark}
+input[type=date]{font:400 17px/1.2 MHN,system-ui,sans-serif}
+input::placeholder{color:#8E97B8;opacity:1}
+input:focus{border-color:var(--oro)}
+.campo+.campo{margin-top:20px}
+.campo .vista{margin-top:8px}
+details{border-top:1px solid var(--linea)}
+details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{min-height:56px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;cursor:pointer;list-style:none;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--piedra);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{color:var(--piedra);padding:0 26px 18px 0;font-size:16px;text-wrap:pretty}
+.nombres{margin-top:22px}
+.nombres div{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;padding-bottom:12px}
+.enlace{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:46px}
+.linea p,.pedido>p{color:var(--piedra);text-wrap:pretty}
+.codigo{margin:16px 0;padding:18px 20px;border-radius:12px;background:#0B1020;color:#C6D0F2;font:400 13.5px/1.62 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;height:164px;overflow:auto;-webkit-user-select:all;user-select:all}
+.botones{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.boton{display:inline-grid;place-items:center;min-height:56px;border-radius:99px;font-weight:600;font-size:17px;padding:8px 32px;text-align:center;line-height:1.15;text-decoration:none;background:var(--oro);color:#1A1208}
+.boton:hover{background:#FFD592}
+.aviso{color:#FFE1A6;margin-top:12px;min-height:26px}
+.pedido .precio{font:600 clamp(46px,6vw,64px)/1 MHS,Georgia,serif;color:#FFE1A6}
+.pedido .precio small{font:400 17px/1.3 MHN,system-ui,sans-serif;color:var(--piedra);margin-left:10px}
+.pedido ul{list-style:none;padding:0;margin:18px 0 24px}
+.pedido li{padding:12px 0;border-top:1px solid var(--linea);text-wrap:pretty}
+.franja{padding-top:78px}
+.quien{display:grid;gap:0 56px}
+.quien div{padding:20px 0;border-top:1px solid var(--linea)}
+h3{font:600 21px/1.25 MHS,Georgia,serif;margin-bottom:5px}
+.quien p{color:var(--piedra);text-wrap:pretty}
+.tarifa{list-style:none;padding:0}
+.tarifa li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:22px 0;border-top:1px solid var(--linea)}
+.tarifa strong{font:600 24px/1.2 MHS,Georgia,serif}
+.tarifa b{font:600 30px/1 MHS,Georgia,serif;color:#FFE1A6;text-align:right;white-space:nowrap}
+.tarifa b small{display:block;font:400 14px/1.3 MHN,system-ui,sans-serif;color:var(--piedra);margin-top:4px}
+.tarifa p{color:var(--piedra);grid-column:1/-1;text-wrap:pretty;max-width:66ch}
+.pie{color:#A3ABC9;font-size:13.5px;line-height:1.6;padding-top:70px;padding-bottom:calc(44px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.lenguas{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;padding-bottom:12px}.lenguas a{min-height:44px;display:inline-flex;align-items:center}
+@media (min-width:900px){
+ .ancho{padding-inline:32px}
+ .hero{grid-template-columns:minmax(0,7fr) minmax(340px,5fr);gap:64px;align-items:end;padding-top:30px;padding-bottom:46px}
+ .elegir{display:inline-flex}
+ .obra{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:56px}
+ .dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
+ .quien{grid-template-columns:1fr 1fr}
+ .tarifa li{grid-template-columns:200px minmax(0,1fr) 130px;align-items:start;gap:0 28px}
+ .tarifa p{grid-column:2;grid-row:1}
+ .tarifa b{grid-column:3;grid-row:1}
+}
+@media (max-width:899px){.solo-pc{display:none!important}.sobre{justify-content:center}.ventana{margin-inline:-8px}.hoja{padding-inline:10px}.titular,.relleno{margin-left:6px;margin-right:6px}.chapa span{transform:none;font-size:12px}.chapa i{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<header class="barra ancho"><a class="marca" href="https://mattehaven.com/">MATTEHAVEN</a><a class="otra" href="../3d-map-for-your-website/" hreflang="en" lang="en">English</a></header>
+<main>
+<section class="hero ancho"><h1>Tu recorrido en 3D, dentro de tu web</h1><div><p class="sub">Suelta el GPX, gíralo hasta que te guste y copia una línea. Quien entre en tu página lo recorre con el dedo, de día y de noche.</p><label class="elegir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Elegir mi archivo</span><input type="file" id="fichero" accept=".gpx,.fit,.tcx,.kml,.geojson,.json,.gz,application/gpx+xml,application/octet-stream,application/xml,text/xml" aria-label="Elegir mi archivo"></label><p class="nota">GPX, FIT, TCX o KML. Gratis y sin registrarte.</p></div></section>
+<section class="ancho" id="prueba">
+ <div class="sobre"><div class="vista" id="planes" role="group" aria-label="Qué versión ves"><button type="button" data-v="0" aria-pressed="true">Gratis</button><button type="button" data-v="1" aria-pressed="false">Con tu marca</button></div><div class="vista solo-pc" id="anchos" role="group" aria-label="Dónde se ve"><button type="button" data-v="0" aria-pressed="true">En un ordenador</button><button type="button" data-v="1" aria-pressed="false">En un móvil</button></div></div>
+ <div class="ventana" id="ventana"><div class="chapa" aria-hidden="true"><i></i><i></i><i></i><span>www.tuweb.com</span></div><div class="hoja"><div class="relleno cabeza" aria-hidden="true"><b></b><u></u><u></u><u></u></div><p class="titular" aria-hidden="true">El recorrido</p><div class="relleno texto" aria-hidden="true"><u></u><u></u></div><iframe id="mapa" src="../mapa-3d/#c=muestra&amp;i=es&amp;n=Marcha%20de%20la%20Sierra" title="Tu recorrido en 3D, dentro de tu web" allow="fullscreen"></iframe><div class="relleno texto" aria-hidden="true"><u></u><u></u></div></div><div class="sueltala" aria-hidden="true"><span>Suéltalo aquí</span></div></div>
+ <p class="estado" id="estado" role="status">Esto es un ejemplo. Suelta tu archivo y saldrá el tuyo.</p>
+</section>
+<section class="ancho obra" id="hazla">
+ <div class="ajustes"><h2>Déjalo a tu gusto</h2>
+  <div class="campo"><label for="nombre">Cómo se llama</label><input type="text" id="nombre" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Marcha de la Sierra"></div>
+  <div class="campo"><label for="fecha">Qué día es, si tiene</label><input type="date" id="fecha" min="2000-01-01" max="2035-12-31"></div>
+  <div class="campo"><p class="rotulo" id="r1">Cómo empieza</p><div class="vista" id="luces" role="group" aria-labelledby="r1"><button type="button" data-v="0" aria-pressed="true">De día</button><button type="button" data-v="1" aria-pressed="false">De noche</button></div></div>
+  <div class="campo"><p class="rotulo" id="r2">Tamaño</p><div class="vista" id="altos" role="group" aria-labelledby="r2"><button type="button" data-v="0" aria-pressed="false">Bajo</button><button type="button" data-v="1" aria-pressed="false">Medio</button><button type="button" data-v="2" aria-pressed="true">Alto</button></div></div>
+  <details class="nombres"><summary>Poner nombres sobre el mapa</summary><div id="sitios"></div><button type="button" class="enlace" id="otro">Añadir otro</button></details>
+ </div>
+ <div>
+  <div class="linea" id="gratis"><h2>La línea para tu web</h2><p>El mapa se abrirá como lo tienes ahora, girado hacia donde lo hayas dejado.</p><pre class="codigo" id="codigo" tabindex="0"></pre><div class="botones"><button type="button" class="boton" id="copiar">Copiar la línea</button><button type="button" class="enlace" id="direccion">Copiar solo la dirección</button></div><p class="aviso" id="aviso" role="status"></p></div>
+  <div class="pedido" id="pedido" hidden><h2>Con tu marca</h2><p class="precio">79 €<small>al año, más IVA</small></p><ul><li>Sin mi nombre: el botón es el tuyo («Inscríbete», «Reserva») y lleva a donde digas.</li><li>Hasta cuatro recorridos en el mismo mapa, con sus avituallamientos, refugios o pueblos.</li><li>Te lo dejo hecho en dos días y lo cambio cuando cambie la ruta, sin que toques tu web.</li><li>Todo el mapa sale de mattehaven.com: abre antes. Y una vez al año te digo cuántas veces se ha abierto.</li></ul><a class="boton" id="pedir" href="mailto:antonio@mattehaven.com">Pedirlo por correo</a></div>
+ </div>
+</section>
+<section class="ancho franja dos" id="pegar"><h2>Dónde se pega</h2><div><details><summary>WordPress</summary><p>Añade un bloque «HTML personalizado» y pega la línea dentro. Si tu web es de WordPress.com, hace falta un plan de pago: en el gratuito se borra al guardar.</p></details><details><summary>Wix</summary><p>En «Insertar un sitio» va solo la dirección. Luego estira el cuadro hasta el ancho de la página.</p></details><details><summary>Squarespace</summary><p>Un bloque de código, y la línea dentro. Funciona en los planes Core, Plus y Advanced.</p></details><details><summary>Google Sites</summary><p>Insertar, otra vez «Insertar», y la dirección sola.</p></details><details><summary>Una web hecha a mano</summary><p>Donde quieras que salga. Se adapta al ancho que tenga y no pide nada hasta que alguien llega a él.</p></details></div></section>
+<section class="ancho franja" id="para"><h2>A quién le sirve</h2><div class="quien"><div><h3>Carreras y marchas</h3><p>Quien duda si apuntarse ve la subida antes de pagar. Y con la versión gratis, el que la acaba pide su lámina desde el mismo mapa: escríbeme y os lleváis 8 € por cada enmarcada.</p></div><div><h3>Casas rurales y hoteles</h3><p>La ruta que recomendáis a quien se queda dos noches, con la casa señalada y vuestro botón de reservar.</p></div><div><h3>Guías y agencias</h3><p>Cada etapa y cada refugio con su nombre, para que el cliente vea dónde va a dormir.</p></div><div><h3>Clubes y ayuntamientos</h3><p>Los senderos del pueblo, para girarlos en el móvil antes de salir de casa.</p></div></div></section>
+<section class="ancho franja" id="precio"><h2>Lo que cuesta</h2><ul class="tarifa"><li><strong>Gratis</strong><b>0 €</b><p>Un recorrido por mapa y todas las visitas que quieras. Abajo lleva mi nombre, pequeño, y el botón «Con tu nombre», que enseña la lámina de quien lo ha corrido.</p></li><li><strong>Con tu marca</strong><b>79 €<small>al año</small></b><p>Sin mi nombre y con tu botón. Hasta cuatro recorridos en el mismo mapa, con los nombres que quieras. Lo monto yo y lo cambio yo.</p></li><li><strong>Con el vuelo</strong><b>149 €<small>al año</small></b><p>Lo anterior y, en cada edición, un vídeo vertical de 12 segundos: amanece, la luz corre tu recorrido y al final sale tu fecha.</p></li></ul><p class="nota">Más IVA. Empiezo a facturar en enero de 2027: si me lo pides antes, lo tienes puesto ya y tu año cuenta desde entonces. Escríbeme: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p></section>
+<section class="ancho franja dos" id="preguntas"><h2>Preguntas</h2><div><details><summary>¿Hace más lenta mi web?</summary><p>No. El mapa no pide nada hasta que alguien llega a él.</p></details><details><summary>¿Pone cookies?</summary><p>Ninguna. Para dibujarlo, el navegador de quien mira pide las imágenes a mattehaven.com y a los mapas públicos de Mapterhorn, OpenFreeMap y la NASA; con tu marca, todo el mapa sale de mattehaven.com. Cuento cuántas veces se abre, sin saber quién, con GoatCounter.</p></details><details><summary>¿Y si cambia el recorrido?</summary><p>Sueltas el archivo nuevo, copias otra línea y sustituyes la de antes. Con tu marca, me lo mandas y lo cambio yo.</p></details><details><summary>¿Se ve bien en el móvil?</summary><p>Está pensado para el móvil: se gira con un dedo y la página sigue bajando con normalidad.</p></details><details><summary>¿Puedo poner varios?</summary><p>Los que quieras, uno por línea.</p></details><details><summary>¿De dónde sale el relieve?</summary><p>De medidas de láser y de satélite, dibujadas 1,2 veces para que destaquen. Los colores son los que ve el satélite y las luces de los pueblos, las de verdad.</p></details></div></section>
+</main>
+<footer class="ancho pie"><nav class="lenguas" aria-label="Language"><a aria-current="page" lang="es">Español</a><a href="../3d-map-for-your-website/" lang="en" hreflang="en">English</a><a href="../carte-3d-pour-votre-site/" lang="fr" hreflang="fr">Français</a><a href="../mappa-3d-per-il-tuo-sito/" lang="it" hreflang="it">Italiano</a><a href="../3d-karte-fuer-deine-website/" lang="de" hreflang="de">Deutsch</a><a href="../tu-carrera/">Visor GPX en 3D</a></nav><p>El archivo se lee en tu aparato: el recorrido solo viaja dentro de la línea que copias. Datos: <a href="https://mapterhorn.com/attribution/" rel="noopener">Mapterhorn</a> (Copernicus DEM GLO-30 © DLR e.V. / Airbus, © ESA), Copernicus Sentinel-2, <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" rel="noopener">OpenMapTiles</a>, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, NASA Black Marble, Yale BSC, Poly Haven.</p></footer>
+<script type="application/json" id="textos">{"boton":"Inscríbete","copiada":"Copiada. Pégala donde quieras el mapa.","copiadad":"Dirección copiada.","antes":"Esa es la del ejemplo. Suelta primero tu recorrido.","nocopia":"No he podido copiarla. Selecciónala y cópiala a mano.","subiendo":"Levantando el terreno…","mio":"Este es el tuyo. Gíralo y déjalo como más te guste.","enweb":"en 3D","asunto":"Mapa 3D para mi web","cuerpo":"Hola, Antonio:\n\nQuiero el mapa en 3D con mi marca.\n\nMi web:\nEl texto de mi botón y a dónde lleva:\nNombres que quiero sobre el mapa:\n\nMi recorrido: ","zip":"Eso es un zip: ábrelo y elige el GPX de dentro.","singps":"Ese archivo no lleva posiciones GPS (pasa con la cinta y el rodillo).","formato":"No reconozco ese archivo. Vale GPX, FIT, TCX o KML.","corto":"Ese archivo trae muy pocos puntos. Prueba con el de la carrera entera.","largo":"Ese recorrido es larguísimo para esta vista (más de 600 km de punta a punta). Escríbeme y te lo hago desde el espacio.","red":"No he podido bajar los mapas de esa zona. Mira tu conexión y vuelve a probar.","app":"Mapa 3D para tu web","og":"Tu recorrido en 3D, dentro de tu web","carpeta":"mapa-3d-para-tu-web","buzon":"antonio@mattehaven.com","sitio":"Qué hay","km":"Kilómetro","ejsitio":"Avituallamiento"}</script>
+<script type="module" src="../tu-carrera/img/web.js"></script>
+</body>
+</html>

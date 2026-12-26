@@ -113,7 +113,7 @@ option{color:#111}
 .segundo{border:1px solid #6C78A8}
 .boton[disabled]{opacity:.75;cursor:progress}
 .enlaces{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:6px}
-.enlace{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:46px}
+.enlace{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:46px}a.enlace{display:inline-flex;align-items:center;color:inherit}
 .codigo{margin-top:8px;display:flex;gap:18px;align-items:center;color:var(--piedra);font-size:15px}
 .codigo canvas{width:210px;height:210px;flex:none;border-radius:8px;image-rendering:pixelated}
 .aviso{color:var(--piedra);font-size:15px;margin-top:10px;overflow-wrap:anywhere}
@@ -212,7 +212,7 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
   <div class="guarda">
    <h2>Take it with you</h2>
    <div class="botones"><button type="button" class="boton primero" id="video">Save the video</button><button type="button" class="boton segundo" id="foto">Save the image</button></div>
-   <div class="enlaces"><button type="button" class="enlace" id="copia">Copy the link</button><button type="button" class="enlace solo-pc" id="almovil">Send it to my phone</button></div>
+   <div class="enlaces"><button type="button" class="enlace" id="copia">Copy the link</button><a class="enlace" id="enweb" href="../3d-map-for-your-website/">Put it on your website</a><button type="button" class="enlace solo-pc" id="almovil">Send it to my phone</button></div>
    <div class="codigo" id="codigo" hidden><canvas></canvas><p>Point your phone camera here and it opens there.</p></div>
    <p class="aviso" id="aviso2" role="status"></p>
   </div>
@@ -224,7 +224,7 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
    <p class="aviso" id="aviso3" role="status"></p>
   </div>
   <figure class="cerca"><img src="../tu-carrera/img/cerca.webp" width="1200" height="900" loading="lazy" alt="A piece of the print, up close: the terrain and the trees are far more detailed there than here."><figcaption>A piece of the print, up close: the terrain and the trees are far more detailed there than here.</figcaption></figure>
-  <div class="org"><h2 style="color:var(--crema)">Do you organise a race?</h2><p>Drop your course and in a minute you have your finishers’ print in front of you. Each of them orders it with their name and their time, it costs you nothing, and you get €8 for every framed one. Write to me: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p></div>
+  <div class="org"><h2 style="color:var(--crema)">Do you organise a race?</h2><p>Drop your course and in a minute you have your finishers’ print in front of you. Each of them orders it with their name and their time, it costs you nothing, and you get €8 for every framed one. And this same 3D map <a href="../3d-map-for-your-website/">goes on your website, free</a>. Write to me: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p></div>
   <div class="preguntas"><h2>Questions</h2><details><summary>How do I see a GPX file in 3D?</summary><p>Drop the file on this page or press “Choose my file”. In a couple of seconds it sits on the real terrain, and you turn it with your finger or the mouse. FIT, TCX and KML files work too.</p></details><details><summary>Can I see my Strava or Garmin activities in 3D?</summary><p>Yes. Export the activity from their website (further up I tell you where the button is) and drop it here. I never ask for your password or go into your account.</p></details><details><summary>Do I need an account or an app?</summary><p>No. It runs in the browser, on your phone and on your computer, and it is free. What I sell are the prints.</p></details><details><summary>Who can see my route?</summary><p>Nobody. The file is read on your device. It only travels if you send someone the link or the video.</p></details><details><summary>Does it work for hiking, cycling and trail running?</summary><p>It works with any route up to about 600 km from end to end: a marathon, a gran fondo, a hut-to-hut hike or a lap of your island.</p></details></div>
   <div class="cuenta"><p class="nota">The terrain comes from laser and satellite heights, drawn 1.2 times so it stands out, and the colours are the ones the satellite sees. The town lights are the real ones, seen from space. The sky and the line of light are drawn.</p></div>
   <nav class="lenguas" aria-label="Language"><a href="../tu-carrera/" hreflang="es" lang="es">Español</a><a href="../votre-course/" hreflang="fr" lang="fr">Français</a><a href="../la-tua-gara/" hreflang="it" lang="it">Italiano</a><a href="../deine-strecke/" hreflang="de" lang="de">Deutsch</a></nav>
