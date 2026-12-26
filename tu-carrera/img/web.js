@@ -49,6 +49,11 @@ $('#copiar').addEventListener('click', () => { const s = linea(); $('#codigo').t
 $('#pedir').addEventListener('click', (e) => { cuenta('pide'); const q = st.P ? recorrido(150) : null; e.currentTarget.href = `mailto:${T.buzon}?subject=${encodeURIComponent(T.asunto)}&body=${encodeURIComponent(T.cuerpo + (q ? `${CASA}${T.carpeta}/#${q}` : ''))}` })
 addEventListener('blur', escribe); $('#codigo').addEventListener('pointerenter', escribe)
 
+// ——— el vuelo de muestra: no baja nada hasta que se llega a él; con «menos movimiento» no arranca solo
+{ const v = $('#volar'), b = $('#oir'), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, carga = () => { if (!v.src) v.src = v.dataset.src }, anda = () => v.play().catch(() => {}); if (quieto) { carga(); v.controls = true }
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) return v.pause(); if (!quieto) { carga(); anda() } }, { threshold: .35 }).observe(v)
+  b.addEventListener('click', () => { carga(); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; cuenta('vuelo') } anda(); b.textContent = v.muted ? b.dataset.si : b.dataset.no }) }
+
 // ——— el principio
 { const q = new URLSearchParams(location.hash.slice(1)), g = (k, n) => (q.get(k) || '').slice(0, n); if (q.get('r')) try { pon(limpia({ puntos: descomprime(q.get('r')) }), { nombre: g('l', 40), dia: /^\d{4}-\d\d-\d\d$/.test(g('d', 10)) ? g('d', 10) : '', noche: q.get('z') === '1' ? 1 : 0, km: +g('k', 7) || null, sube: +g('s', 6) || null, az: q.has('a') ? (+g('a', 6) || 0) % 360 : null }); cuenta('trae') } catch { escribe() } else escribe() }
 window.mhWeb = { st, linea, direccion, toma, pon }
