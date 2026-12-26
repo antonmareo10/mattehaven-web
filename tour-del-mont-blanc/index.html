@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es" data-col="tmb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa del Tour del Mont Blanc: enciende los refugios donde dormiste · MatteHaven</title>
+<meta name="description" content="Mapa y etapas del Tour del Mont Blanc, gratis. Toca los refugios donde dormiste, o donde vas a dormir, y mira tu vuelta de noche con tus luces, y los kilómetros y el desnivel de cada día.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12172B">
+<link rel="canonical" href="https://mattehaven.com/tour-del-mont-blanc">
+<link rel="alternate" hreflang="en" href="https://mattehaven.com/tour-du-mont-blanc"><link rel="alternate" hreflang="es" href="https://mattehaven.com/tour-del-mont-blanc"><link rel="alternate" hreflang="fr" href="https://mattehaven.com/tour-du-mont-blanc-fr"><link rel="alternate" hreflang="it" href="https://mattehaven.com/tour-del-monte-bianco"><link rel="alternate" hreflang="de" href="https://mattehaven.com/tour-du-mont-blanc-de"><link rel="alternate" hreflang="x-default" href="https://mattehaven.com/tour-du-mont-blanc">
+<meta property="og:type" content="website"><meta property="og:title" content="¿Dónde dormiste en el Tour del Mont Blanc?"><meta property="og:description" content="Toca cada refugio y mira tu vuelta encendida de noche, con los kilómetros y la subida de cada día."><meta property="og:image" content="https://mattehaven.com/tour-du-mont-blanc/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="preload" href="../tour-du-mont-blanc/letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(../tour-du-mont-blanc/letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(../tour-du-mont-blanc/letra/serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:MHN;src:url(../tour-du-mont-blanc/letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tour-du-mont-blanc/letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#12172B;--linea:#343D63;--crema:#FBF5E8;--piedra:#B9C0DA;--oro:#FFC873}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:230px;background:var(--noche);color:var(--crema);font:400 17px/1.5 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.todo{display:grid;grid-template-columns:minmax(0,1fr)}
+.escena{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:#20264A}
+.pared{position:absolute;inset:0;background:#E9E7EA url(../tour-du-mont-blanc/img/pared.webp) center/cover;opacity:0;transition:opacity .5s}
+.lamina{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.lamina canvas,.lamina img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lamina canvas{cursor:pointer;touch-action:manipulation}
+.lamina img{transition:opacity .3s;pointer-events:none}
+.enpared .pared{opacity:1}
+.enpared .lamina{pointer-events:none}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:env(safe-area-inset-top) 16px 0 20px}
+.marca{font-weight:600;font-size:12px;letter-spacing:.22em;text-decoration:none;opacity:.86;padding:14px 0}
+.vista{display:inline-flex;border:1px solid var(--linea);border-radius:99px;font-size:13.5px;font-weight:600}
+.vista button{min-height:40px;padding:0 14px;border-radius:99px}
+.vista [aria-pressed=true]{background:var(--crema);color:#14100A}
+.panel{padding:20px 20px calc(40px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;width:100%}
+h1{font:600 clamp(29px,7.8vw,42px)/1.06 MHS,Georgia,serif;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--piedra);margin-top:9px;text-wrap:pretty}
+h2{font:600 22px/1.25 MHS,Georgia,serif;margin:32px 0 8px}
+.ajena{margin-top:16px;padding:14px 16px;border:1px solid var(--oro);border-radius:14px}
+.ajena p{font-weight:600}
+.ajena div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fija{position:fixed;left:0;right:0;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) 62%;gap:0 12px;align-items:center;background:var(--noche);border-bottom:1px solid var(--linea);padding:env(safe-area-inset-top) 0 0 20px;transform:translateY(-103%);visibility:hidden;transition:transform .25s,visibility .25s}
+.lejos .fija{transform:none;visibility:visible}
+.fija canvas{grid-area:1/2;display:block;width:100%;height:auto}
+.fija .pon{grid-area:1/1;min-width:0}
+.fija b{font:600 40px/1 MHS,Georgia,serif;color:#FFE7C4}
+.fija span{font-weight:600;font-size:13px;margin-left:5px}
+.fija p{font-size:12.5px;line-height:1.3;color:var(--piedra);margin-top:5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.zona h3{font:600 14px/1.3 MHN,system-ui,sans-serif;color:var(--piedra);margin:22px 0 10px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}
+.fichas button,.chico{min-height:44px;padding:6px 15px;border:1px solid var(--linea);border-radius:99px;font-weight:600;font-size:15.5px;line-height:1.1;transition:border-color .2s,background .2s,box-shadow .3s;text-align:left}
+.fichas small{font-weight:400;font-size:13px;color:var(--piedra);margin-left:7px;white-space:nowrap}
+.fichas button:hover,.chico:hover{border-color:#6C78A8}
+.fichas [aria-pressed=true]{border-color:var(--oro);background:rgba(255,200,115,.15);color:#FFE9C6;box-shadow:0 0 16px rgba(255,190,100,.16)}
+.fichas [aria-pressed=true] small{color:#EBCD98}
+.nota{color:#A3ABC9;font-size:14.5px;margin-top:10px;text-wrap:pretty}
+.linea label,.linea>span{display:block;font-weight:600;font-size:14px;color:var(--piedra)}
+input[type=text],select{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--linea);font-size:18px;border-radius:0;outline:0;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+input[type=text]{font:400 23px/1.2 MHS,Georgia,serif}
+input::placeholder{color:#8E97B8;opacity:1}
+input:focus,select:focus{border-color:var(--oro)}
+option{color:#111}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.apila{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 20px}
+#tabla{list-style:none;padding:0;margin-top:16px;border-top:1px solid var(--linea)}
+#tabla li{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--linea)}
+#tabla b{font-weight:600;color:var(--oro);white-space:nowrap}
+#tabla span{font-weight:600;line-height:1.35}
+#tabla small{display:block;font-weight:400;font-size:15px;color:var(--piedra);font-variant-numeric:tabular-nums}
+.compra{margin-top:34px;border-top:1px solid var(--linea);padding-top:2px}
+.precios{display:grid;gap:8px;margin-top:14px}
+.precios label{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px 8px 14px;border:1px solid var(--linea);border-radius:14px;cursor:pointer}
+.precios label:has(input:checked){border-color:var(--oro);background:rgba(255,200,115,.08)}
+.precios input{accent-color:var(--oro);width:20px;height:20px;flex:none}
+.precios span{flex:1;line-height:1.3}
+.precios small{display:block;color:var(--piedra);font-size:14px}
+.precios b{font:600 22px/1 MHS,Georgia,serif}
+.botones{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:14px}
+.boton{min-height:54px;border-radius:99px;font-weight:600;padding:0 14px;text-align:center;line-height:1.15}
+.primero{background:var(--oro);color:#1A1208}
+.segundo{border:1px solid #6C78A8}
+.enlace{text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.aviso{color:var(--piedra);font-size:14.5px;margin-top:12px;min-height:1.5em;overflow-wrap:anywhere}
+.cerca{margin:32px -20px 0}
+.cerca img{display:block;width:100%;height:auto}
+.cerca figcaption{padding:10px 20px 0;color:var(--piedra);font-size:14.5px}
+.cuenta{margin-top:20px}.cuenta p+p{margin-top:10px}
+.lenguas{margin-top:26px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px}.lenguas a{min-height:44px;display:inline-flex;align-items:center}
+.pie{color:#A3ABC9;font-size:13px;line-height:1.55;margin-top:14px}
+@media (min-width:900px){
+ html{scroll-padding-top:24px}
+ .todo{grid-template-columns:auto minmax(400px,600px);justify-content:center;gap:clamp(28px,5vw,80px);align-items:start;padding:12px 32px}
+ .izq{position:sticky;top:12px}
+ .barra{padding:0 0 6px}
+ .escena{width:auto;height:calc(100svh - 92px);max-height:1080px;border-radius:4px;box-shadow:0 0 0 1px #262D4C,0 40px 120px rgba(60,70,160,.25)}
+ .panel{padding:34px 0 60px;margin:0}
+ .fija{position:static;transform:none;visibility:visible;display:block;margin:18px 0 0;padding:0;border:0;min-height:74px}
+ .fija canvas{display:none}
+ .fija b{font-size:52px}
+ .fija span{font-size:16px;margin-left:8px}
+ .fija p{font-size:15.5px;margin-top:4px}
+ .cerca{margin:32px 0 0}.cerca img{border-radius:4px}.cerca figcaption{padding:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<main class="todo">
+ <div class="izq"><header class="barra"><a class="marca" href="https://mattehaven.com/">MATTEHAVEN</a><div class="vista" id="vista" role="group"><button type="button" data-v="0" aria-pressed="true">La lámina</button><button type="button" data-v="1" aria-pressed="false">En la pared</button></div></header>
+ <section class="escena" id="escena">
+  <div class="pared"></div>
+  <div class="lamina" id="lamina"><canvas id="cielo" width="780" height="1040" role="img" aria-label="El Mont Blanc desde el aire, de noche, con el camino entero encendido y una luz en cada sitio donde dormiste"></canvas><img id="poster" src="../tour-du-mont-blanc/img/portada.jpg" alt="" fetchpriority="high"></div>
+ </section></div>
+ <section class="panel">
+  <h1>¿Dónde dormiste en el Tour del Mont Blanc?</h1>
+  <p class="sub">Toca cada sitio. Cada noche enciende su luz en el mapa, y abajo te salen tus días: kilómetros, subida y bajada.</p>
+  <div class="ajena" id="ajena" hidden><p id="dequien"></p><div><button type="button" class="chico" id="lamia">Empezar la mía</button><button type="button" class="chico" id="esmia">Estas noches son mías</button></div></div>
+  <p class="nota" id="ejemplo">Esta es la de Emma, con sus diez noches. Toca un sitio y empieza la tuya. ¿Lo estás preparando? Igual: toca dónde vas a dormir.</p>
+  <div class="vista" id="luces" role="group" style="margin-top:16px"><button type="button" data-l="noche" aria-pressed="true">De noche</button><button type="button" data-l="dia" aria-pressed="false">De día</button></div>
+  <div class="fija"><canvas id="mini" width="780" height="400" aria-hidden="true"></canvas><div class="pon"><b id="cuenta">0</b><span id="cuentan"></span><p id="falta" role="status"></p></div></div>
+  <div id="zonas">
+   <div class="zona"><h3>Francia, hasta el Col de la Seigne</h3><div class="fichas"><button type="button" data-s="leshouches" aria-pressed="false">Les Houches<small>km 0</small></button><button type="button" data-s="prarion" aria-pressed="false">Le Prarion<small>fuera de ruta</small></button><button type="button" data-s="fioux" aria-pressed="false">Refuge du Fioux<small>km 7</small></button><button type="button" data-s="bionnassay" aria-pressed="false">Auberge de Bionnassay<small>km 8</small></button><button type="button" data-s="miage" aria-pressed="false">Refuge de Miage<small>fuera de ruta</small></button><button type="button" data-s="truc" aria-pressed="false">Auberge du Truc<small>fuera de ruta</small></button><button type="button" data-s="contamines" aria-pressed="false">Les Contamines<small>km 16</small></button><button type="button" data-s="pontet" aria-pressed="false">Camping du Pontet<small>km 18</small></button><button type="button" data-s="tretete" aria-pressed="false">Refuge de Tré-la-Tête<small>fuera de ruta</small></button><button type="button" data-s="nantborrant" aria-pressed="false">Refuge de Nant Borrant<small>km 21</small></button><button type="button" data-s="balme" aria-pressed="false">Refuge de la Balme<small>km 24</small></button><button type="button" data-s="bonhomme" aria-pressed="false">Croix du Bonhomme<small>km 29</small></button><button type="button" data-s="chapieux" aria-pressed="false">Les Chapieux<small>km 34</small></button><button type="button" data-s="mottets" aria-pressed="false">Refuge des Mottets<small>km 40</small></button></div></div>
+   <div class="zona"><h3>Italia, hasta el Grand Col Ferret</h3><div class="fichas"><button type="button" data-s="elisabetta" aria-pressed="false">Rifugio Elisabetta<small>km 47</small></button><button type="button" data-s="combal" aria-pressed="false">Cabane du Combal<small>km 50</small></button><button type="button" data-s="maisonvieille" aria-pressed="false">Rifugio Maison Vieille<small>km 57</small></button><button type="button" data-s="montebianco" aria-pressed="false">Rifugio Monte Bianco<small>fuera de ruta</small></button><button type="button" data-s="randonneur" aria-pressed="false">Rifugio Le Randonneur<small>km 58</small></button><button type="button" data-s="courmayeur" aria-pressed="false">Courmayeur<small>km 63</small></button><button type="button" data-s="bertone" aria-pressed="false">Rifugio Bertone<small>km 66</small></button><button type="button" data-s="lavachey" aria-pressed="false">Lavachey<small>fuera de ruta</small></button><button type="button" data-s="bonatti" aria-pressed="false">Rifugio Bonatti<small>km 74</small></button><button type="button" data-s="valferret" aria-pressed="false">Chalet Val Ferret<small>km 78</small></button><button type="button" data-s="elena" aria-pressed="false">Rifugio Elena<small>km 80</small></button></div></div>
+   <div class="zona"><h3>Suiza, hasta el Col de Balme</h3><div class="fichas"><button type="button" data-s="peule" aria-pressed="false">Alpage de la Peule<small>km 86</small></button><button type="button" data-s="ferret" aria-pressed="false">Ferret<small>km 89</small></button><button type="button" data-s="lechere" aria-pressed="false">Gîte de la Léchère<small>km 90</small></button><button type="button" data-s="lafouly" aria-pressed="false">La Fouly<small>km 92</small></button><button type="button" data-s="prazdefort" aria-pressed="false">Praz-de-Fort<small>km 100</small></button><button type="button" data-s="champex" aria-pressed="false">Champex-Lac<small>km 106</small></button><button type="button" data-s="arpette" aria-pressed="false">Relais d’Arpette<small>fuera de ruta</small></button><button type="button" data-s="bonabri" aria-pressed="false">Gîte Bon Abri<small>km 108</small></button><button type="button" data-s="plandelau" aria-pressed="false">Plan de l’Au<small>km 111</small></button><button type="button" data-s="forclaz" aria-pressed="false">Col de la Forclaz<small>km 120</small></button><button type="button" data-s="trient" aria-pressed="false">Trient<small>km 121</small></button><button type="button" data-s="peuty" aria-pressed="false">Le Peuty<small>km 123</small></button><button type="button" data-s="coldebalme" aria-pressed="false">Refuge du Col de Balme<small>km 127</small></button></div></div>
+   <div class="zona"><h3>Francia, de vuelta a Les Houches</h3><div class="fichas"><button type="button" data-s="letour" aria-pressed="false">Le Tour<small>fuera de ruta</small></button><button type="button" data-s="trelechamp" aria-pressed="false">Tré-le-Champ<small>km 134</small></button><button type="button" data-s="moulin" aria-pressed="false">Gîte Le Moulin<small>fuera de ruta</small></button><button type="button" data-s="argentiere" aria-pressed="false">Argentière<small>fuera de ruta</small></button><button type="button" data-s="lacblanc" aria-pressed="false">Refuge du Lac Blanc<small>fuera de ruta</small></button><button type="button" data-s="flegere" aria-pressed="false">La Flégère<small>km 140</small></button><button type="button" data-s="chamonix" aria-pressed="false">Chamonix<small>fuera de ruta</small></button><button type="button" data-s="bellachat" aria-pressed="false">Refuge de Bellachat<small>km 149</small></button></div></div>
+  </div>
+  <section id="dias" hidden>
+   <h2>Tus días</h2>
+   <div class="dos apila"><div class="linea"><label for="desde">Salí de</label><select id="desde"><option value="leshouches">Les Houches</option><option value="prarion">Le Prarion</option><option value="fioux">Refuge du Fioux</option><option value="bionnassay">Auberge de Bionnassay</option><option value="miage">Refuge de Miage</option><option value="truc">Auberge du Truc</option><option value="contamines">Les Contamines</option><option value="pontet">Camping du Pontet</option><option value="tretete">Refuge de Tré-la-Tête</option><option value="nantborrant">Refuge de Nant Borrant</option><option value="balme">Refuge de la Balme</option><option value="bonhomme">Croix du Bonhomme</option><option value="chapieux">Les Chapieux</option><option value="mottets">Refuge des Mottets</option><option value="elisabetta">Rifugio Elisabetta</option><option value="combal">Cabane du Combal</option><option value="maisonvieille">Rifugio Maison Vieille</option><option value="montebianco">Rifugio Monte Bianco</option><option value="randonneur">Rifugio Le Randonneur</option><option value="courmayeur">Courmayeur</option><option value="bertone">Rifugio Bertone</option><option value="lavachey">Lavachey</option><option value="bonatti">Rifugio Bonatti</option><option value="valferret">Chalet Val Ferret</option><option value="elena">Rifugio Elena</option><option value="peule">Alpage de la Peule</option><option value="ferret">Ferret</option><option value="lechere">Gîte de la Léchère</option><option value="lafouly">La Fouly</option><option value="prazdefort">Praz-de-Fort</option><option value="champex">Champex-Lac</option><option value="arpette">Relais d’Arpette</option><option value="bonabri">Gîte Bon Abri</option><option value="plandelau">Plan de l’Au</option><option value="forclaz">Col de la Forclaz</option><option value="trient">Trient</option><option value="peuty">Le Peuty</option><option value="coldebalme">Refuge du Col de Balme</option><option value="letour">Le Tour</option><option value="trelechamp">Tré-le-Champ</option><option value="moulin">Gîte Le Moulin</option><option value="argentiere">Argentière</option><option value="lacblanc">Refuge du Lac Blanc</option><option value="flegere">La Flégère</option><option value="chamonix">Chamonix</option><option value="bellachat">Refuge de Bellachat</option></select></div><div class="linea"><label for="giro">Hacia dónde</label><select id="giro"><option value="1">Antihorario, como casi todos</option><option value="-1">Horario</option></select></div></div>
+   <ol id="tabla"></ol>
+  </section>
+  <h2>Ponle tu nombre</h2>
+  <div class="dos"><div class="linea"><label for="nombre">Tu nombre, o los dos</label><input type="text" id="nombre" maxlength="34" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Emma Clarke"></div><div class="linea"><label for="fechas">Fechas</label><input type="text" id="fechas" maxlength="34" autocomplete="off" spellcheck="false" placeholder="12–22 julio 2026"></div></div>
+  <div class="compra">
+   <h2>En tu pared</h2>
+   <div class="precios" role="radiogroup" aria-label="En tu pared"><label><input type="radio" name="f" value="enmarcada" checked><span>Enmarcada<small>30 × 40 cm, marco de madera, lista para colgar</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span>Solo la lámina<small>30 × 40 cm, papel mate</small></span><b>39 €</b></label></div>
+   <p class="nota">Etsy te enseña las fechas para tu dirección antes de pagar.</p>
+   <div class="botones"><button type="button" class="boton primero" id="pedir">La quiero en mi pared</button><button type="button" class="boton segundo" id="manda">Compartirla</button></div>
+   <p class="aviso" id="aviso" role="status">Te mando una prueba antes de imprimir nada, y me dices qué cambiar.</p>
+   <button type="button" class="enlace" id="copia">Copiar mi enlace para otro aparato</button>
+  </div>
+  <figure class="cerca"><img src="../tour-du-mont-blanc/img/cerca.webp" width="1200" height="900" loading="lazy" alt="Un trozo de la lámina, de cerca."><figcaption>Un trozo de la lámina, de cerca.</figcaption></figure>
+  <div class="cuenta">
+   <p class="nota">¿Dormiste en otro sitio? Escríbemelo al pedirla y le pongo su luz. Las variantes también cuentan: Miage, Arpette o el Lac Blanc quedan fuera del camino principal y brillan donde están de verdad.</p>
+   <p class="nota">Los kilómetros están medidos en el mapa, por el camino principal: 155 en total. Las guías dicen 170, así que en el suelo salen unos pocos más.</p>
+   <p class="nota">El terreno es el de verdad. Las montañas salen de medidas de láser y de satélite, dibujadas 1,2 veces para que destaquen, y los colores son los que vio el satélite en julio y agosto de 2026. La luz y el cielo están dibujados.</p>
+  </div>
+  <nav class="lenguas" aria-label="Language"><a href="../tour-du-mont-blanc/" hreflang="en" lang="en">English</a><a href="../tour-du-mont-blanc-fr/" hreflang="fr" lang="fr">Français</a><a href="../tour-del-monte-bianco/" hreflang="it" lang="it">Italiano</a><a href="../tour-du-mont-blanc-de/" hreflang="de" lang="de">Deutsch</a></nav>
+  <p class="pie">Tus noches se quedan en tu aparato y en tu enlace: yo no las veo. Diseño mío, sin relación con ningún refugio, club, carrera ni oficina de turismo. Datos: IGN France (Licence Ouverte 2.0), TINITALY 1.1 INGV (CC BY 4.0), © swisstopo; produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data 2026. © OpenStreetMap contributors. NASA Black Marble.</p>
+ </section>
+</main>
+<script type="module" src="../tour-du-mont-blanc/img/noches.js"></script>
+</body>
+</html>
