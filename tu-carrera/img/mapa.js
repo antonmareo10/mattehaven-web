@@ -21,6 +21,7 @@ let slug = ''; const cuenta = (e) => { try { window.mhCuenta?.(`mapa-${slug || '
 
 // ——— el estado
 const mapa = $('#mapa'), tierra = $('#tierra'), planoC = $('#plano'), dedoC = $('#dedo'), perfil = $('#perfil'), dato = $('#dato'), capaH = $('#hitos'); let V = null, cfg = null, ruta = null, listo = false, raf = 0, antes = 0, corre = null, dedo = null, imp = 0, u = null, noche = 0, lento = false, H = [], alt = null
+const rumbo = (r) => Array.isArray(r.az) ? r.az[tierra.width > tierra.height ? 0 : 1] : r.az   // [apaisado, de pie]
 const enKm = () => ruta.km || V?.km || 0, punto = (p) => { const R = V.R, m = R.X.length - 1, q = lim(p) * m, i = min(q | 0, m - 1), f = q - i; return ['X', 'Y', 'Z'].map((k) => R[k][i] + (R[k][i + 1] - R[k][i]) * f) }
 // el encuadre: la carrera, entre el cielo con su número y la franja del perfil
 function marco(p) { const h = mapa.clientHeight || 1, ancho = p > 1.15, b = 1 - ($('.pie').offsetHeight + 16) / h; return { campo: ancho ? 40 : p > .9 ? 46 : 54, hor: ancho ? .25 : .23, picado: ancho ? .58 : .62, caja: [ancho ? .07 : .06, ancho ? .93 : .94, ancho ? .37 : .34, max(.52, min(.86, b))] } }
@@ -111,11 +112,11 @@ async function abre(c, { horneada = '', muda = false } = {}) {   // c: { lugar, 
   try {
     await prepara(); talla(); V.inicio = tierra.width / tierra.height; const dia = /^\d{4}-\d\d-\d\d$/.test(c.dia || '') ? new Date(c.dia + 'T12:00:00') : null, P = lee(ruta.r)
     await V.carga({ puntos: P, ...(c.rutas.length > 1 && { cubre: c.rutas.flatMap((r) => lee(r.r)) }), km: ruta.km, sube: ruta.sube, fecha: dia, ...(horneada && { horno: [DATOS, horneada] }) }, (v) => { if (plano) plano.p = max(plano.p, v) }); if (dia) V.fecha(dia)
-    V.az = ruta.az ?? c.az ?? V.az; V.luz(true); V.E.azCielo = V.az * rad; noche = c.noche ? 1 : 0; Object.assign(V.E.st, { noche, ve: muda ? 1 : 0, P: 1, luzC: 1, cabeza: null }); listo = true; plano = null; V.alCambiar = mueve; viste(); pintaLuz(); cifra(tierra.width / tierra.height); const t = performance.now(); V.pinta(); V.E.lee(); V.pinta(); V.E.lee(); if (!lento && (performance.now() - t) / 2 > 60) { lento = true; talla() }
+    V.az = rumbo(ruta) ?? c.az ?? V.az; V.luz(true); V.E.azCielo = V.az * rad; noche = c.noche ? 1 : 0; Object.assign(V.E.st, { noche, ve: muda ? 1 : 0, P: 1, luzC: 1, cabeza: null }); listo = true; plano = null; V.alCambiar = mueve; viste(); pintaLuz(); cifra(tierra.width / tierra.height); const t = performance.now(); V.pinta(); V.E.lee(); V.pinta(); V.E.lee(); if (!lento && (performance.now() - t) / 2 > 60) { lento = true; talla() }
     mapa.classList.add('vivo'); if (muda) acaba(); else alVerse(() => { cuenta('visto'); recorre(6200) }); return true
   } catch (e) { console.warn(e); mapa.classList.add('falla'); $('#aviso').textContent = e.message === 'sinwebgl' ? T.sin3d : T.red; plano = null; cuenta('error'); return false }
 }
-function otra(r) { funde(); quieta(); u = null; ruta = r; V.otra({ puntos: lee(r.r), km: r.km, sube: r.sube }); V.az = r.az ?? V.mejor(); V.luz(true); V.E.azCielo = V.az * rad; viste(); recorre(4600) }
+function otra(r) { funde(); quieta(); u = null; ruta = r; V.otra({ puntos: lee(r.r), km: r.km, sube: r.sube }); V.az = rumbo(r) ?? V.mejor(); V.luz(true); V.E.azCielo = V.az * rad; viste(); recorre(4600) }
 function textos() { document.title = `${cfg.lugar || ''} 3D · MatteHaven`.trim(); { const [n, f] = [cfg.nombre || cfg.lugar || '', cfg.dia ? new Date(cfg.dia + 'T12:00:00').toLocaleDateString(I === 'en' ? 'en-GB' : I, { day: 'numeric', month: 'long', year: 'numeric' }) : '']; for (const [q, x] of [['b', n], ['i', n && f ? ' · ' : ''], ['span', f]]) $('#lugar ' + q).textContent = x } $('#con').textContent = T.con; for (const q of document.querySelectorAll('.pista')) q.textContent = T.gira; $('#creditos').textContent = T.datos; perfil.setAttribute('aria-label', T.perfil); dedoC.setAttribute('aria-label', T.mapa); for (const [k, x] of [['anda', T.recorre], ['lleno', T.lleno]]) { $('#' + k).setAttribute('aria-label', x); $('#' + k).title = x } }
 
 // ——— el principio: no baja nada hasta que el mapa entra en la pantalla de quien lee, y la luz sale cuando se ve de verdad
