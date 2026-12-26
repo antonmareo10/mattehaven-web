@@ -1,0 +1,7 @@
+// La primera muestra de cada idioma, ya preparada (hornea.mjs) y servida desde nuestra web: carga al momento y no se pide nada a nadie hasta que la persona suelta su archivo.
+const lienzo = (im) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0); im.close?.(); return c }
+export async function horno(base, k, avisa) {
+  const j = await (await fetch(`${base}demo-${k}.json`)).json(); let n = 0; const total = j.niveles.length * 3 + j.calles
+  const trae = (f) => fetch(`${base}demo-${k}-${f}.webp`).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob() }).then((b) => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })).then((i) => { avisa?.(++n / total); return lienzo(i) })
+  return { la0: j.la0, lo0: j.lo0, calles: Array.from({ length: j.calles }, (_, i) => trae('s' + i)), niveles: j.niveles.map((q, i) => { const L = { ...q, al: null }; L.relieve = trae('r' + i).then((c) => { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, L.N, L.N).data, a = new Float32Array(L.N * L.N); let b = 1e9, e = -1e9; for (let p = 0, o = 0; p < a.length; p++, o += 4) { const v = (d[o] * 256 + d[o + 1]) * L.paso + L.suelo; a[p] = v; if (v < b) b = v; if (v > e) e = v } L.al = a; L.min = b; L.max = e; return L }); L.color = trae('c' + i); L.luces = trae('l' + i); return L }) }
+}
