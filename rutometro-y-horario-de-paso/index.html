@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rutómetro y horario de paso de tu carrera, gratis</title>
+<meta name="description" content="Suelta el GPX y saca el croquis, el perfil, las carreteras y las horas de paso que pide el permiso de una carrera o una marcha. En PDF y Excel, sin registro.">
+<link rel="canonical" href="https://mattehaven.com/rutometro-y-horario-de-paso/">
+<meta name="theme-color" content="#12172B">
+<meta property="og:type" content="website"><meta property="og:title" content="El croquis y el horario de paso de tu carrera, en dos minutos"><meta property="og:description" content="Desde el GPX: el mapa, el perfil, las carreteras y las horas que pide el permiso. Gratis."><meta property="og:image" content="https://mattehaven.com/rutometro-y-horario-de-paso/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rutómetro y horario de paso de tu carrera","url":"https://mattehaven.com/rutometro-y-horario-de-paso/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"MatteHaven","url":"https://mattehaven.com/"}}</script>
+<link rel="preload" href="../tu-carrera/letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(../tu-carrera/letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(../tu-carrera/letra/serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#12172B;--linea:#343D63;--crema:#FBF5E8;--piedra:#B9C0DA;--oro:#FFC873;--tinta:#1B2130;--ruta:#B3006E}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:20px;background:var(--noche);color:var(--crema);font:400 17px/1.5 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.ancho{max-width:1240px;margin-inline:auto;padding-inline:20px}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding-top:env(safe-area-inset-top)}
+.marca{font-weight:600;font-size:12px;letter-spacing:.22em;text-decoration:none;opacity:.86;padding:14px 0}
+.barra .otra{font-weight:600;font-size:15px;text-underline-offset:3px;padding:12px 0}
+.hero{display:grid;gap:18px;padding-top:12px;padding-bottom:34px}
+h1{font:600 clamp(35px,9.6vw,66px)/1.02 MHS,Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+.sub{color:#D5DAEC;font-size:18px;line-height:1.45;text-wrap:pretty}
+.elegir{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border-radius:99px;background:var(--oro);color:#1A1208;font-weight:600;font-size:18px;cursor:pointer;position:relative;text-align:center;line-height:1.15;padding:8px 26px;margin-top:20px}
+.elegir:hover{background:#FFD592}
+.elegir svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.elegir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.elegir:has(input:focus-visible){outline:2px solid var(--crema);outline-offset:3px}
+.nota{color:#A3ABC9;font-size:14.5px;margin-top:10px;text-wrap:pretty}
+.estado{color:var(--piedra);min-height:30px;padding:0 0 14px;text-wrap:pretty}
+.estado.mal{color:#FFB9A0;font-weight:600}
+.obra{display:grid;gap:36px;align-items:start}
+.datos{display:grid;gap:17px}
+label,.rotulo{display:block;font-weight:600;font-size:14.5px;color:var(--piedra)}
+.datos input[type=text],.datos input[type=date],.datos input[type=time],.datos input[type=number],.datos select{width:100%;min-height:46px;background:none;border:0;border-bottom:1px solid var(--linea);font:400 19px/1.2 MHS,Georgia,serif;border-radius:0;outline:0;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.datos input[type=date],.datos input[type=time],.datos select{font:400 17px/1.2 MHN,system-ui,sans-serif}
+.datos select option{color:#1B2130;background:#fff}
+input::placeholder{color:#8E97B8;opacity:1}
+.datos input:focus,.datos select:focus{border-color:var(--oro)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tres label{white-space:nowrap;font-size:13.5px}
+.vista{display:inline-flex;border:1px solid var(--linea);border-radius:99px;font-size:15px;font-weight:600;margin-top:6px}
+.vista button{min-height:44px;padding:0 20px;border-radius:99px;white-space:nowrap}
+.vista button:hover{color:#FFE9C6}
+.vista [aria-pressed=true],.vista [aria-pressed=true]:hover{background:var(--crema);color:#14100A}
+.prom{color:#A3ABC9;font-size:14.5px;margin-top:5px;min-height:22px}
+.prom.mal{color:#FFB9A0}
+.si{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--crema);font-weight:400;font-size:16.5px;cursor:pointer}
+.si input{width:22px;height:22px;accent-color:var(--oro);flex:none}
+.puntos{display:grid;gap:4px}
+.puntos div{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:12px;align-items:end}
+.puntos button{min-height:44px;color:var(--piedra);font-size:22px;line-height:1}
+.puntos button:hover{color:#FFB9A0}
+.enlace{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:46px;justify-self:start}
+.boton{display:inline-grid;place-items:center;min-height:56px;border-radius:99px;font-weight:600;font-size:17px;padding:8px 32px;text-align:center;line-height:1.15;text-decoration:none;background:var(--oro);color:#1A1208}
+.boton:hover{background:#FFD592}
+.salidas{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;position:sticky;top:0;z-index:3;background:var(--noche);padding:12px 0;margin:-12px 0 -10px}
+.salidas .enlace{justify-self:auto}
+/* las hojas: lo que se ve es lo que sale en el PDF */
+.hojas{display:grid;gap:22px;min-width:0}
+.hoja{background:#fff;color:var(--tinta);padding:clamp(18px,4.4vw,44px);border-radius:4px;box-shadow:0 24px 80px rgba(0,0,0,.35);font-size:14px;line-height:1.4;min-width:0}
+.hoja h2{font:600 clamp(23px,4.6vw,31px)/1.1 MHS,Georgia,serif;letter-spacing:-.008em;text-wrap:balance}
+.hoja h3{font:600 19px/1.2 MHS,Georgia,serif;margin:22px 0 8px}
+.hoja .cab{display:flex;justify-content:space-between;align-items:baseline;gap:4px 18px;flex-wrap:wrap;margin-bottom:12px}
+.hoja .cab p{color:#525B70}
+.ejemplo{display:inline-block;background:#FFE9BF;color:#5A3B00;font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+#croquis,.detalles img{display:block;width:100%;height:auto;background:#EEF0EA;border:1px solid #C9CDD6}
+.detalles{display:grid;gap:22px}.detalles:empty{display:none}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:14px}
+.cifras dt{color:#525B70;font-size:12.5px}
+.cifras dd{margin:0;font:600 18px/1.2 MHS,Georgia,serif}
+.cifras small{display:block;font:400 12.5px/1.3 MHN,system-ui,sans-serif;color:#525B70;margin-top:2px}
+.munis{margin-top:12px;color:#3B4356}
+#perfil{display:block;width:100%;height:auto;overflow:visible;cursor:copy;touch-action:pan-y}
+#perfil text{font:400 11px MHN,system-ui,sans-serif;fill:#3B4356}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;font-size:12.5px;color:#525B70;padding:6px 10px 6px 0;border-bottom:1.5px solid var(--tinta);vertical-align:bottom;white-space:nowrap}
+td{padding:5px 10px 5px 0;border-bottom:1px solid #E1E4EA;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.pt td{font-weight:600}
+tr.pt td:nth-child(2)::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ruta);margin-right:7px}
+.obs{min-width:88px;color:#3B4356}
+th:last-child.solo-ancho{width:33%}
+.obs:empty::before{content:"escribe aquí";color:#A9AFBC}
+.obs:focus{outline:2px solid #D79A2B;outline-offset:1px;border-radius:2px}
+.hoja .fin{margin-top:18px;padding-top:9px;border-top:1px solid #E1E4EA;color:#6A7285;font-size:11.5px;line-height:1.45}
+.espera{color:#525B70;padding:8px 0}
+.espera button{color:#8A0F58;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.sueltala{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(18,23,43,.86);border:3px dashed var(--oro);font:600 clamp(28px,5vw,52px)/1.1 MHS,Georgia,serif;color:#FFE9C6;opacity:0;pointer-events:none;transition:opacity .18s}
+.soltando .sueltala{opacity:1}
+/* lo de abajo */
+.franja{padding-top:78px}
+.franja h2{font:600 clamp(27px,3.4vw,38px)/1.12 MHS,Georgia,serif;letter-spacing:-.01em;margin-bottom:14px;text-wrap:balance}
+.pide{padding-left:24px;color:var(--piedra)}
+.pide li{padding:9px 0 9px 6px;text-wrap:pretty}
+.pide b{color:var(--crema);font-weight:600}
+.pide li.hecho{color:#FFE1A6}.pide li.hecho b{color:#FFE1A6}
+.franja p{color:var(--piedra);text-wrap:pretty;max-width:68ch}
+.franja p+p{margin-top:12px}
+details{border-top:1px solid var(--linea)}
+details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{min-height:56px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;cursor:pointer;list-style:none;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--piedra);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{padding:0 26px 18px 0;font-size:16px}
+.mas{display:grid;gap:34px}
+.mas div{border-top:1px solid var(--linea);padding-top:20px;display:grid;gap:12px;align-content:start}
+.mas h3{font:600 25px/1.2 MHS,Georgia,serif}
+.mas .boton{justify-self:start}
+.pie{color:#A3ABC9;font-size:13.5px;line-height:1.6;padding-top:70px;padding-bottom:calc(44px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+@media (min-width:620px){.cifras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:619px){.solo-ancho{display:none}.hoja{margin-inline:-8px;font-size:13.5px}.salidas{margin-inline:-8px;padding:8px;gap:0 22px}.salidas .boton{min-height:46px;padding:6px 24px;font-size:16px}}
+@media (min-width:900px){
+ .ancho{padding-inline:32px}
+ .hero{grid-template-columns:minmax(0,7fr) minmax(340px,5fr);gap:64px;align-items:end;padding-top:30px;padding-bottom:44px}
+ .elegir{display:inline-flex}
+ .mas{grid-template-columns:1fr 1fr;gap:56px}
+ .dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+}
+@media (min-width:1060px){.obra{grid-template-columns:330px minmax(0,1fr);gap:56px}.datos{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--linea) transparent}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:13mm 13mm 12mm}
+@media print{
+ html,body{background:#fff;color:#1B2130;font-size:10pt}
+ body>*:not(main),main>*:not(.obra),.datos,.estado,.ejemplo,.salidas,.espera button{display:none!important}
+ main.ancho,.obra,.hojas,.detalles{display:block;max-width:none;margin:0;padding:0}
+ .hoja,.hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ td{padding:3px 8px 3px 0}th{padding:4px 8px 4px 0}
+ .hoja{box-shadow:none;border-radius:0;padding:0;margin:0;font-size:9.4pt;break-after:page}
+ .hojas>.hoja:last-child{break-after:auto}
+ table{font-size:8.9pt}.hoja .fin{margin-top:10px;padding-top:6px}.hoja h3{margin:14px 0 4px}
+ .hoja h2{font-size:19pt}.hoja h3{font-size:13pt;break-after:avoid}
+ tr,.cifras>div{break-inside:avoid}thead{display:table-header-group}
+ .solo-ancho{display:table-cell}
+ .cifras{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .obs:empty::before{content:""}
+ .tabla{overflow:visible}
+ #croquis{max-height:196mm;width:auto;max-width:100%;margin:0 auto}
+ .hoja .fin{font-size:7.6pt}
+}
+</style>
+</head>
+<body>
+<header class="ancho barra"><a class="marca" href="../">MATTEHAVEN</a><a class="otra" href="../organizadores">Para organizadores</a></header>
+<main class="ancho">
+ <section class="hero">
+  <h1>Rutómetro y horario de paso, desde tu GPX</h1>
+  <div>
+   <p class="sub">El croquis, el perfil, las carreteras que pisas y a qué hora pasan el primero y el último. Es lo que pide el permiso de una carrera o de una marcha, hecho en dos minutos. Gratis y sin registro.</p>
+   <label class="elegir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="elige">Elegir mi recorrido</span><input type="file" id="archivo" accept=".gpx,.tcx,.kml,.fit,.geojson,.json,.gz,application/gpx+xml" aria-label="Elegir mi recorrido"></label>
+   <p class="nota">GPX, TCX, KML o FIT. El archivo se lee en tu ordenador. Para poner nombre a las calles se pregunta a OpenStreetMap por el trazado, sin tu nombre.</p>
+  </div>
+ </section>
+ <p class="estado" id="estado" role="status" aria-live="polite"></p>
+ <div class="obra" id="obra">
+  <form class="datos" id="datos" autocomplete="off">
+   <div><label for="nombre">Nombre de la prueba</label><input type="text" id="nombre" maxlength="70" placeholder="Tu carrera"></div>
+   <div class="par"><div><label for="edicion">Edición</label><input type="text" id="edicion" maxlength="12" placeholder="VIII"></div><div><label for="lugar">Salida en</label><input type="text" id="lugar" maxlength="40" placeholder="Pueblo"></div></div>
+   <div class="par"><div><label for="fecha">Fecha</label><input type="date" id="fecha"></div><div><label for="salida">Hora de salida</label><input type="time" id="salida" value="09:00"></div></div>
+   <div><span class="rotulo" id="r-modo">Se hace</span><div class="vista" id="modo" role="group" aria-labelledby="r-modo"><button type="button" aria-pressed="true" data-v="">A pie</button><button type="button" aria-pressed="false" data-v="1">En bici</button></div></div>
+   <div class="par"><div><label for="cabeza">El primero tarda</label><input type="text" id="cabeza" inputmode="text" maxlength="6" placeholder="1:45"><p class="prom" id="p-cabeza"></p></div><div><label for="cierre">El último, como mucho</label><input type="text" id="cierre" inputmode="text" maxlength="6" placeholder="4:30"><p class="prom" id="p-cierre"></p></div></div>
+   <label class="si"><input type="checkbox" id="cuestas" checked><span>Más despacio en las cuestas</span></label>
+   <div class="tres"><div><label for="antes">Cortar antes</label><select id="antes"><option value="0">0 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div><div><label for="despues">Abrir después</label><select id="despues"><option value="0">0 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div><div><label for="cada">Fila cada</label><select id="cada"><option value="1">1 km</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option></select></div></div>
+   <div><label class="si"><input type="checkbox" id="calles"><span>En los cruces, también las calles</span></label><label class="si"><input type="checkbox" id="planos"><span>Planos de detalle, a escala</span></label></div>
+   <div><span class="rotulo">Avituallamientos, controles y otros puntos</span><div class="puntos" id="puntos"></div><button type="button" class="enlace" id="masp">Añadir un punto</button><p class="nota" style="margin-top:0">También puedes pulsar sobre el perfil.</p></div>
+  </form>
+  <div class="hojas" id="hojas">
+   <div class="salidas"><button type="button" class="boton" id="pdf">Guardar en PDF</button><button type="button" class="enlace" id="excel">Excel</button><button type="button" class="enlace" id="imagen">Croquis</button></div>
+   <article class="hoja">
+    <span class="ejemplo" id="ejemplo">Ejemplo: suelta tu archivo y sale lo tuyo</span>
+    <div class="cab"><h2 data-nombre></h2><p data-cuando></p></div>
+    <canvas id="croquis" width="1860" height="1500" role="img" aria-label="Croquis del recorrido sobre el mapa topográfico"></canvas>
+    <p class="espera" id="sinmapa" hidden></p>
+    <dl class="cifras" id="cifras"></dl>
+    <p class="munis" id="munis"></p>
+    <p class="fin" id="fin1">Croquis hecho con mattehaven.com/rutometro-y-horario-de-paso. Mapa: MTN, © Instituto Geográfico Nacional (CC BY 4.0).</p>
+   </article>
+   <div class="detalles" id="detalles"></div>
+   <article class="hoja">
+    <div class="cab"><h2>Perfil y horario de paso</h2><p data-nombre></p></div>
+    <svg id="perfil" viewBox="0 0 760 210" role="img" aria-label="Perfil del recorrido"></svg>
+    <div class="tabla"><table id="horario"><thead><tr><th class="n">Km</th><th>Punto</th><th class="n solo-ancho">Altitud</th><th class="n">Cabeza</th><th class="n">Cierre</th><th class="n">Vía cortada</th></tr></thead><tbody></tbody></table></div>
+    <p class="fin" id="fin2"></p>
+   </article>
+   <article class="hoja">
+    <div class="cab"><h2>Rutómetro</h2><p data-nombre></p></div>
+    <p class="espera" id="espera" role="status"></p>
+    <div id="conv" hidden>
+     <div class="tabla"><table id="tramos"><thead><tr><th class="n">Del km</th><th class="n">al km</th><th>Por</th><th class="n">Cabeza</th><th class="n">Cierre</th><th class="solo-ancho">Observaciones</th></tr></thead><tbody></tbody></table></div>
+     <h3 id="h-cruces">Cruces y entradas de otras vías</h3>
+     <div class="tabla"><table id="cruces"><thead><tr><th class="n solo-ancho">N.º</th><th class="n">Km</th><th>Vía</th><th class="n">Cabeza</th><th class="n">Cierre</th><th class="n">Vía cortada</th><th class="solo-ancho">Observaciones</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <p class="fin">Vías: © colaboradores de OpenStreetMap (ODbL). Repásalas antes de presentarlas. Hecho con mattehaven.com/rutometro-y-horario-de-paso.</p>
+   </article>
+  </div>
+ </div>
+</main>
+<section class="ancho franja dos">
+ <div><h2>Lo que pide la solicitud</h2><p>Es la lista del Reglamento General de Circulación, <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a2-2">anexo II, artículo 2</a>. Se presenta con 30 días de antelación, como poco. Tu comunidad o tu ayuntamiento pueden pedir algo más: manda lo que digan ellos.</p><p id="aquien"></p></div>
+ <ol class="pide">
+  <li>El <b>permiso de la federación</b>, si la ley del deporte lo exige.</li>
+  <li>El <b>nombre</b> de la actividad y el número de la edición.</li>
+  <li>El <b>reglamento</b> de la prueba.</li>
+  <li class="hecho"><b>El croquis del recorrido, la fecha, el itinerario, el perfil, el horario de paso y el promedio de la cabeza y del cierre.</b> Esto es lo que sale aquí.</li>
+  <li>Quién es el <b>director ejecutivo</b> y quién el <b>responsable de seguridad vial</b>.</li>
+  <li>El <b>número de participantes</b> que esperas, más o menos.</li>
+  <li>La <b>señalización</b>, los puntos peligrosos y qué hace el personal auxiliar en cada uno. La columna de observaciones del rutómetro está para eso.</li>
+  <li>El justificante de los <b>seguros</b> de responsabilidad civil y de accidentes.</li>
+ </ol>
+</section>
+<section class="ancho franja">
+ <h2>Y ya que tienes el recorrido</h2>
+ <div class="mas">
+  <div><h3>Ponlo en 3D en la web de tu carrera</h3><p>El mismo archivo, sobre el relieve de verdad: se gira, se recorre y se hace de noche. Copias una línea y ya está. Gratis con mi nombre debajo, o 79 € al año con la marca de la carrera.</p><a class="boton" id="a3d" href="../mapa-3d-para-tu-web/">Verlo en 3D</a></div>
+  <div><h3>Una lámina para cada finisher</h3><p>Su nombre y su tiempo sobre tu recorrido. La organización paga un precio cerrado, desde 300 € más IVA, y cada corredor recibe la suya. Es de lo que vivo; por eso esta página es gratis.</p><a class="boton" id="alam" href="../organizadores">Ver cómo queda</a></div>
+ </div>
+</section>
+<section class="ancho franja dos">
+ <h2>Preguntas</h2>
+ <div><details><summary>¿Cuánto cuesta?</summary><p>Nada, y no hay registro. Vivo de las láminas de carreras y del mapa en 3D, y con esto espero que algún organizador los conozca. Al pie de cada hoja sale en pequeño la dirección de esta página.</p></details><details><summary>¿Me lo aceptan con la solicitud?</summary><p>Son los documentos del recorrido que pide el reglamento, pero decide la administración que da el permiso. Si tiene su propio formulario, copia ahí las tablas desde el Excel.</p></details><details><summary>¿De dónde salen las horas?</summary><p>Tú pones lo que tardan el primero y el último. Ese tiempo se reparte por el recorrido según la cuesta, porque subiendo se va más despacio: a pie, con el coste de correr en pendiente que midieron Minetti y otros en 2002; en bici, con una potencia constante contra la cuesta, el aire y la rodadura. Si prefieres un ritmo igual, desmarca la casilla.</p></details><details><summary>Una calle sale mal o le falta el nombre</summary><p>Los nombres vienen de OpenStreetMap, un mapa que hacen voluntarios. Lo corriges en el Excel en un momento. Repásalo siempre antes de presentarlo.</p></details><details><summary>¿Qué pasa con mi archivo?</summary><p>Se abre en tu ordenador y a mí no me llega nada. Tu navegador sí manda el trazado a OpenStreetMap para saber el nombre de las calles, y pide el mapa al Instituto Geográfico Nacional. Si tu archivo no trae altitudes, las busca en el relieve de Mapterhorn.</p></details><details><summary>Es una marcha cicloturista</summary><p>También sirve: elige «En bici». Con más de 50 ciclistas, el reglamento pide los mismos papeles que a una carrera.</p></details><details><summary>Es una carrera de montaña y casi no pisa carretera</summary><p>Salen las sendas, las pistas con su nombre y los cruces con carreteras. Si pasas por un espacio protegido, pregunta además en medio ambiente de tu comunidad: ese permiso va aparte.</p></details><details><summary>Tengo varias distancias</summary><p>Saca una y luego otra. Cada recorrido da su juego de hojas.</p></details></div>
+</section>
+<footer class="ancho pie">Antonio, de MatteHaven. Esto te ahorra dibujar y calcular; no sustituye al responsable de seguridad vial. Mapa: © Instituto Geográfico Nacional. Vías y municipios: © colaboradores de OpenStreetMap. Relieve, cuando tu archivo no lo trae: Mapterhorn. <a href="../privacidad">Privacidad</a> · <a href="../aviso-legal">Aviso legal</a></footer>
+<div class="sueltala" aria-hidden="true">Suéltalo aquí</div>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+<script type="module" src="../tu-carrera/img/paso.js"></script>
+</body>
+</html>
