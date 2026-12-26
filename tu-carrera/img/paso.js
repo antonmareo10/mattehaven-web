@@ -1,7 +1,7 @@
 // «Rutómetro y horario de paso» (paso.html): el archivo se lee aquí, el croquis va sobre el mapa topográfico del IGN y los nombres de las vías vienen de OpenStreetMap (Overpass).
 // Las cuentas están en paso-nucleo.js. Lo que se ve en las tres hojas es lo que sale en el PDF (paso.html, @media print).
 import { leeFichero, simple, comprime, limpia } from './ruta.js'
-import { prepara, enS, perfila, muestras, altitud, reparte, parte, consulta, vias, hms, dura, leeHora, estima, escalon, xlsx } from './paso-nucleo.js'
+import { prepara, enS, perfila, muestras, altitud, reparte, parte, consulta, vias, hms, dura, leeHora, estima, escalon, limite, xlsx } from './paso-nucleo.js'
 import { aX, aY, Terreno, bilineal } from './terreno.js'
 const { min, max, round, floor, ceil, log2, PI, cos, atan2, hypot } = Math, $ = (i) => document.getElementById(i), $$ = (q) => [...document.querySelectorAll(q)], esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const cuenta = (e) => { try { window.mhCuenta?.('paso-' + e, true) } catch {} }, nada = (ms) => new Promise((r) => setTimeout(r, ms)), num = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: Math.abs(v) >= 1e4 ? 'always' : false })
@@ -53,16 +53,27 @@ function todo() {
     const ob = (k) => `<td class="obs solo-ancho" contenteditable="true" spellcheck="true" role="textbox" aria-label="Observaciones" data-k="${esc(k)}">${esc(st.obs.get(k) || '')}</td>`
     $('tramos').tBodies[0].innerHTML = v.tramos.map((t) => { const a = en(t.a); return `<tr><td class="n">${km(t.a, 2)}</td><td class="n">${km(t.b, 2)}</td><td>${esc(t.x)}</td><td class="n">${hora(a.a)}</td><td class="n">${hora(a.b)}</td>${ob(`t${round(t.a)}`)}</tr>` }).join('')
     const X = st.X = v.cruces.filter((c) => !c.c || $('calles').checked), nc = v.cruces.length - X.length; $('h-cruces').textContent = X.length ? `${X.length} ${X.length > 1 ? 'cruces y entradas' : 'cruce'} de otras vías` : `Ninguna otra carretera corta tu recorrido${nc ? '; calles, ' + nc : ''}`; $('cruces').parentNode.hidden = !X.length; $('cruces').tBodies[0].innerHTML = X.map((c, i) => { const a = en(c.s); return `<tr><td class="n solo-ancho">${i + 1}</td><td class="n">${km(c.s, 2)}</td><td>${esc(c.x)}</td><td class="n">${hora(a.a)}</td><td class="n">${hora(a.b)}</td><td class="n">${corte(a)}</td>${ob(`c${round(c.s)}`)}</tr>` }).join('')
-    if (!st.ejemplo) $('aquien').textContent = quien(v.comunidades)
   }
-  $('conv').hidden = !v; $('espera').hidden = !!v; perfil(); clearTimeout(st.tc); st.tc = setTimeout(dibuja, 120)
+  avisa(v); $('conv').hidden = !v; $('espera').hidden = !!v; perfil(); clearTimeout(st.tc); st.tc = setTimeout(dibuja, 120)
 }
-const CCAA = /andaluc|arag[oó]n|asturias|balear|canarias|cantabria|castilla|catal|valencia|extremadura|galicia|madrid|murcia|navarra|vasco|euskadi|rioja|ceuta|melilla/i
-function quien(todas) {
-  const K = todas.filter((k) => CCAA.test(k)), fuera = todas.length > K.length ? ' Lo que cae fuera de España va con las normas de allí.' : ''; if (!K.length) return todas.length ? 'Estas normas son las de España. Tu recorrido cae fuera: pregunta en el ayuntamiento de la salida qué papeles piden.' : QUIEN
-  return (K.length > 1 ? `Tu recorrido pasa por ${K.slice(0, -1).join(', ')} y ${K.at(-1)}. Al ir por más de una comunidad, el permiso lo da la Jefatura Central de Tráfico.` : /ceuta|melilla/i.test(K[0]) ? `Tu recorrido está entero en ${K[0]}: el permiso lo da la ciudad autónoma.` : `Tu recorrido está entero en ${K[0]}: el permiso lo da esa comunidad. Si va todo por dentro del casco urbano, sin pisar travesías, lo da el ayuntamiento.`) + fuera
+// ——— a quién se pide y hasta cuándo: lo dice la tabla de la propia página (#tramites)
+const FILAS = [...document.querySelectorAll('#tramites tbody tr')].map((f) => ({ f, re: f.dataset.c ? new RegExp(f.dataset.c, 'i') : null, de: f.dataset.de, a: f.dataset.a, n: +f.dataset.n, u: f.dataset.u, uno: f.dataset.uno, regla: 'regla' in f.dataset, plazo: f.querySelector('.cu b').textContent })), llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const QUIEN = 'Si la prueba no sale de un municipio, en la mayoría de las comunidades la autoriza su ayuntamiento. Si pasa por varios, la comunidad, y en las islas el cabildo o el consell. Si pasa por más de una comunidad, la Dirección General de Tráfico.'
+function permiso(v) {
+  const C = v ? v.comunidades : [], K = C.filter((c) => FILAS.some((q) => q.re?.test(llano(c)))), M = v ? v.municipios : [], fuera = C.length > K.length; let q = null, x = QUIEN, en = '', uno = false
+  if (C.length && !K.length) x = 'Estas normas son las de España. Tu recorrido cae fuera: pregunta en el ayuntamiento de la salida qué papeles piden.'
+  else if (K.length > 1) { q = FILAS.at(-1); en = 'pide Tráfico'; x = `Tu recorrido pasa por ${K.slice(0, -1).join(', ')} y ${K.at(-1)}. Al ir por más de una comunidad, se pide ${q.a}, con ${q.plazo} de antelación.` }
+  else if (K.length) {
+    q = FILAS.find((f) => f.re?.test(llano(K[0]))); uno = M.length === 1 && !/^a la ciudad/.test(q.a)
+    x = uno ? `Tu recorrido no sale de ${M[0]}. ${q.uno || 'En la mayoría de las comunidades lo autoriza entonces su ayuntamiento.'}` : M.length > 1 ? `Tu recorrido pasa por ${M.length} municipios ${`de ${q.de}`.replace(/^de el /, 'del ')}: se pide ${q.a}, con ${q.plazo} de antelación.` : `Tu recorrido está entero en ${q.de}: se pide ${q.a}, con ${q.plazo} de antelación.`; en = uno || q.regla ? 'pide el reglamento' : `piden en ${q.de}`
+  }
+  return { q, x: x + (K.length && fuera ? ' Lo que cae fuera de España va con las normas de allí.' : ''), en, n: uno ? 30 : q?.n, u: uno ? 'd' : q?.u, plazo: uno ? '30 días' : q?.plazo }
 }
-const QUIEN = 'El permiso lo da el ayuntamiento si todo va por dentro del casco urbano, sin travesías; la comunidad autónoma, si no sales de ella; y la Jefatura Central de Tráfico, si pasas por más de una.'
+function avisa(v) {
+  const p = permiso(v), d = $('fecha').value ? new Date($('fecha').value + 'T12:00:00') : null, l = $('limite'); $('aquien').textContent = st.ejemplo ? QUIEN : p.x; for (const q of FILAS) q.f.classList.toggle('tuya', !st.ejemplo && q === p.q); l.hidden = !(p.q && d && !isNaN(d)); if (l.hidden) return
+  const t = limite(d, p.n, p.u), hoy = new Date(), tarde = t < new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()), dia = t.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', ...(t.getFullYear() !== d.getFullYear() && { year: 'numeric' }) }).replace(',', ''); l.classList.toggle('mal', tarde)
+  l.innerHTML = tarde ? `Los ${esc(p.plazo.replace(/^dos meses$/, '2 meses').replace(/^un mes$/, '30 días'))} que ${esc(p.en)} se cumplieron el ${esc(dia)}. Llama cuanto antes.` : `Pide el permiso, como tarde, el <b>${esc(dia)}</b>. Son los ${esc(p.plazo.replace(/^dos meses$/, '2 meses').replace(/^un mes$/, '30 días'))} que ${esc(p.en)}. <a href="#tramites">A quién</a>`
+}
 
 // ——— las vías
 const SERV = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter']; let turno = 0
@@ -173,6 +184,6 @@ $('excel').onclick = () => { baja(new Blob([libro()], { type: 'application/vnd.o
 let ta = 0; addEventListener('resize', () => { clearTimeout(ta); ta = setTimeout(() => perfil(), 150) })
 
 // ——— el principio: un recorrido de ejemplo nuestro
-$('aquien').textContent = QUIEN
+avisa(null)
 try { const e = await (await fetch(new URL('./paso-ejemplo.json', import.meta.url))).json(); await document.fonts?.load?.('600 24px MHN').catch(() => {}); if (!st.r) await pon({ puntos: e.P }, { ejemplo: true, v: e.v, obs: e.obs, campos: e.campos, puntos: e.puntos, mano: { cabeza: true, cierre: true }, bici: false }) } catch { /* sin ejemplo, la página sirve igual */ }
 window.mhPaso = { st, pon, toma, libro, busca, limpia }

@@ -78,6 +78,15 @@ export function vias(r, osm, { bici = false } = {}) {
 export const hms = (t) => { t = ((round(t / 60) % 1440) + 1440) % 1440; return `${floor(t / 60)}:${String(t % 60).padStart(2, '0')}` }
 export const dura = (s) => { const m = round(s / 60); return `${floor(m / 60)}:${String(m % 60).padStart(2, '0')}` }
 export const leeHora = (x) => { const m = /^\s*(\d{1,3})\s*(?::|h|\.|,)?\s*(\d{1,2})?\s*(?:min|m|h)?\s*$/i.exec(x || ''); if (!m) return null; const v = +m[1] * 60 + +(m[2] || 0); return (m[2] && +m[2] > 59) ? null : v * 60 }
+// el último día para pedir el permiso: n días (d), días hábiles (h: sin sábados, domingos ni las fiestas de toda España) o meses (m) antes de la prueba; si cae en fiesta, el laborable de antes
+const FIESTAS = new Set(['1-1', '1-6', '5-1', '8-15', '10-12', '11-1', '12-6', '12-8', '12-25'])
+export function viernesSanto(a) { const b = a % 19, c = floor(a / 100), d = a % 100, h = (19 * b + c - (c >> 2) - floor((c - floor((c + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (c % 4) + 2 * (d >> 2) - h - d % 4) % 7, m = floor((b + 11 * h + 22 * l) / 451), t = h + l - 7 * m + 114; return new Date(a, floor(t / 31) - 1, t % 31 - 1, 12) }
+export const habil = (d) => d.getDay() % 6 > 0 && !FIESTAS.has(`${d.getMonth() + 1}-${d.getDate()}`) && viernesSanto(d.getFullYear()).toDateString() !== d.toDateString()
+export function limite(dia, n, u) {
+  const d = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), 12), atras = () => d.setDate(d.getDate() - 1)
+  if (u === 'm') { const q = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() - n); d.setDate(min(q, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())) } else if (u === 'd') d.setDate(d.getDate() - n); else { for (let k = 0; k < n;) { atras(); if (habil(d)) k++ } atras() }
+  while (!habil(d)) atras(); return d
+}
 export const estima = (r, bici) => { const km = r.tot / 1000, e = km + r.sube / 100 * (bici ? 1.6 : 1); return bici ? { cabeza: e / 36 * 3600, cierre: e / 17 * 3600 } : { cabeza: e * (km > 60 ? 330 : km > 25 ? 270 : 215), cierre: e * (km > 60 ? 780 : km > 25 ? 690 : 540) } }
 export const escalon = (km) => km <= 15 ? 1 : km <= 32 ? 2 : km <= 90 ? 5 : 10
 
