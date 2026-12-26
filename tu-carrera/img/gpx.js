@@ -41,11 +41,14 @@ function estado(c, u) {   // un instante de la carrera: u de 0 a 1
 }
 function cuadro(t) {
   raf = 0; if (!listo || grabando) return; const dt = min(60, t - antes || 16), E = V.E.st; antes = t; let vivo = false
-  if (corre) { const u = (t - corre.t0) / corre.dura; estado(corre, max(0, u)); if (u < 1) vivo = true; else corre = null }
+  if (corre) { const u = (t - corre.t0) / corre.dura; estado(corre, max(0, u)); if (u < 1) vivo = true; else { corre = null; anochece() } }
   if (abs(imp) > .002 && !dedo) { V.az += imp * dt; imp *= exp(-dt / 260); vivo = true; if (abs(imp) <= .002) { imp = 0; asienta() } }
   if (E.ve < 1) { E.ve = min(1, E.ve + dt / 1100); vivo = true } const n = st.noche - E.noche; if (abs(n) > .004) { E.noche += Math.sign(n) * min(abs(n), dt / 1300); vivo = true } else E.noche = st.noche
   cifra(); V.pinta(); rotulos(); chica(); if (vivo) raf = requestAnimationFrame(cuadro); else antes = 0
 }
+// la primera muestra, si nadie toca nada: la luz da la vuelta de día y después anochece sola
+let sola = false, tocada = false; for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { tocada = true }, { capture: true, once: true })
+function anochece() { if (!sola) return; sola = false; const r = st.r; setTimeout(() => { if (!tocada && listo && !grabando && st.demo && st.r === r && !st.noche) { st.noche = 1; horas(); mueve() } }, 1200) }
 const exp = Math.exp, mueve = () => { if (!raf) raf = requestAnimationFrame(cuadro) }
 function funde() { if (PARADO || !tierra.width) return; fundido.width = tierra.width; fundido.height = tierra.height; fundido.getContext('2d').drawImage(tierra, 0, 0); fundido.style.transition = 'none'; fundido.style.opacity = 1; fundido.offsetWidth; fundido.style.transition = 'opacity .7s'; fundido.style.opacity = 0 }
 function asienta() { if (!V || !listo) return; V.az = ((V.az % 360) + 360) % 360; funde(); V.luz(); V.E.azCielo = V.az * rad; horas(); mueve(); guarda() }   // al soltar: el sol y el cielo, a su sitio
@@ -132,5 +135,5 @@ $('#pedir').addEventListener('click', async () => { cuenta('pedir'); if (st.demo
 addEventListener('resize', talla); new IntersectionObserver(([e]) => { lejos = !e.isIntersecting; RAIZ.classList.toggle('lejos', lejos && !st.demo); if (lejos) { talla(); mueve() } }, { threshold: .15 }).observe(escena); $('#mini-barra').addEventListener('click', () => escena.scrollIntoView({ behavior: 'smooth', block: 'center' }))
 $('#lamia')?.addEventListener('click', () => { cuenta('la-mia'); $('#ajena').hidden = true; st.ajena = false; st.demo = true; $('#elige').scrollIntoView({ behavior: 'smooth', block: 'center' }) })
 talla(); let guardado = ''; try { guardado = localStorage.getItem(LLAVE) || '' } catch {} const deAqui = location.hash.length > 20 ? lee(location.hash.slice(1)) : null, mio = !deAqui && guardado ? lee(guardado) : null, ya = deAqui || mio
-if (ya) { st.demo = false; if (deAqui && location.hash.slice(1) !== guardado) { st.ajena = true; $('#ajena').hidden = false; $('#dequien').textContent = ya[1].campos.n ? T.dequien.replace('{n}', ya[1].campos.n) : T.dealguien } abre(...ya).then((ok) => { if (ok) { $('#datos').hidden = false; if (!st.ajena) guarda() } }) } else if (!navigator.connection?.saveData) (document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }))).then(() => espera(MOVIL ? 900 : 300)).then(() => { if (!st.r) muestra(PRIMERA, true) })
+if (ya) { st.demo = false; if (deAqui && location.hash.slice(1) !== guardado) { st.ajena = true; $('#ajena').hidden = false; $('#dequien').textContent = ya[1].campos.n ? T.dequien.replace('{n}', ya[1].campos.n) : T.dealguien } abre(...ya).then((ok) => { if (ok) { $('#datos').hidden = false; if (!st.ajena) guarda() } }) } else if (!navigator.connection?.saveData) (document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }))).then(() => espera(MOVIL ? 900 : 300)).then(() => { if (!st.r) { sola = !PARADO && !MU[PRIMERA].noche; muestra(PRIMERA, true) } })
 window.mhGpx = { st, abre, toma, muestra, enlace, ficha, casilla, get V() { return V }, get listo() { return listo }, compone, aparte, arranca }
