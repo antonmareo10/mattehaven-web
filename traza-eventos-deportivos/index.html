@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRAZA para carreras: cómo rellenarlo, paso a paso</title>
+<meta name="description" content="Si tu carrera tiene que usar TRAZA, el programa de la DGT, y qué poner en cada casilla: tramos, puntos kilométricos, horas y puntos de interés.">
+<link rel="canonical" href="https://mattehaven.com/traza-eventos-deportivos/">
+<meta name="theme-color" content="#12172B">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo rellenar TRAZA para tu carrera"><meta property="og:description" content="Qué pide Tráfico, casilla por casilla, y cómo sacar de tu GPX los puntos kilométricos y las horas."><meta property="og:image" content="https://mattehaven.com/traza-eventos-deportivos/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo rellenar TRAZA para tu carrera","inLanguage":"es","datePublished":"2026-12-26","dateModified":"2026-12-26","mainEntityOfPage":"https://mattehaven.com/traza-eventos-deportivos/","image":"https://mattehaven.com/traza-eventos-deportivos/img/compartir.jpg","author":{"@type":"Person","name":"Antonio"},"publisher":{"@type":"Organization","name":"MatteHaven","url":"https://mattehaven.com/"}}</script>
+<link rel="preload" href="../tu-carrera/letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(../tu-carrera/letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(../tu-carrera/letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#12172B;--linea:#343D63;--crema:#FBF5E8;--piedra:#B9C0DA;--oro:#FFC873;--tinta:#1B2130}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:20px;background:var(--noche);color:var(--crema);font:400 17px/1.55 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.ancho{max-width:1240px;margin-inline:auto;padding-inline:20px}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding-top:env(safe-area-inset-top)}
+.marca{font-weight:600;font-size:12px;letter-spacing:.22em;text-decoration:none;opacity:.86;padding:14px 0}
+.barra .otra{font-weight:600;font-size:15px;padding:12px 0}
+h1{font:600 clamp(35px,9.6vw,66px)/1.02 MHS,Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+h2{font:600 clamp(27px,3.4vw,38px)/1.12 MHS,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+h3{font:600 23px/1.2 MHS,Georgia,serif}
+.hero{display:grid;gap:34px;padding-top:12px;padding-bottom:20px}
+.hero>div{display:grid;gap:20px;justify-items:start}
+.sub{color:#D5DAEC;font-size:18px;line-height:1.5;text-wrap:pretty;max-width:60ch}
+.boton{display:inline-grid;place-items:center;min-height:58px;border-radius:99px;font-weight:600;font-size:17px;padding:8px 30px;text-align:center;line-height:1.2;text-decoration:none;background:var(--oro);color:#1A1208}
+.boton:hover{background:#FFD592}
+.nota{color:#A3ABC9;font-size:14.5px;text-wrap:pretty}
+.papel{background:#fff;color:var(--tinta);border-radius:4px;box-shadow:0 24px 80px rgba(0,0,0,.35);padding:22px 20px 14px;font-size:14.5px}
+.papel b{font:600 21px/1.1 MHS,Georgia,serif;display:block;margin-bottom:10px}
+.papel table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.papel th{font-weight:600;font-size:12.5px;color:#525B70;text-align:right;padding:5px 0 5px 10px;border-bottom:1.5px solid var(--tinta);white-space:nowrap}
+.papel td{text-align:right;padding:7px 0 7px 10px;border-bottom:1px solid #E1E4EA;white-space:nowrap}
+.papel th:first-child,.papel td:first-child{text-align:left;padding-left:0}
+.papel tr:last-child td{border-bottom:0}
+.franja{padding-top:78px}
+.franja>h2{margin-bottom:22px}
+p,li{text-wrap:pretty}
+.texto p,.texto li{color:var(--piedra);max-width:66ch}
+.texto p+p{margin-top:12px}
+.texto b,.pasos b{color:var(--crema);font-weight:600}
+.sino{display:grid;gap:36px}
+.sino ul{list-style:none;padding:0;margin-top:12px}
+.sino li{padding:12px 0;border-top:1px solid var(--linea);color:var(--piedra);max-width:52ch}
+.sino h3{color:var(--oro)}.sino div+div h3{color:var(--crema)}
+.pasos{list-style:none;padding:0;counter-reset:p}
+.pasos>li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:20px 0;border-top:1px solid var(--linea)}
+.pasos>li::before{content:counter(p);font:600 30px/1 MHS,Georgia,serif;color:var(--oro);grid-row:span 2}
+.pasos p{color:var(--piedra);max-width:66ch}
+.pasos p+p{grid-column:2;margin-top:6px}
+.aviso{font:600 clamp(24px,3.2vw,34px)/1.2 MHS,Georgia,serif;letter-spacing:-.008em;color:#FFE1A6;max-width:26ch;text-wrap:balance}
+.aviso+p{color:var(--piedra);max-width:62ch;margin-top:14px}
+.tabla{width:100%;border-collapse:collapse}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:14px 26px 14px 0;border-bottom:1px solid var(--linea);color:var(--piedra)}
+.tabla thead th{font-size:14.5px;font-weight:600;border-bottom-color:#5A648F;padding-top:0}
+.tabla tbody th{color:var(--crema);font-weight:600}
+.tabla td:last-child{white-space:nowrap}
+.gpx{color:#FFE1A6}.gpx::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--oro);margin-right:8px}
+.lista{padding-left:22px}.lista li{padding:7px 0}
+.mas{display:grid;gap:34px}
+.mas div{border-top:1px solid var(--linea);padding-top:20px;display:grid;gap:12px;align-content:start}
+.mas p{color:var(--piedra)}.mas .boton{justify-self:start;min-height:52px;font-size:16px}
+details{border-top:1px solid var(--linea)}details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{min-height:56px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;cursor:pointer;list-style:none;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--piedra);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{padding:0 26px 18px 0;color:var(--piedra);max-width:66ch}
+.pie{color:#A3ABC9;font-size:13.5px;line-height:1.6;padding-top:70px;padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+@media (max-width:759px){.tabla thead{display:none}.tabla tr{display:grid;gap:4px;padding:15px 0;border-bottom:1px solid var(--linea)}.tabla th,.tabla td{border:0;padding:0}.tabla td:last-child{white-space:normal;font-size:15px}}
+@media (min-width:900px){
+ .ancho{padding-inline:32px}
+ .hero{grid-template-columns:minmax(0,7fr) minmax(360px,5fr);gap:64px;align-items:center;padding-top:34px;padding-bottom:30px}
+ .dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+ .dos>h2{margin:0;position:sticky;top:28px}
+ .sino,.mas{grid-template-columns:1fr 1fr;gap:64px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ancho barra"><a class="marca" href="../">MATTEHAVEN</a><a class="otra" href="../organizadores">Para organizadores</a></header>
+<main>
+ <section class="ancho hero">
+  <div>
+   <h1>Cómo rellenar TRAZA para tu carrera</h1>
+   <p class="sub">TRAZA es el programa donde Tráfico quiere el recorrido de toda prueba que pisa o cruza una carretera. Aquí está qué pide, en orden, y cómo sacar de tu GPX lo más pesado: los puntos kilométricos y las horas.</p>
+   <a class="boton" id="arriba" href="../rutometro-y-horario-de-paso/#traza">Sacar mi recorrido para TRAZA</a>
+   <p class="nota">Gratis y sin registro. El archivo se lee en tu ordenador.</p>
+  </div>
+  <div class="papel"><b>Para rellenar TRAZA</b><table><thead><tr><th>Vía</th><th>Del PK</th><th>al PK</th><th>Primero</th><th>Último</th></tr></thead><tbody><tr><td>CA-340</td><td>5+000</td><td>3+250</td><td>9:35</td><td>9:55</td></tr><tr><td>CA-136</td><td>7+550</td><td>8+850</td><td>9:51</td><td>10:28</td></tr><tr><td>CA-351</td><td>6+200</td><td>8+550</td><td>9:55</td><td>10:46</td></tr><tr><td>CA-351</td><td>8+100</td><td>6+200</td><td>10:07</td><td>11:08</td></tr><tr><td>CA-351</td><td>6+200</td><td>0+000</td><td>10:13</td><td>12:02</td></tr><tr><td>CA-137</td><td>1+150</td><td>2+100</td><td>10:36</td><td>12:08</td></tr></tbody></table></div>
+ </section>
+ <section class="ancho franja">
+  <h2>¿Te toca a ti?</h2>
+  <div class="sino">
+   <div><h3>Sí</h3><ul><li>Si corréis por una carretera fuera del pueblo, o la cruzáis a nivel aunque sea una vez. Una variante o una circunvalación también cuentan.</li><li>Si pasáis por una travesía, la carretera que hace de calle mayor, y el pueblo no tiene policía local o no tiene variante.</li><li>Si vais por una pista asfaltada, con sus señales, que puede usar cualquiera.</li></ul></div>
+   <div><h3>No</h3><ul><li>Si vais solo por calles.</li><li>Si vais por caminos y sendas y no cruzáis ninguna carretera.</li><li>Si solo competís en tierra y el asfalto se pasa neutralizado: sin cronometrar y cumpliendo las señales, como uno más.</li><li>Si la prueba no sale de Navarra y la vigila la Policía Foral.</li></ul></div>
+  </div>
+  <div class="texto" style="margin-top:26px"><p>Vale para las carreras y para las marchas de más de 50 ciclistas. Obliga a clubes, empresas y cualquier otra entidad. Si el permiso lo da tu ayuntamiento o tu comunidad, también: ellos piden un informe a Tráfico, y ese informe sale de lo que metas en TRAZA. En Cataluña y en el País Vasco el tráfico lo lleva su Gobierno: pregunta allí antes de empezar.</p></div>
+ </section>
+ <section class="ancho franja dos">
+  <h2>Lo que conviene tener delante</h2>
+  <div class="texto"><ul class="lista">
+   <li><b>Usuario y contraseña.</b> Según el manual, se piden con un formulario a cau.traza@dgt.es. Hazlo con tiempo, y mira antes <a href="https://sede.dgt.gob.es/es/movilidad/usos-excepcionales-de-la-via/eventos-deportivos-y-calendario/solicitud-de-un-evento-deportivo/" rel="noopener">la ficha de la DGT</a> por si ha cambiado.</li>
+   <li><b>El código de reserva</b>, si la prueba está en el calendario de la DGT.</li>
+   <li><b>Quién es quién:</b> persona de contacto, director ejecutivo y responsable de seguridad vial. Pueden ser la misma.</li>
+   <li><b>El nombre, la edición y cuántos participantes</b> esperáis como mucho.</li>
+   <li><b>El reglamento</b> y la declaración sobre la formación del personal auxiliar. Si la prueba es federada y no sale en el calendario, el certificado de la federación.</li>
+   <li><b>Los seguros</b>, si el permiso lo da la DGT. Si aún no los tienes, admite una declaración responsable.</li>
+   <li><b>El recorrido por tramos</b>, con sus puntos kilométricos y sus horas. Es lo que sale de tu GPX.</li>
+  </ul></div>
+ </section>
+ <section class="ancho franja dos">
+  <h2>Paso a paso</h2>
+  <ol class="pasos">
+   <li><p><b>Crea el expediente.</b> En «gestión de expedientes», elige «nueva simulación». Te da un número, el de la SIMU. Apúntalo: el año que viene te ahorra el trabajo.</p></li>
+   <li><p><b>Datos generales.</b> Quién organiza y quién lo presenta en su nombre. Si eres tú mismo, sales en los dos sitios.</p></li>
+   <li><p><b>Memoria.</b> Nombre, modalidad, edición, participantes y las tres personas responsables.</p></li>
+   <li><p><b>Itinerario.</b> Primero la etapa: lo que pasa en un día, de 0:00 a 23:59. Si hay recorrido largo y corto, un sector para cada uno. Después, los tramos. Y en cada tramo, sus puntos de interés.</p><p><a href="../rutometro-y-horario-de-paso/#traza">Todo esto sale de tu GPX</a>, en este mismo orden.</p></li>
+   <li><p><b>Personal y seguridad.</b> Cuánta gente, qué material y qué sanitarios ponéis en total.</p></li>
+   <li><p><b>Documentos.</b> Los que tenías delante. El croquis es voluntario, pero ayuda.</p></li>
+   <li><p><b>Preséntalo.</b> Está completo cuando todas las pestañas salen en verde y has comprobado las fechas restringidas. Si autoriza la DGT, se presenta desde TRAZA, con certificado digital y la tasa 1.4 pagada. Si autoriza otro, baja el «impreso de solicitud», que lleva tu número, y entrégalo allí con lo demás.</p></li>
+   <li><p><b>Cuando te contesten.</b> Lee el documento de puntos de interés que te mandan: lo que diga es obligatorio. Y apunta en TRAZA quiénes son los voluntarios.</p></li>
+  </ol>
+ </section>
+ <section class="ancho franja">
+  <p class="aviso">Rellenar TRAZA no es pedir el permiso.</p>
+  <p>El manual avisa: hasta que no presentas la solicitud en tu ayuntamiento, en tu comunidad o en la DGT, Tráfico no puede empezar. Y al revés: si no lo rellenas, te lo reclaman, y si sigue sin estar, su informe sale negativo y no te pueden autorizar.</p>
+ </section>
+ <section class="ancho franja">
+  <h2>El itinerario, casilla por casilla</h2>
+  <table class="tabla"><thead><tr><th scope="col">Casilla</th><th scope="col">Qué se pone</th><th scope="col">De dónde sale</th></tr></thead><tbody>
+   <tr><th scope="row">Provincia y carretera</th><td>Se eligen de una lista. Las calles, las pistas de tierra y lo que no esté en ella van como «tramo libre».</td><td class="gpx">De tu GPX</td></tr>
+   <tr><th scope="row">Inicio y final</th><td>El punto kilométrico con sus metros: 36+500. En un tramo libre valen ceros.</td><td class="gpx">De tu GPX</td></tr>
+   <tr><th scope="row">Primero y último</th><td>A qué hora entra en el tramo el primer corredor y a qué hora sale el último.</td><td class="gpx">De tu GPX</td></tr>
+   <tr><th scope="row">Cruce o circulación</th><td>Cruce, si solo atravesáis la carretera. Circulación, si vais por ella.</td><td class="gpx">De tu GPX</td></tr>
+   <tr><th scope="row">Descripción</th><td>De dónde venís, por dónde seguís y lo que haya de raro. En un tramo libre, el nombre de las calles.</td><td class="gpx">De tu GPX</td></tr>
+   <tr><th scope="row">Inicio y final del cierre</th><td>Si lo dejas en blanco, media hora antes y media después.</td><td>Lo pone TRAZA</td></tr>
+   <tr><th scope="row">Grado de ocupación</th><td>Solo el arcén, parte del carril derecho, el carril entero o toda la calzada.</td><td>Lo decides tú</td></tr>
+   <tr><th scope="row">Abierto a la circulación</th><td>«No», si el tráfico se corta entre la bandera roja de delante y la verde de detrás.</td><td>Lo decides tú</td></tr>
+  </tbody></table>
+ </section>
+ <section class="ancho franja">
+  <h2>Los puntos de interés</h2>
+  <div class="texto" style="margin-bottom:30px"><p>Son los sitios donde ponéis a alguien o algo: un cruce, una glorieta, el avituallamiento, la ambulancia. El punto kilométrico es siempre el de vuestra carretera, no el de la que cruza. Y en cada cambio de vía se dice hacia dónde se gira.</p></div>
+  <table class="tabla"><thead><tr><th scope="col">Tipo</th><th scope="col">Cuándo</th></tr></thead><tbody>
+   <tr><th scope="row">Cruce de carreteras</th><td style="white-space:normal">A nivel y fuera del pueblo. Uno a uno.</td></tr>
+   <tr><th scope="row">Glorieta</th><td style="white-space:normal">Un solo punto con todas sus entradas.</td></tr>
+   <tr><th scope="row">Enlace</th><td style="white-space:normal">Cruce a distinto nivel. Todos sus ramales van en un punto.</td></tr>
+   <tr><th scope="row">Tramo urbano</th><td style="white-space:normal">El paso por un pueblo: sus calles y sus glorietas, en un solo punto.</td></tr>
+   <tr><th scope="row">Caminos o vías forestales</th><td style="white-space:normal">Los de tierra, o los asfaltados que están cerrados al tráfico.</td></tr>
+   <tr><th scope="row">Especial precaución</th><td style="white-space:normal">Curvas muy cerradas y seguidas, un estrechamiento, un puente.</td></tr>
+  </tbody></table>
+  <div class="texto" style="margin-top:26px"><p>En cada uno dices qué ponéis: personal auxiliar, protección civil, policía local, otra policía, sanitarios, comisarios o solo material. Si no sabes cuántos, el manual deja poner un 1.</p></div>
+ </section>
+ <section class="ancho franja dos">
+  <h2>Cuándo hacerlo</h2>
+  <div class="texto">
+   <p>Si autoriza la DGT, la solicitud entra <b>al menos 30 días antes</b>. Cada comunidad tiene su plazo, y varias cuentan días hábiles: <a href="../rutometro-y-horario-de-paso/#tramites">míralo en la tabla</a>, y si pones la fecha de tu carrera te dice el último día.</p>
+   <p>Tampoco corras demasiado. Si la prueba no está en el calendario de la DGT y faltan más de cuatro meses, Tráfico puede dejarla en espera. Desde que le piden el informe tiene diez días hábiles, que se pueden alargar.</p>
+  </div>
+ </section>
+ <section class="ancho franja dos">
+  <h2>Tres cosas que ahorran trabajo</h2>
+  <div class="texto">
+   <p><b>El año que viene, importa.</b> TRAZA copia los tramos y los puntos de otro expediente si le das su número. Solo se teclea entero la primera vez.</p>
+   <p><b>Una etapa no pasa de las 23:59.</b> Si el último llega de madrugada, parte la prueba en dos etapas desde el principio.</p>
+   <p><b>El número de la tasa no es el del impreso 791.</b> Si pagas en el banco, lleva el 791 sellado a tu Jefatura y allí te dan el número bueno.</p>
+  </div>
+ </section>
+ <section class="ancho franja dos">
+  <h2>Preguntas</h2>
+  <div>
+   <details><summary>¿Puedo subir mi GPX a TRAZA?</summary><p>El manual no enseña ninguna forma de hacerlo. Solo deja copiar de otro expediente de TRAZA. Por eso hice la hoja: la lees y tecleas, sin buscar cada hito.</p></details>
+   <details><summary>¿Y mirar los puntos kilométricos a mano?</summary><p>Se puede en el mapa de movilidad de la DGT: te acercas hasta que salen los hitos y pulsas en cada uno. En una marcha de 99 km me salieron 21 tramos y 104 puntos.</p></details>
+   <details><summary>¿Son exactos los que salen aquí?</summary><p>Vienen de los hitos del Instituto Geográfico Nacional y se miden sobre tu recorrido. Lo comprobé escondiéndole 66 hitos: la mitad salió a menos de 5 metros y el que más falló, a 62. Compáralos con los de la carretera antes de presentarlos.</p></details>
+   <details><summary>¿TRAZA me da el rutómetro?</summary><p>Sí. Al acabar te saca su rutómetro, la propuesta de medidas de seguridad y el impreso. El manual dice que con eso basta, salvo que quien autoriza pida su propio formulario.</p></details>
+   <details><summary>¿Esto es oficial?</summary><p>No. Soy Antonio, de MatteHaven, y no tengo nada que ver con la DGT. Lo escribí el 26 de diciembre de 2026 con su directriz y su manual delante. El manual es de 2019 y alguna pantalla puede haber cambiado. Si algo no cuadra, manda lo que diga tu Jefatura de Tráfico.</p></details>
+  </div>
+ </section>
+ <section class="ancho franja">
+  <h2>Y ya que tienes el recorrido</h2>
+  <div class="mas">
+   <div><h3>Ponlo en 3D en la web de tu carrera</h3><p>El mismo archivo, sobre el relieve de verdad. Copias una línea y ya está. Gratis con mi nombre debajo, o 79 € al año con la marca de la carrera.</p><a class="boton" id="a3d" href="../mapa-3d-para-tu-web/">Verlo en 3D</a></div>
+   <div><h3>Una lámina para cada finisher</h3><p>Su nombre y su tiempo sobre vuestro recorrido. La organización paga un precio cerrado, desde 300 € más IVA. Es de lo que vivo; por eso esta página es gratis.</p><a class="boton" id="alam" href="../organizadores">Ver cómo queda</a></div>
+  </div>
+ </section>
+</main>
+<footer class="ancho pie">De dónde sale: <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/MOV-gestion-trafico/EscritoDirectriz-SGGMT-05-20.pdf" rel="noopener">directriz de la DGT sobre TRAZA</a> (29/6/2020), <a href="https://www.jccm.es/tramites/descarga/488/SF79_30737.PDF" rel="noopener">manual de TRAZA para eventos deportivos</a> (16/12/2019), <a href="https://www.dgt.es/nuestros-servicios/autorizaciones-obras-y-usos-excepcionales-de-la-via/usos-excepcionales-de-la-via/eventos-deportivos/celebracion-de-un-evento-deportivo/" rel="noopener">ficha de la DGT</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" rel="noopener">Reglamento General de Circulación, anexo II</a>. Es un resumen, no un consejo legal. <a href="../privacidad">Privacidad</a> · <a href="../aviso-legal">Aviso legal</a></footer>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+<script>for(const[i,e]of[['arriba','traza-arriba'],['a3d','traza-3d'],['alam','traza-lamina']])document.getElementById(i).addEventListener('click',()=>{try{window.mhCuenta?.(e,true)}catch{}})</script>
+</body>
+</html>

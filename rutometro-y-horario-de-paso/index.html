@@ -57,6 +57,7 @@ input::placeholder{color:#8E97B8;opacity:1}
 .vista [aria-pressed=true],.vista [aria-pressed=true]:hover{background:var(--crema);color:#14100A}
 .prom{color:#A3ABC9;font-size:14.5px;margin-top:5px;min-height:22px}
 .prom.mal{color:#FFB9A0}
+.apunta{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:-14px;font-size:15px}.apunta button,.apunta a{min-height:44px;display:inline-flex;align-items:center;color:#FFE1A6;text-decoration:underline;text-underline-offset:3px}.apunta button:hover,.apunta a:hover{color:#fff}
 .si{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--crema);font-weight:400;font-size:16.5px;cursor:pointer}
 .si input{width:22px;height:22px;accent-color:var(--oro);flex:none}
 .puntos{display:grid;gap:4px}
@@ -184,6 +185,7 @@ details p{padding:0 26px 18px 0;font-size:16px}
    <div class="par"><div><label for="edicion">Edición</label><input type="text" id="edicion" maxlength="12" placeholder="VIII"></div><div><label for="lugar">Salida en</label><input type="text" id="lugar" maxlength="40" placeholder="Pueblo"></div></div>
    <div class="par"><div><label for="fecha">Fecha</label><input type="date" id="fecha"></div><div><label for="salida">Hora de salida</label><input type="time" id="salida" value="09:00"></div></div>
    <p class="prom" id="limite" style="margin-top:-8px" hidden></p>
+   <p class="apunta" id="apunta" hidden><button type="button" id="ics">Apuntarlo en mi calendario</button><a id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a></p>
    <div><span class="rotulo" id="r-modo">Se hace</span><div class="vista" id="modo" role="group" aria-labelledby="r-modo"><button type="button" aria-pressed="true" data-v="">A pie</button><button type="button" aria-pressed="false" data-v="1">En bici</button></div></div>
    <div class="par"><div><label for="cabeza">El primero tarda</label><input type="text" id="cabeza" inputmode="text" maxlength="6" placeholder="1:45"><p class="prom" id="p-cabeza"></p></div><div><label for="cierre">El último, como mucho</label><input type="text" id="cierre" inputmode="text" maxlength="6" placeholder="4:30"><p class="prom" id="p-cierre"></p></div></div>
    <label class="si"><input type="checkbox" id="cuestas" checked><span>Más despacio en las cuestas</span></label>
@@ -221,7 +223,7 @@ details p{padding:0 26px 18px 0;font-size:16px}
    </article>
    <article class="hoja" id="hoja-traza" hidden>
     <div class="cab"><h2>Para rellenar TRAZA</h2><p data-nombre></p></div>
-    <p class="munis">TRAZA es el programa de la DGT donde se mete el recorrido, tramo a tramo. Aquí va en el mismo orden y con lo que pide cada casilla. Qué parte de la calzada ocupáis y si queda abierta al tráfico lo decides tú.</p>
+    <p class="munis">TRAZA es el programa de la DGT donde se mete el recorrido, tramo a tramo. Aquí va en el mismo orden y con lo que pide cada casilla. Qué parte de la calzada ocupáis y si queda abierta al tráfico lo decides tú. <a href="../traza-eventos-deportivos/">Cómo se rellena, paso a paso</a>.</p>
     <p class="espera" id="tz-espera" role="status"></p>
     <div id="tz" hidden>
      <h3>Tramos</h3>
