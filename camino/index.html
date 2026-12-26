@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu Camino, visto desde el espacio · MatteHaven</title>
+<meta name="description" content="Elige por dónde hiciste el Camino de Santiago y de dónde saliste: lo ves encendido sobre España de noche, con tu nombre y tus fechas.">
+<link rel="canonical" href="https://mattehaven.com/camino/">
+<meta name="theme-color" content="#05070D">
+<meta property="og:type" content="website"><meta property="og:title" content="¿De dónde saliste tú?"><meta property="og:description" content="Elige tu Camino y míralo encendido, desde el espacio."><meta property="og:image" content="https://mattehaven.com/camino/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preload" href="letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(letra/serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:MHN;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#05070D;--linea:#26324A;--crema:#FBF5E8;--piedra:#AEB8CC;--oro:#FFC062}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);color:var(--crema);font:400 17px/1.5 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.todo{display:grid;grid-template-columns:minmax(0,1fr)}
+.escena{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:#04050A}
+.pared{position:absolute;inset:0;background:#E9E7EA url(img/pared.webp) center/cover;opacity:0;transition:opacity .5s}
+.lamina{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.lamina canvas,.lamina svg,.lamina img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lamina svg{pointer-events:none}
+.lamina img{transition:opacity .4s}
+.enpared .pared{opacity:1}
+.enpared .lamina{mix-blend-mode:screen}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:env(safe-area-inset-top) 16px 0 20px}
+.marca{font-weight:600;font-size:12px;letter-spacing:.22em;text-decoration:none;opacity:.86}
+.vista{display:flex;border:1px solid var(--linea);border-radius:99px;font-size:13.5px;font-weight:600}
+.vista button{min-height:36px;padding:0 14px;border-radius:99px;color:var(--crema)}
+.vista [aria-pressed=true]{background:var(--crema);color:#14100A}
+.panel{padding:20px 20px calc(40px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;width:100%}
+h1{font:600 clamp(27px,7.2vw,40px)/1.08 MHS,Georgia,serif;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--piedra);margin-top:8px}
+h2{font:600 21px/1.25 MHS,Georgia,serif;margin:22px 0 10px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}
+.fichas button{min-height:44px;padding:0 15px;border:1px solid var(--linea);border-radius:99px;font-weight:600;font-size:15.5px;line-height:1.1;transition:border-color .2s,background .2s}
+.fichas button small{font-weight:400;font-size:13.5px;color:var(--piedra);margin-left:7px}
+.fichas button:hover{border-color:#5B6A88}
+.fichas [aria-pressed=true]{border-color:var(--oro);background:rgba(255,192,98,.13);color:#FFE7BF}
+.fichas [aria-pressed=true] small{color:#E9C88F}
+.fichas .mas{color:var(--piedra);border-style:dashed}
+.nota{color:#8D99B1;font-size:14.5px;margin-top:10px}
+.linea{margin-top:18px}
+.linea label{display:block;font-weight:600;font-size:14px;color:var(--piedra)}
+.linea input{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--linea);font:400 22px/1.2 MHS,Georgia,serif;border-radius:0;outline:0}
+.linea input::placeholder{color:#7F8BA3;opacity:1}
+.linea input:focus{border-color:var(--oro)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dos .linea input{font-size:19px}
+.compra{margin-top:26px;border-top:1px solid var(--linea);padding-top:20px}
+.precios{display:grid;gap:8px}
+.precios label{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px 8px 14px;border:1px solid var(--linea);border-radius:14px;cursor:pointer}
+.precios label:has(input:checked){border-color:var(--oro);background:rgba(255,192,98,.07)}
+.precios input{accent-color:var(--oro);width:20px;height:20px;flex:none}
+.precios span{flex:1;line-height:1.3}
+.precios small{display:block;color:var(--piedra);font-size:14px}
+.precios b{font:600 22px/1 MHS,Georgia,serif}
+.botones{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:14px}
+.boton{min-height:54px;border-radius:99px;font-weight:600;padding:0 14px;text-align:center}
+.primero{background:var(--oro);color:#1A1208}
+.segundo{border:1px solid #5B6A88}
+.aviso{color:var(--piedra);font-size:14.5px;margin-top:12px;min-height:1.5em}
+.noche{font:400 1.55rem/1.28 MHS,Georgia,serif;margin:1.5rem 0 0;color:#f6efe2;text-wrap:balance}.cerca{margin:30px -20px 0}
+.cerca img{display:block;width:100%;height:auto}
+.cerca figcaption{padding:10px 20px 0;color:var(--piedra);font-size:14.5px}
+.pie{color:#8D99B1;font-size:13px;line-height:1.55;margin-top:28px}
+@media (min-width:900px){
+ .todo{grid-template-columns:auto minmax(380px,540px);justify-content:center;gap:clamp(28px,5vw,80px);align-items:start;padding:12px 32px}
+ .izq{position:sticky;top:12px}
+ .barra{padding:0 0 6px}
+ .escena{width:auto;height:calc(100svh - 92px);max-height:980px;border-radius:4px;box-shadow:0 0 0 1px #161F33,0 40px 120px rgba(20,50,120,.28)}
+ .panel{padding:34px 0 60px;margin:0}
+ .cerca{margin:30px 0 0}.cerca img{border-radius:4px}.cerca figcaption{padding:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<main class="todo">
+ <div class="izq"><header class="barra"><a class="marca" href="https://mattehaven.com/">MATTEHAVEN</a><div class="vista" role="group" aria-label="Cómo verla"><button type="button" data-v="0" aria-pressed="true" data-t="v0">La lámina</button><button type="button" data-v="1" aria-pressed="false" data-t="v1">En la pared</button></div></header>
+ <section class="escena" id="escena" aria-label="Tu lámina">
+  <div class="pared"></div>
+  <div class="lamina" id="lamina"><canvas id="cielo" width="780" height="1040" role="img" aria-label="España de noche desde el espacio, con el Camino elegido encendido hasta Santiago"></canvas><img id="poster" src="img/portada.jpg" alt="" fetchpriority="high"><svg id="letras" viewBox="0 0 3543 4724" aria-hidden="true"></svg></div>
+ </section></div>
+ <section class="panel">
+  <h1 data-t="h1">Tu Camino, visto desde el espacio</h1>
+  <p class="sub" data-t="sub">Elige tu ruta y desde dónde. Tu luz llega hasta Santiago.</p>
+  <h2 data-t="q1" id="p1">¿Qué Camino es el tuyo?</h2>
+  <div class="fichas" id="caminos" role="group" aria-labelledby="p1"></div>
+  <div id="q2"><h2 data-t="q2" id="p2">¿Desde dónde?</h2>
+  <div class="fichas" id="salidas" role="group" aria-labelledby="p2"></div>
+  <p class="nota" data-t="pueblo">¿No está tu pueblo? Elige el más cercano y dime el tuyo al pedirla: la luz empezará donde empezaste tú.</p></div>
+  <div class="linea"><label for="nombre" data-t="nom">Tu nombre, o el de quien se lo regalas</label><input id="nombre" maxlength="34" autocomplete="off" autocapitalize="words" spellcheck="false" data-p="nomP" placeholder="Marta Rueda"></div>
+  <div class="dos"><div class="linea"><label for="inicio" data-t="sal">Salida</label><input id="inicio" maxlength="12" autocomplete="off" data-p="salP" placeholder="19/8/2026"></div><div class="linea"><label for="fin" data-t="lle">Llegada</label><input id="fin" maxlength="12" autocomplete="off" data-p="lleP" placeholder="23/9/2026 o 2026"></div></div>
+  <div class="compra">
+   <div class="precios" role="radiogroup" aria-label="Formato"><label><input type="radio" name="f" value="enmarcada" checked><span><span data-t="enm">Enmarcada</span><small data-t="enmS">30 × 40 cm, marco de madera, lista para colgar</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span><span data-t="lam">Solo la lámina</span><small data-t="lamS">30 × 40 cm, papel mate</small></span><b>39 €</b></label></div>
+   <p class="nota" data-t="grande">También en grande, con marco negro: 45 × 60 cm por 109 € y 60 × 80 cm por 149 €.</p>
+   <div class="botones"><button type="button" class="boton primero" id="pedir" data-t="pedir">La quiero en mi pared</button><button type="button" class="boton segundo" id="manda" data-t="manda">Mándala</button></div>
+   <p class="aviso" id="aviso" role="status" data-t="aviso">Envío a España incluido. Antes de imprimirla te mando la prueba y me dices qué cambiar.</p>
+  </div>
+  <figure class="cerca"><img src="img/cerca.webp" width="1200" height="900" loading="lazy" alt="Detalle de la lámina: las luces del norte de España y el Camino encendido"><figcaption data-t="cerca">Un trozo de la lámina, de cerca.</figcaption></figure>
+  <p class="noche" data-t="noche">En la tuya, las estrellas, las nubes y las luces de los pueblos son las de la noche en que llegaste.</p>
+  <p class="pie" data-t="pie">Las luces de los pueblos son las de verdad, fotografiadas de noche por satélite (NASA). Rutas: © colaboradores de OpenStreetMap.</p>
+ </section>
+</main>
+<script>window.MH_VENTA={"enmarcada":"https://mattehaven.etsy.com/listing/4648495170","lamina":"https://mattehaven.etsy.com/listing/4648495170"}</script>
+<script type="module" src="img/camino.js"></script>
+</body>
+</html>
