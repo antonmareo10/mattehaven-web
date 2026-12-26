@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>Todos los Caminos de Santiago, vistos desde el espacio · Prensa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Imágenes para publicar gratis: los caminos de España y Portugal encendidos sobre la Tierra de noche, con datos de la NASA y de OpenStreetMap.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Todos los Caminos de Santiago, vistos desde el espacio">
+<meta property="og:description" content="Imágenes en grande para publicar gratis.">
+<meta property="og:image" content="https://mattehaven.com/camino-prensa/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(letra/serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:MHN;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#05070D;--linea:#26324A;--crema:#FBF5E8;--piedra:#AEB8CC;--oro:#FFC062}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);color:var(--crema);font:400 17px/1.55 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;font-size:12px;letter-spacing:.22em}
+.barra a{text-decoration:none}.barra span,.barra .en{letter-spacing:0;font-size:14px;color:var(--piedra)}
+h1{font:600 clamp(30px,5.6vw,60px)/1.05 MHS,Georgia,serif;letter-spacing:-.012em;text-wrap:balance;margin:22px 0 14px;max-width:17em}
+.lead{font-size:clamp(18px,1.7vw,21px);color:#D7DEEB;max-width:38em}
+figure{margin:28px 0 0}
+figure img,video{display:block;width:100%;height:auto;border-radius:10px;background:#0A0E18}
+.grande{margin:28px auto 0;max-width:1160px}.grande img{border-radius:0}
+.bajar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bajar a,.sitios a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--linea);border-radius:99px;font-weight:600;font-size:15.5px;text-decoration:none;transition:border-color .2s,background .2s}
+.bajar a:hover,.sitios a:hover{border-color:#5B6A88}
+.bajar .si{background:var(--oro);border-color:var(--oro);color:#1A1206}
+.bajar .si:hover{background:#FFD08A}
+.nota{color:#97A3BA;font-size:15px;margin-top:10px}
+h2{font:600 clamp(23px,2.6vw,32px)/1.16 MHS,Georgia,serif;margin:64px 0 12px;text-wrap:balance}
+p+p{margin-top:12px}
+.dos{display:grid;gap:0 56px}
+.dos p,.txt{max-width:36em;color:#D7DEEB}
+.trio{display:grid;gap:24px;margin-top:26px}
+.sitios{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sitios a{min-height:44px;padding:0 15px;font-size:15px}
+.pie{border-left:2px solid var(--oro);padding:4px 0 4px 18px;margin-top:16px;color:#E8ECF4;max-width:44em}
+footer{margin:72px 0 48px;padding-top:26px;border-top:1px solid var(--linea);color:var(--piedra)}
+footer b{color:var(--crema);font-weight:600}
+@media (min-width:820px){.grande{padding:0 20px}.grande img{border-radius:12px}.dos{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1.5fr .72fr .72fr;align-items:start}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head><body>
+<div class="w">
+ <div class="barra"><a href="https://mattehaven.com/">MATTEHAVEN</a><a class="en" href="#english">In English</a></div>
+ <h1>Todos los Caminos de Santiago, vistos desde el espacio</h1>
+ <p class="lead">Una imagen para el 31 de diciembre, el día que se abre la Puerta Santa. Se puede publicar gratis, en papel y en digital, citando a MatteHaven.</p>
+</div>
+<figure class="grande"><img src="img/ver-es.webp" width="1600" height="1067" alt="España y Portugal de noche desde el espacio, con los Caminos de Santiago encendidos en dorado y el nombre de cada uno. Todos acaban en Santiago."></figure>
+<div class="w">
+ <div class="bajar"><a class="si" href="img/caminos-es.jpg" download="caminos-de-santiago-desde-el-espacio.jpg" data-evento="prensa-nombres">Descargar con nombres</a><a href="img/caminos-sin-nombres-es.jpg" download="caminos-de-santiago-desde-el-espacio-sin-nombres.jpg" data-evento="prensa-limpia">Sin nombres</a></div>
+ <p class="nota">3600 × 2400 píxeles, 1,9 MB.</p>
+
+ <div class="dos">
+  <div><h2>Qué se ve</h2>
+   <p>Más de 8.000 kilómetros de caminos de España y Portugal, sobre su trazado real. Salen de Lisboa, Sevilla, Málaga, Almería, Alicante, Valencia, Tortosa, Barcelona, los Pirineos e Irún, y todos acaban en el mismo punto.</p>
+   <p>Desde ahí arriba hacen un abanico, como las rayas de la concha del peregrino. Cuentan que cada raya es un camino.</p></div>
+  <div><h2>Cómo está hecha</h2>
+   <p>No es una fotografía: es una imagen hecha por ordenador con datos reales. Se ve como desde unos 600 kilómetros de altura, mirando al noroeste.</p>
+   <p>Las luces de los pueblos y las nubes son las que vieron los satélites de la NASA el 23 de septiembre de 2026, y las estrellas están donde estaban esa noche. El trazado de los caminos es de OpenStreetMap.</p></div>
+ </div>
+
+ <h2>Más material</h2>
+ <div class="trio">
+  <figure style="margin:0"><img loading="lazy" src="img/ver-limpia.webp" width="1200" height="800" alt="La misma imagen, sin nombres."><div class="bajar"><a href="img/caminos-sin-nombres-es.jpg" download="caminos-de-santiago-desde-el-espacio-sin-nombres.jpg" data-evento="prensa-limpia">Descargar sin nombres</a></div></figure>
+  <figure style="margin:0"><img loading="lazy" src="img/ver-concha.webp" width="720" height="1280" alt="Una concha de peregrino con sus trece rayas encendidas, sobre España de noche."><div class="bajar"><a href="img/concha.jpg" download="concha-del-peregrino-encendida.jpg" data-evento="prensa-concha">Descargar la concha</a></div></figure>
+  <figure style="margin:0"><video controls playsinline preload="none" poster="img/poster.webp" width="720" height="1280" src="img/esta-concha.mp4"></video><div class="bajar"><a href="img/esta-concha.mp4" download="esta-concha-es-un-mapa.mp4" data-evento="prensa-video">Descargar el vídeo</a></div></figure>
+ </div>
+ <p class="nota">El vídeo dura 34 segundos, con voz sintética y subtítulos. En la concha, la foto es de Jonathan Jackson, © The Trustees of the Natural History Museum, London (CC BY 4.0), modificada.</p>
+
+ <h2>Cada lector puede encender el suyo</h2>
+ <p class="txt">En <a href="../camino/" data-evento="prensa-pagina">esta página</a> eliges por dónde fuiste y de qué pueblo saliste, y tu luz va hasta Santiago. Es gratis y no pide registro. Si tu medio es de un sitio concreto, puedes enlazarla con su camino ya encendido:</p>
+ <div class="sitios" id="sitios"></div>
+
+ <h2>El pie de foto</h2>
+ <p class="pie">Los Caminos de Santiago de España y Portugal, encendidos sobre la Tierra de noche. Imagen: MatteHaven, con datos de la NASA y © colaboradores de OpenStreetMap.</p>
+ <p class="nota">Con el crédito basta. Si además enlazas mattehaven.com/camino, cada uno podrá ver el suyo.</p>
+
+ <h2>¿Otro encuadre?</h2>
+ <p class="txt">Si te hace falta solo Galicia, un camino suelto, en vertical o sin crédito dentro de la imagen, escríbeme a <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a> y te lo preparo el mismo día.</p>
+
+ <section id="english" lang="en">
+  <h2>In English</h2>
+  <p class="txt">Every road to Santiago in Spain and Portugal, lit up on the Earth at night: more than 8,000 km (5,000 miles) of trails on their real course. The Holy Door opens on December 31, 2026, and the next Holy Year after 2027 is 2032.</p>
+  <p class="txt">This is not a photograph. It is a computer image made from real data: the town lights and the clouds are what NASA satellites saw on September 23, 2026, the stars are where they were that night, and the routes come from OpenStreetMap. You may publish it for free, in print and online, with this credit:</p>
+  <p class="pie">Image: MatteHaven, with data from NASA and © OpenStreetMap contributors.</p>
+  <div class="bajar"><a class="si" href="img/caminos-en.jpg" download="every-road-to-santiago-from-space.jpg" data-evento="prensa-en">Download with names</a><a href="../camino/#l=en" data-evento="prensa-pagina-en">Light up your own Camino</a></div>
+ </section>
+ <footer><b>Antonio · MatteHaven</b><br>Hago láminas de carreras, puertos y caminos sobre el relieve real. antonio@mattehaven.com<br>MatteHaven no tiene relación con la NASA ni con la Catedral de Santiago.</footer>
+</div>
+<script>
+const S=[['ingles','Ferrol'],['primitivo','Oviedo'],['norte','Irún'],['norte','Bilbao'],['norte','Santander'],['norte','Gijón'],['frances','Pamplona'],['frances','Logroño'],['frances','Burgos'],['frances','León'],['aragones','Somport'],['catalan','Barcelona'],['catalan','Zaragoza'],['levante','Valencia'],['levante','Albacete'],['levante','Toledo'],['levante','Ávila'],['sureste','Alicante'],['lana','Cuenca'],['mozarabe','Almería'],['mozarabe','Granada'],['mozarabe','Córdoba'],['malaga','Málaga'],['plata','Sevilla'],['plata','Mérida'],['plata','Cáceres'],['plata','Salamanca'],['plata','Zamora'],['plata','Ourense'],['madrid','Madrid'],['madrid','Segovia'],['vasco','Vitoria'],['primitivo','Lugo'],['costa','Vigo']]
+document.querySelector('#sitios').innerHTML=S.map(([c,d])=>`<a href="../camino/#${new URLSearchParams({c,d})}" data-evento="prensa-sitio">${d}</a>`).join('')
+</script>
+</body></html>
