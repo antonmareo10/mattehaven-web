@@ -2,7 +2,7 @@
 // encima corre la luz (luz-*.webp) y se enciende cada noche. Los datos salen de scripts/lamina-luz/noches.py y noches_web.py. Los rótulos se reparten con las
 // mismas reglas que en la lámina (noches.py, coloca): lo que se ve aquí es lo que sale de la imprenta.
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], AQUI = new URL('.', import.meta.url).href, W = 3543, H = 4724, TAM = 84, HAZ = 110, RAIZ = document.documentElement, COL = RAIZ.dataset.col, IDI = RAIZ.lang.slice(0, 2), PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches
-const VENTA = { tmb: null }[COL]   // cuando su anuncio lleve la lámina nueva: { enmarcada: 'https://…', lamina: 'https://…' }
+const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const cuenta = (e) => { try { window.mhCuenta?.(`${COL}-${e}`, true) } catch {} }
 const D = await (await fetch(AQUI + 'noches.json')).json(), T = D.textos[IDI] || D.textos.en, S = D.sitios.map((s, i) => ({ ...s, i, n: s.n[IDI] || s.n.en || s.n })), DE = new Map(S.map((s) => [s.id, s])), CIMAS = S.filter((s) => s.cima), LUG = S.filter((s) => !s.cima), TOTAL = D.total
 const st = { h: new Set(), n: '', a: '', luz: 'noche', desde: D.salida, giro: 1, demo: true, ajena: false, mi: false }

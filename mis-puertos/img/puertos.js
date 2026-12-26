@@ -3,7 +3,7 @@
 import { leerLista, hacerCodigo, leerCodigo, normal, pelado, indice } from './lista.js'
 import { TX, ZONAS, SIEMPRE, EJEMPLO } from './textos.js'
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], AQUI = new URL('.', import.meta.url).href, W = 3543, H = 4724, PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches
-const VENTA = null   // cuando esté a la venta: { enmarcada: 'https://…', lamina: 'https://…' }
+const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const cuenta = (e) => { try { window.mhCuenta?.(`puertos-${e}`, true) } catch {} }
 const D = await (await fetch(AQUI + 'puertos.json')).json(), N = D.c.length, C = D.c.map(([nombre, z, alt, pais, alias], i) => ({ i, nombre, z, zona: D.zonas[z], alt, pais, alias: alias || [], corto: nombre.replace(/ *\(.*?\)/, '') })), IND = indice(C)
 const REPE = new Set(C.map((c) => c.corto).filter((n, i, a) => a.indexOf(n) !== i)); for (const c of C) c.di = REPE.has(c.corto) ? c.nombre : c.corto
@@ -173,7 +173,7 @@ async function imagen() {   // vertical, para los estados y las historias: la l�
 $('#manda').addEventListener('click', async () => { cuenta('manda'); const f = new File([await imagen()], `${t.ruta}.jpg`, { type: 'image/jpeg' }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }) } catch {} return } const e = document.createElement('a'); e.href = URL.createObjectURL(f); e.download = f.name; e.click(); setTimeout(() => URL.revokeObjectURL(e.href), 4000); di(t.guardada) })
 $('#copia').addEventListener('click', async () => { cuenta('enlace'); try { await navigator.clipboard.writeText(`https://${URL_}/#${enlace()}`); di(t.copiado) } catch { di(t.copialo) } })
 const casilla = () => [st.n || t.tuNombre, st.a, codigo(), ...st.q.filter(([r, s]) => r >= 0 && s.trim() && st.h.has(r)).map(([r, s]) => `${C[r].di}: ${s.trim()}`), extras().length && `+ ${extras().join(', ')}`, `[${st.v || 'auto'} ${IDI}]`].filter(Boolean).join(' / ')
-$('#pedir').addEventListener('click', async () => { cuenta('pedir'); if (st.demo || !st.h.size) { di(t.antesToca); return $('#busca').focus() } if (!VENTA) return di(t.espera); try { await navigator.clipboard.writeText(casilla()); di(t.pegalo) } catch { di(`${t.pegaEsto} ${casilla()}`) } setTimeout(() => { location.href = VENTA[$('[name=f]:checked').value] }, 1100) })
+$('#pedir').addEventListener('click', async () => { cuenta('pedir'); if (st.demo || !st.h.size) { di(t.antesToca); return $('#busca').focus() } if (!VENTA) return di(t.espera); try { await navigator.clipboard.writeText(casilla()); di(t.pegalo) } catch { di(`${t.pegaEsto} ${casilla()}`) } setTimeout(() => { location.href = (VENTA.vistas?.[vis] || VENTA)[$('[name=f]:checked').value] }, 1100) })
 
 // ——— el principio
 function talla() { const r = Math.min(devicePixelRatio || 1, 3), w = Math.round(Math.min(1200, Math.max(640, escena.clientWidth * r))), h = Math.round(w * 4 / 3); if (Math.abs(lienzo.width - w) > 2) { lienzo.width = w; lienzo.height = h } const mw = Math.round(mini.clientWidth * Math.min(r, 2)); if (mw) { mini.width = mw; mini.height = Math.round(mw * .6) } cuelga(); if (!raf) { antes = 0; cuadro(performance.now()) } }

@@ -2,7 +2,7 @@
 // (luces.webp) y el número. Todo sale de scripts/lamina-luz/cumbres_web.py. La lista la lee el mismo programa que los pedidos (lista.js = scripts/cumbres-lista.mjs).
 import { leerLista, hacerCodigo, leerCodigo, normal } from './lista.js'
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], AQUI = new URL('.', import.meta.url).href, W = 3543, H = 4724, COL = document.documentElement.dataset.col, PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches
-const VENTA = { wainwrights: null, munros: null }[COL]   // cuando esté a la venta: { enmarcada: 'https://…', lamina: 'https://…' }
+const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const cuenta = (e) => { try { window.mhCuenta?.(`${COL}-${e}`, true) } catch {} }
 const D = await (await fetch(AQUI + 'cumbres.json')).json(), T = D.textos.en, C = D.c.map(([r, nombre, rot, alt, zona, sx, sy, px, py, sg], i) => ({ i, r, nombre: nombre.replace(/'/g, '’'), rot: (rot || nombre).replace(/'/g, '’'), alt, zona, sx, sy, px, py, sg })), DE = new Map(C.map((c) => [c.r, c])), N = C.length
 const LISTA = C.map((c) => ({ rango: c.r, nombre: c.nombre, seccion: D.zonas[c.zona], alt: c.alt })), REPE = new Set(C.map((c) => normal(c.rot)).filter((n, i, a) => a.indexOf(n) !== i)); for (const c of C) c.di = REPE.has(normal(c.rot)) ? c.nombre : c.rot   // el nombre corto, el que dice todo el mundo, salvo que haya dos iguales

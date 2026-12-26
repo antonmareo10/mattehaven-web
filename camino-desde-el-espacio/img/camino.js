@@ -1,7 +1,7 @@
 // Página «Tu Camino, desde el espacio». La foto es la de la imprenta con todos los caminos apagados; encima se suma, aparte, la luz del que hizo cada uno, y avanza
 // desde el pueblo del que salió hasta Santiago. Las capas y camino.json salen de web_camino.py.
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], AQUI = new URL('.', import.meta.url).href, W = 3543, H = 4724, PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches
-const VENTA = null   // cuando esté a la venta: { enmarcada: 'https://…', lamina: 'https://…' }
+const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const cuenta = (e) => { try { window.mhCuenta?.('camino-' + e, true) } catch {} }
 const HASH = new URLSearchParams(location.hash.slice(1)), ID = HASH.get('l') || (/^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en')
 const TX = {

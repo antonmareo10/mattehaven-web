@@ -1,7 +1,7 @@
 // Página «Vuestra historia, desde el espacio»: buscador de pueblos, lámina viva y letras. El motor es motor.js.
 import { Tierra, encuadra, hora, arco, ecef, proy, visible, km, gmst, pideTejas, rectTeja } from './motor.js'
 const $ = (q) => document.querySelector(q), AQUI = new URL('.', import.meta.url).href, W = 3543, H = 4724, PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches
-const VENTA = null   // cuando exista el anuncio: { enmarcada: 'https://…', … }
+const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const FRASES = ['Donde tú vayas', 'Siempre en casa', 'Se fueron con lo puesto', 'Aquí empezó todo', 'Dos luces y un hilo', 'Cada uno en su cielo', 'Volveremos']
 const EJ = [
   { s: [['Lugo', 43.012, -7.556], ['Buenos Aires', -34.613, -58.377]], m: 'h', f: 'Se fueron con lo puesto', n: 'Manuel y Carmen', d: '11/5/1951' },
