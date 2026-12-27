@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>Los últimos diez kilómetros del año, de noche y en 3D · Prensa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="El recorrido popular del 31 de diciembre en Madrid, de Concha Espina a Vallecas, en 3D. El mapa y las imágenes se pueden publicar gratis.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Los últimos diez kilómetros del año, de noche y en 3D">
+<meta property="og:description" content="De Concha Espina a Vallecas. El mapa y las imágenes, para publicar gratis.">
+<meta property="og:image" content="https://mattehaven.com/ultima-carrera-del-ano/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="letra/serif-semi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:MHS;src:url(letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:MHS;src:url(letra/serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:MHN;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#05070D;--linea:#26324A;--crema:#FBF5E8;--piedra:#AEB8CC;--oro:#FFC062}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);color:var(--crema);font:400 17px/1.55 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;font-size:12px;letter-spacing:.22em}
+.barra a{text-decoration:none}.barra span,.barra .en{letter-spacing:0;font-size:14px;color:var(--piedra)}
+h1{font:600 clamp(30px,5.6vw,60px)/1.05 MHS,Georgia,serif;letter-spacing:-.012em;text-wrap:balance;margin:22px 0 14px;max-width:17em}
+.lead{font-size:clamp(18px,1.7vw,21px);color:#D7DEEB;max-width:38em}
+figure{margin:28px 0 0}
+figure img,video{display:block;width:100%;height:auto;border-radius:10px;background:#0A0E18}
+.grande{margin:28px auto 0;max-width:1160px}.grande img{border-radius:0}
+.bajar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bajar a,.sitios a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--linea);border-radius:99px;font-weight:600;font-size:15.5px;text-decoration:none;transition:border-color .2s,background .2s}
+.bajar a:hover,.sitios a:hover{border-color:#5B6A88}
+.bajar .si{background:var(--oro);border-color:var(--oro);color:#1A1206}
+.bajar .si:hover{background:#FFD08A}
+.nota{color:#97A3BA;font-size:15px;margin-top:10px}
+h2{font:600 clamp(23px,2.6vw,32px)/1.16 MHS,Georgia,serif;margin:64px 0 12px;text-wrap:balance}
+p+p{margin-top:12px}
+.dos{display:grid;gap:0 56px}
+.dos p,.txt{max-width:36em;color:#D7DEEB}
+.trio{display:grid;gap:24px;margin-top:26px}
+.sitios{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sitios a{min-height:44px;padding:0 15px;font-size:15px}
+.pie{border-left:2px solid var(--oro);padding:4px 0 4px 18px;margin-top:16px;color:#E8ECF4;max-width:44em}
+footer{margin:72px 0 48px;padding-top:26px;border-top:1px solid var(--linea);color:var(--piedra)}
+footer b{color:var(--crema);font-weight:600}
+@media (min-width:820px){.grande{padding:0 20px}.grande img{border-radius:12px}.dos{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1.5fr .72fr .72fr;align-items:start}}
+.mapa{display:block;width:100%;height:min(78vh,680px);border:0;border-radius:14px;background:#0A0E18;margin-top:26px}
+.linea{margin-top:16px;display:block;width:100%;min-height:92px;resize:vertical;border:1px solid var(--linea);border-radius:12px;background:#0A0E18;color:#C9D2E4;font:400 13.5px/1.5 ui-monospace,Consolas,monospace;padding:12px 14px}
+.bajar button{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--oro);background:var(--oro);color:#1A1206;border-radius:99px;font:600 15.5px MHN,system-ui,sans-serif;cursor:pointer}
+.bajar button:hover{background:#FFD08A}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 24px;margin:22px 0 6px;padding:0;list-style:none}
+.cifras b{display:block;font:600 clamp(26px,3.4vw,40px)/1.1 MHS,Georgia,serif;color:#FFE1A6}.cifras span{color:var(--piedra);font-size:15px}
+.par{display:grid;gap:26px;margin-top:26px}.par figure{margin:0}
+@media (min-width:820px){.cifras{grid-template-columns:repeat(4,1fr)}.par{grid-template-columns:1.62fr .86fr;align-items:start}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head><body>
+<div class="w">
+ <div class="barra"><a href="https://mattehaven.com/">MATTEHAVEN</a><span>Para prensa</span></div>
+ <h1>Los últimos diez kilómetros del año, de noche y en 3D</h1>
+ <p class="lead">El recorrido popular del 31 de diciembre en Madrid, de Concha Espina a Vallecas, con la ciudad encendida. Se puede publicar gratis: el mapa dentro de la noticia, y la imagen en papel o en digital.</p>
+ <iframe class="mapa" src="../mapa-3d/#c=madrid-31-diciembre" title="El recorrido del 31 de diciembre en Madrid, en 3D" loading="lazy" allow="fullscreen"></iframe>
+ <p class="nota">Se gira con el dedo, se recorre con el botón y se ve de día y de noche.</p>
+
+ <h2>Para ponerlo en la noticia</h2>
+ <p class="txt">Es una línea. En WordPress va en un bloque «HTML personalizado», y si vuestro editor no la admite, <a href="mailto:antonio@mattehaven.com">escribidme</a> y lo miramos.</p>
+ <textarea class="linea" id="linea" readonly aria-label="Línea para pegar el mapa">&lt;iframe src=&quot;https://mattehaven.com/mapa-3d/#c=madrid-31-diciembre&quot; title=&quot;El recorrido del 31 de diciembre en Madrid, en 3D&quot; style=&quot;width:100%;height:min(78vh,680px);border:0;border-radius:14px&quot; loading=&quot;lazy&quot; allow=&quot;fullscreen&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;margin:6px 2px 0;font-size:13px&quot;&gt;&lt;a href=&quot;https://mattehaven.com/&quot;&gt;Mapa en 3D: MatteHaven&lt;/a&gt;&lt;/p&gt;</textarea>
+ <div class="bajar"><button type="button" id="copia" data-evento="prensa31-copia">Copiar la línea</button><a href="https://mattehaven.com/mapa-3d/#c=madrid-31-diciembre" data-evento="prensa31-lleno">Verlo solo</a></div>
+
+ <h2>Dónde está la cuesta</h2>
+ <ul class="cifras"><li><b>698 m</b><span>de altura en la salida</span></li><li><b>600 m</b><span>en el Puente de Vallecas, km 7,6</span></li><li><b>27 m</b><span>de subida hasta el km 9</span></li><li><b>4 %</b><span>en los 500 metros más duros</span></li></ul>
+ <p class="txt">Siete kilómetros y medio casi todos de bajada: de Concha Espina al Puente de Vallecas se pierden 98 metros. Ahí empieza la avenida de la Albufera, y con ella lo que se recuerda de esta carrera. El último kilómetro ya es casi llano.</p>
+ <p class="nota">Medido sobre el recorrido que publica la organización, con el modelo del terreno del Instituto Geográfico Nacional (MDT05, CC BY 4.0, ign.es).</p>
+
+ <h2>Las imágenes</h2>
+ <div class="par">
+  <figure><img src="img/ver.webp" width="1600" height="1067" alt="Madrid de noche visto desde el aire, con los diez kilómetros encendidos desde Concha Espina hasta Vallecas."><div class="bajar"><a class="si" href="img/madrid-10-km.jpg" download="madrid-10-km-31-diciembre.jpg" data-evento="prensa31-nombres">Descargar con nombres</a><a href="img/madrid-10-km-sin-nombres.jpg" download="madrid-10-km-31-diciembre-sin-nombres.jpg" data-evento="prensa31-limpia">Sin nombres</a></div><p class="nota">3600 × 2400 píxeles.</p></figure>
+  <figure><img loading="lazy" src="img/ver-vertical.webp" width="720" height="1280" alt="El mismo recorrido, en vertical."><div class="bajar"><a href="img/madrid-10-km-vertical.jpg" download="madrid-10-km-31-diciembre-vertical.jpg" data-evento="prensa31-vertical">En vertical</a></div></figure>
+ </div>
+ <p class="nota">No es una fotografía. Es una imagen hecha por ordenador con datos reales: las calles y los edificios son de OpenStreetMap, el relieve sale de datos abiertos y las estrellas están donde estarán esa tarde.</p>
+
+ <h2>Cada corredor puede poner su nombre</h2>
+ <div class="par">
+  <div><p class="txt">El mapa lleva un botón, «Con tu nombre». Escribes tu nombre y tu tiempo, y ves cómo queda tu carrera. La página es gratis y no pide registro. Yo vivo de imprimir esas láminas, y ahí mismo lo pone.</p>
+  <div class="bajar"><a href="../tu-carrera/#l=Madrid&amp;d=2026-12-31&amp;k=10.0&amp;c=km&amp;z=1&amp;a=334&amp;m=1&amp;r=si2Y3-nCB8B_C7BPLLLBDDBJEjGRzCFhEXnCLABBAFJCBDBDdDABVBABDDJPHvBJ7DeFCLIDGHBBEduBFMf4DT0BnCqEACZ0BrDsG1CrCTLzBKBAjBGTGEGIG" data-evento="prensa31-suya">Probarlo con los 10 km de Madrid</a></div></div>
+  <figure><img loading="lazy" src="img/pared.webp" width="900" height="1125" alt="La lámina de los diez kilómetros de Madrid, con un nombre de ejemplo, enmarcada en una pared."></figure>
+ </div>
+
+ <h2>El pie de foto</h2>
+ <p class="pie">Los diez kilómetros del 31 de diciembre en Madrid, de Concha Espina a Vallecas. Imagen: MatteHaven, con datos de © colaboradores de OpenStreetMap.</p>
+
+ <h2>¿La carrera de vuestra ciudad?</h2>
+ <p class="txt">Si publicáis en otro sitio y vuestra San Silvestre tiene el recorrido en la web, mandádmelo a <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a> y os hago la vuestra ese mismo día, también gratis.</p>
+ <footer><b>Antonio · MatteHaven</b><br>Hago láminas de carreras, puertos y caminos sobre el relieve real. antonio@mattehaven.com<br>No tengo relación con la organización de la carrera ni con sus patrocinadores. El nombre de la lámina es de ejemplo.</footer>
+</div>
+<script>
+const b=document.querySelector('#copia'),t=document.querySelector('#linea')
+b.addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();ok=document.execCommand('copy')}b.textContent=ok?'Copiada':'Cópiala del cuadro';setTimeout(()=>b.textContent='Copiar la línea',2600)})
+</script>
+</body></html>
