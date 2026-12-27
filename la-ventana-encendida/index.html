@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La ventana encendida: tu calle, de noche · MatteHaven</title>
+<meta name="description" content="Toca la ventana y mira cómo se enciende. Una lámina de tu calle de verdad, con el cielo de aquella noche y una sola ventana con luz: la vuestra.">
+<link rel="canonical" href="https://mattehaven.com/la-ventana-encendida/">
+<link rel="alternate" hreflang="es" href="https://mattehaven.com/la-ventana-encendida/"><link rel="alternate" hreflang="en" href="https://mattehaven.com/the-lit-window/"><link rel="alternate" hreflang="x-default" href="https://mattehaven.com/the-lit-window/">
+<meta name="theme-color" content="#080C15">
+<meta property="og:type" content="website"><meta property="og:title" content="Enciende vuestra ventana"><meta property="og:description" content="Tu calle de verdad, el cielo de aquella noche y una sola ventana con luz."><meta property="og:image" content="https://mattehaven.com/la-ventana-encendida/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/toboso-apagada.webp" imagesrcset="img/toboso-apagada-760.webp 760w, img/toboso-apagada.webp 1400w" imagesizes="(min-width:900px) min(calc(75vh - 69px),735px), 100vw" fetchpriority="high">
+<link rel="preload" href="letra/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script>window.MH_VENTA={"enmarcada":"https://mattehaven.etsy.com/listing/4642453194","lamina":"https://mattehaven.etsy.com/listing/4642453194"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"La ventana encendida: tu calle, de noche","description":"Toca la ventana y mira cómo se enciende. Una lámina de tu calle de verdad, con el cielo de aquella noche y una sola ventana con luz: la vuestra.","image":["https://mattehaven.com/la-ventana-encendida/img/portada.jpg","https://mattehaven.com/la-ventana-encendida/img/cerca.webp"],"brand":{"@type":"Brand","name":"MatteHaven"},"url":"https://mattehaven.com/la-ventana-encendida/","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":39,"highPrice":69,"offerCount":2,"availability":"https://schema.org/InStock","url":"https://mattehaven.etsy.com/listing/4642453194"}}</script>
+<style>
+@font-face{font-family:MHS;src:url(letra/serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:MHS;src:url(letra/serif-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:MHN;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MHN;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+@property --v{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --m{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --t{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{--noche:#080C15;--linea:#28324A;--crema:#FBF5E8;--piedra:#AEB8CC;--oro:#FFC46B;--luz:#FFE1A6}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);color:var(--crema);font:400 17px/1.5 MHN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.todo{display:grid;grid-template-columns:minmax(0,1fr)}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:env(safe-area-inset-top) 12px 0 18px}
+.marca{font-weight:600;font-size:12px;letter-spacing:.2em;text-decoration:none;opacity:.86}
+.vista{display:flex;border:1px solid var(--linea);border-radius:99px;font-size:13.5px;font-weight:600}
+.vista button{min-height:36px;padding:0 12px;border-radius:99px;color:var(--crema);white-space:nowrap}
+.vista [aria-pressed=true]{background:var(--crema);color:#14100A}
+
+.escena{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:#0A0F1B;-webkit-tap-highlight-color:transparent}
+.pared{position:absolute;inset:0;background:#E9E7EA url(img/pared.webp) center/cover;opacity:0;transition:opacity .5s}
+.lamina{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.lamina img,.lamina svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lamina svg{pointer-events:none}
+.enpared .pared{opacity:1}
+.enpared .lamina{mix-blend-mode:screen}
+/* primero se enciende el hueco, después cae la luz al suelo y al final se aclara todo lo que baña */
+.luz{--v:0%;--m:0%;--t:0%;-webkit-mask-image:radial-gradient(circle at var(--vx) var(--vy),#000 calc(var(--v)*.55),#0000 var(--v)),radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--m)*.4),#0000 var(--m)),linear-gradient(rgb(0 0 0/var(--t)),rgb(0 0 0/var(--t)));mask-image:radial-gradient(circle at var(--vx) var(--vy),#000 calc(var(--v)*.55),#0000 var(--v)),radial-gradient(circle at var(--mx) var(--my),#000 calc(var(--m)*.4),#0000 var(--m)),linear-gradient(rgb(0 0 0/var(--t)),rgb(0 0 0/var(--t)));-webkit-mask-composite:source-over;mask-composite:add;transition:--v .35s ease-out,--m .9s ease-out .18s,--t 1.1s ease-out .3s}
+.encendida .luz{--v:16%;--m:34%;--t:100%}
+.lamina .detalle{inset:auto;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rw);opacity:0;transition:opacity .5s}
+.encendida.decerca .detalle.lista{opacity:1;transition-delay:.45s}
+/* la pista: la ventana respira un poco de luz mientras nadie la toca */
+.aliento{position:absolute;left:var(--vx);top:var(--vy);width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgb(255 214 140/.62),rgb(255 190 100/.2) 26%,rgb(255 180 90/0) 66%);pointer-events:none;animation:aliento 2.8s ease-in-out infinite;mix-blend-mode:screen}
+.encendida .aliento{animation:none;opacity:0;transition:opacity .3s}
+@keyframes aliento{0%,100%{opacity:.12}50%{opacity:.95}}
+.dedo{position:absolute;outline-offset:-2px}
+.dedo:focus-visible{outline:2px solid var(--luz)}
+text{text-rendering:geometricPrecision;font-weight:400}
+.l{opacity:0;transition:opacity .4s}
+.encendida .l{opacity:var(--o);transition:opacity .9s ease-out .75s}
+.toca{opacity:.94;transition:opacity .35s;animation:toca 2.8s ease-in-out infinite}
+.encendida .toca{opacity:0;animation:none}
+@keyframes toca{0%,100%{opacity:.62}50%{opacity:1}}
+
+.panel{padding:20px 20px calc(36px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;width:100%}
+h1{font:600 clamp(29px,7.8vw,42px)/1.06 MHS,Georgia,serif;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--piedra);margin-top:9px;text-wrap:pretty}
+.rotulo{font-weight:600;font-size:14px;color:var(--piedra)}
+.horas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.horas button{position:relative;display:block;text-align:left;border-radius:12px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:16/10}
+.horas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.horas span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;font-weight:600;line-height:1.25;background:linear-gradient(rgb(8 12 21/0),rgb(8 12 21/.86))}
+.horas small{display:block;font-weight:400;font-size:13px;color:#D6DCE9}
+.horas [aria-pressed=true]{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 26px rgb(255 190 100/.2)}
+.bloque{margin-top:22px}
+.linea label{display:block}
+.linea input{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--linea);font:400 22px/1.2 MHS,Georgia,serif;border-radius:0;outline:0}
+.linea input::placeholder{color:#7C87A0;opacity:1}
+.linea input:focus{border-color:var(--oro)}
+.dos{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.luna{color:var(--luz);font-size:15px;min-height:1.5em;margin-top:8px}
+.frases{display:flex;gap:8px;overflow-x:auto;margin:10px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+.frases::-webkit-scrollbar{display:none}
+.frases button{flex:none;min-height:40px;padding:0 15px;border:1px solid var(--linea);border-radius:99px;font:400 16px/1 MHS,Georgia,serif}
+.frases button:hover{border-color:var(--oro)}
+.gente{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.gente label{position:relative;display:block;cursor:pointer;border-radius:10px;overflow:hidden;border:1px solid var(--linea);background:#141B2A}
+.gente input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.gente img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.gente span{display:block;padding:7px 4px 8px;text-align:center;font-size:13.5px;line-height:1.2;font-weight:600}
+.gente label:has(input:checked){border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 26px rgb(255 190 100/.2)}
+.gente label:has(input:focus-visible){outline:2px solid var(--oro);outline-offset:3px}
+.nota{color:var(--piedra);font-size:14.5px;margin-top:9px}
+.nota a{color:var(--crema);text-underline-offset:3px;text-decoration-color:var(--oro)}
+.compra{margin-top:28px;border-top:1px solid var(--linea);padding-top:20px}
+.precios{display:grid;gap:8px}
+.precios label{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px 8px 14px;border:1px solid var(--linea);border-radius:14px;cursor:pointer}
+.precios label:has(input:checked){border-color:var(--oro);background:rgb(255 196 107/.07)}
+.precios input{accent-color:var(--oro);width:20px;height:20px;flex:none}
+.precios span{flex:1;line-height:1.3}
+.precios small{display:block;color:var(--piedra);font-size:14px}
+.precios b{font:600 22px/1 MHS,Georgia,serif}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.boton{min-height:54px;border-radius:99px;font-weight:600;padding:0 18px;text-align:center}
+.primero{background:var(--oro);color:#1A1208}
+.primero:hover{background:#FFD08A}
+.segundo{border:1px solid #5B6A88}
+.segundo:hover{border-color:var(--crema)}
+.aviso{color:var(--piedra);font-size:14.5px;margin-top:12px;min-height:3em}
+.valentin{color:var(--luz);font-weight:600;margin-top:4px}
+.puntos{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px;color:#D3DAE8;font-size:15.5px;line-height:1.5}
+.puntos li{padding-left:22px;position:relative}
+.puntos li::before{content:"";position:absolute;left:2px;top:.42em;width:8px;height:11px;border-radius:1px;background:var(--luz);box-shadow:0 0 12px 2px rgb(255 190 100/.55)}
+.foto{margin:26px -20px 0}
+.foto img{display:block;width:100%;height:auto}
+.foto figcaption{padding:10px 20px 0;color:var(--piedra);font-size:14.5px}
+.pie{color:#8D99B1;font-size:13px;line-height:1.55;margin-top:28px}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:var(--piedra)}
+.enlaces a{min-height:40px;display:inline-flex;align-items:center;text-underline-offset:3px}
+@media (min-width:900px){
+ .todo{grid-template-columns:auto minmax(380px,520px);justify-content:center;gap:clamp(28px,5vw,80px);align-items:start;padding:12px 32px}
+ .izq{position:sticky;top:12px}
+ .barra{padding:0 0 6px}
+ .escena{width:auto;height:calc(100svh - 92px);max-height:980px;border-radius:4px;box-shadow:0 0 0 1px #1A2234,0 40px 120px rgb(255 190 100/.07)}
+ .panel{padding:30px 0 60px;margin:0}
+ .frases{flex-wrap:wrap;margin:10px 0 0;padding:0}
+ .foto{margin:26px 0 0}.foto img{border-radius:4px}.foto figcaption{padding:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.aliento{opacity:.6}}
+</style>
+<script>
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<main class="todo">
+ <div class="izq"><header class="barra"><a class="marca" href="https://mattehaven.com/">MATTEHAVEN</a><div class="vista" role="group" aria-label="Cómo verla"><button type="button" data-v="0" aria-pressed="true">Lámina</button><button type="button" data-v="1" aria-pressed="false">De cerca</button><button type="button" data-v="2" aria-pressed="false">En la pared</button></div></header>
+ <section class="escena" id="escena" aria-label="Una calle de noche. Toca la ventana para encenderla.">
+  <div class="pared"></div>
+  <div class="lamina" id="lamina">
+   <img class="noche" alt="Una calle de noche. Toca la ventana para encenderla." src="img/toboso-apagada.webp" srcset="img/toboso-apagada-760.webp 760w, img/toboso-apagada.webp 1400w" sizes="(min-width:900px) min(calc(75vh - 69px),735px), 100vw" width="1400" height="1867" fetchpriority="high">
+   <img class="luz" alt="" src="img/toboso-encendida.webp" srcset="img/toboso-encendida-760.webp 760w, img/toboso-encendida.webp 1400w" sizes="(min-width:900px) min(calc(75vh - 69px),735px), 100vw" width="1400" height="1867">
+   <img class="detalle" alt="">
+   <i class="aliento" aria-hidden="true"></i>
+   <svg id="letras" viewBox="0 0 3543 4724" aria-hidden="true"></svg>
+   <button type="button" class="dedo" id="dedo" aria-label="Encender la ventana" aria-pressed="false"></button>
+  </div>
+ </section></div>
+ <section class="panel">
+  <h1>Enciende vuestra ventana</h1>
+  <p class="sub">Tu calle de verdad, el cielo de aquella noche y una sola ventana con luz: la de la casa donde empezó todo.</p>
+  <div class="bloque linea"><label class="rotulo" for="frase">La frase</label><input id="frase" maxlength="45" autocomplete="off" placeholder="La casa de los abuelos"></div>
+  <div class="frases" id="frases" role="group" aria-label="Ideas de frase"><button type="button">Aquí empezó todo</button><button type="button">Nuestra primera casa</button><button type="button">La casa de los abuelos</button><button type="button">Aquí llegaste tú</button><button type="button">Siempre volvemos aquí</button><button type="button">Hogar</button></div>
+  <div class="dos"><div class="bloque linea"><label class="rotulo" for="nombres">Los nombres</label><input id="nombres" maxlength="40" autocomplete="off" placeholder="Lucía y Pablo"></div><div class="bloque linea"><label class="rotulo" for="dia">El día</label><input id="dia" maxlength="20" autocomplete="off" placeholder="14/2/2019"></div></div>
+  <p class="luna" id="luna" role="status"></p>
+  <div class="bloque" style="margin-top:12px"><p class="rotulo" id="r-hora">¿De noche o a la hora azul?</p><div class="horas" id="horas" role="group" aria-labelledby="r-hora"><button type="button" data-h="noche" aria-pressed="true"><img src="img/hora-toboso.webp" alt="" width="520" height="325" loading="lazy"><span>De noche<small>El Toboso, Toledo</small></span></button><button type="button" data-h="azul" aria-pressed="false"><img src="img/hora-olavide-azul.webp" alt="" width="520" height="325" loading="lazy"><span>A la hora azul<small>Plaza de Olavide, Madrid</small></span></button></div></div>
+  <div class="bloque"><p class="rotulo" id="r-quien">¿Quién está dentro?</p><div class="gente" id="gente" role="radiogroup" aria-labelledby="r-quien"><label><input type="radio" name="q" value="pareja" checked><img src="img/quien-pareja.webp" alt="" width="390" height="520" loading="lazy"><span>Una pareja</span></label><label><input type="radio" name="q" value="uno"><img src="img/quien-uno.webp" alt="" width="390" height="520" loading="lazy"><span>Una persona</span></label><label><input type="radio" name="q" value="familia"><img src="img/quien-familia.webp" alt="" width="390" height="520" loading="lazy"><span>Con su bebé</span></label><label><input type="radio" name="q" value="cuna"><img src="img/quien-cuna.webp" alt="" width="390" height="520" loading="lazy"><span>Junto a la cuna</span></label><label><input type="radio" name="q" value="abuelos"><img src="img/quien-abuelos.webp" alt="" width="390" height="520" loading="lazy"><span>Los abuelos</span></label><label><input type="radio" name="q" value="perro"><img src="img/quien-perro.webp" alt="" width="390" height="520" loading="lazy"><span>Con su perro</span></label></div></div>
+  <div class="bloque linea"><label class="rotulo" for="calle">Vuestra calle</label><input id="calle" maxlength="80" autocomplete="off" placeholder="Calle, número, piso y pueblo"></div>
+  <p class="nota">Sale en pueblos y ciudades de España, menos en las calles en cuesta. <a href="mailto:antonio@mattehaven.com?subject=%C2%BFSale%20mi%20calle%3F">¿Dudas con la tuya? Escríbeme y te digo el mismo día si queda bien.</a></p>
+  <div class="compra">
+   <div class="precios" role="radiogroup" aria-label="Formato"><label><input type="radio" name="f" value="enmarcada" checked><span>Enmarcada<small>30 × 40 cm, marco de madera, lista para colgar</small></span><b>69 €</b></label><label><input type="radio" name="f" value="lamina"><span>Solo la lámina<small>30 × 40 cm, papel mate</small></span><b>39 €</b></label></div>
+   <div class="botones"><button type="button" class="boton primero" id="pedir">La quiero</button><button type="button" class="boton segundo" id="manda">Mándasela</button></div>
+   <p class="aviso" id="aviso" role="status">Te copio los datos: en Etsy elige el diseño «The lit window» y pégalos en la casilla.</p>
+   <p class="valentin" data-hasta="2027-02-01">¿Es para San Valentín? Pídela antes del 1 de febrero.</p>
+  </div>
+  <ul class="puntos"><li>Antes de imprimir te mando una prueba, en unos 3 días. Los cambios son gratis.</li><li>Los edificios están en su sitio, con su forma y sus plantas. La fachada se parece mucho, pero no está copiada ventana a ventana. Una foto del móvil ayuda.</li><li>La ventana es pequeña, como en la vida real: entre 1,5 y 2 cm de alto. Es lo primero que se mira.</li><li>Envío incluido, salvo a Portugal y Francia.</li><li>¿Fue en otro país? En el mismo anuncio tienes el mapa de esas calles, en cualquier sitio del mundo, con un corazón en el punto exacto.</li></ul>
+  <figure class="foto"><img src="img/cerca.webp" width="1200" height="1200" loading="lazy" alt="Una pareja abrazada en un balcón encendido y su luz dibujada en la plaza"><figcaption>Ellos dos en el balcón, y su luz en la plaza.</figcaption></figure>
+  <figure class="foto"><img src="img/pared-toboso.webp" width="1200" height="1200" loading="lazy" alt="La lámina de El Toboso de noche, enmarcada en negro sobre una pared blanca"><figcaption>«La casa de los abuelos», en 30 × 40 cm.</figcaption></figure>
+  <p class="pie">Las calles, los nombres y las fechas de esta página son ejemplos, y las fotos de habitaciones, maquetas. Lo que escribes no sale de tu móvil hasta que tú lo pegas en Etsy. Edificios © Dirección General del Catastro (CC BY 4.0). © Colaboradores de OpenStreetMap. Vía Láctea: ESA/Gaia/DPAC. Relieve: Copernicus y SRTM (USGS).</p>
+  <nav class="enlaces" aria-label="MatteHaven"><a href="https://mattehaven.com/">MatteHaven</a><a href="https://mattehaven.com/envios.html">Envíos</a><a href="https://mattehaven.com/privacidad.html">Privacidad</a><a href="https://mattehaven.com/aviso-legal.html">Aviso legal</a></nav>
+ </section>
+</main>
+<script>window.TV={"l":"es","esc":{"noche":{"n":"toboso","dir":"img/","zoom":[0.292,0.545,0.2],"textos":{"x":0.6,"frase":{"texto":"La casa de los abuelos","y":0.12846,"cuerpo":0.03839,"cuerpo_maximo":0.03839,"cuerpo_minimo":0.02935,"cuerpo_dos_lineas":0.03556,"interlinea":1.12,"ancho_maximo":0.64613,"espaciado":0,"color":"#F4E8CE","opacidad":1},"nombres":{"texto":"CARMEN Y MANUEL   ·   15 DE AGOSTO DE 1988","y":0.14835,"cuerpo":0.01298,"ancho_maximo":0.64613,"espaciado":0.18,"color":"#D3DBEA","opacidad":0.96,"mayusculas":true},"pequena":{"texto":"El Toboso, Toledo   ·   23:30","y":0.16169,"cuerpo":0.00931,"ancho_maximo":0.64613,"espaciado":0.08,"color":"#B7C2D8","opacidad":0.9},"credito":{"texto":"Edificios © Dirección General del Catastro (CC BY 4.0)  ·  © colaboradores de OpenStreetMap  ·  Vía Láctea: ESA/Gaia/DPAC  ·  Relieve: Copernicus, SRTM (USGS)  ·  39° 30′ 47″ N   2° 59′ 40″ O","x":0.5,"y":0.98899,"cuerpo":0.00564,"espaciado":0.03,"color":"#8C97B3","opacidad":0.85}},"toque":{"ventana":{"x":0.38435,"y":0.58039,"ancho":0.02998,"alto":0.04028},"ventana_dedo":{"x":0.33933,"y":0.55553,"ancho":0.12,"alto":0.09},"mancha":{"x":0.28217,"y":0.67231,"ancho":0.1456,"alto":0.0961}}},"azul":{"n":"olavide-azul","dir":"img/","zoom":[0.315,0.505,0.2],"textos":{"x":0.655,"frase":{"texto":"Aquí empezó todo","y":0.14046,"cuerpo":0.03839,"cuerpo_maximo":0.03839,"cuerpo_minimo":0.02935,"cuerpo_dos_lineas":0.03556,"interlinea":1.12,"ancho_maximo":0.53613,"espaciado":0,"color":"#F4E8CE","opacidad":1},"nombres":{"texto":"LUCÍA Y PABLO   ·   14 DE FEBRERO DE 2019","y":0.16035,"cuerpo":0.01298,"ancho_maximo":0.53613,"espaciado":0.18,"color":"#D3DBEA","opacidad":0.96,"mayusculas":true},"pequena":{"texto":"Plaza de Olavide, Madrid   ·   19:08","y":0.17369,"cuerpo":0.00931,"ancho_maximo":0.53613,"espaciado":0.08,"color":"#B7C2D8","opacidad":0.9},"credito":{"texto":"Edificios © Dirección General del Catastro (CC BY 4.0)  ·  © colaboradores de OpenStreetMap  ·  40° 25′ 56″ N   3° 42′ 04″ O","x":0.5,"y":0.98899,"cuerpo":0.00564,"espaciado":0.03,"color":"#8C97B3","opacidad":0.85}},"toque":{"ventana":{"x":0.39998,"y":0.52232,"ancho":0.03109,"alto":0.04613},"ventana_dedo":{"x":0.35553,"y":0.50038,"ancho":0.12,"alto":0.09},"mancha":{"x":0.41648,"y":0.76376,"ancho":0.17156,"alto":0.12405}}}},"t":{"toca":"Toca la ventana","luna":{"nueva":"Aquella noche no había luna: el cielo era solo estrellas.","llena":"Aquella noche había luna llena.","sube":"Aquella noche la luna estaba al {n} %, creciendo.","baja":"Aquella noche la luna estaba al {n} %, menguando."},"meses":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"fecha":"{d} de {m} de {a}","quienes":{"pareja":"Una pareja","uno":"Una persona","familia":"Con su bebé","cuna":"Junto a la cuna","abuelos":"Los abuelos","perro":"Con su perro"},"pedido":{"calle":"Dirección","falta":"(pon aquí calle, número, piso y pueblo)","dia":"Día","frase":"Frase","nombres":"Nombres","dentro":"Dentro","hora":{"noche":"De noche","azul":"A la hora azul"}},"copiado":"Datos copiados. Abro Etsy…","guardada":"Te la he guardado en Descargas.","cerrada":"Todavía no está a la venta: esta página es para verla.","fichero":"la-ventana-encendida.jpg"}}</script>
+<script type="module" src="img/ventana.js"></script>
+</body>
+</html>
