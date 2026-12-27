@@ -13,6 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mattehaven.com/tu-lamina/ben-nevis">
 <script>
+(function(){var N=navigator,C=N.clipboard,V=C&&C.writeText?C.writeText.bind(C):null;
+function mano(t){var f=document.activeElement,m=f&&f.closest?f.closest('dialog'):null,a=document.createElement('textarea'),si=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';(m||document.body).appendChild(a);a.focus();a.setSelectionRange(0,t.length);try{si=document.execCommand('copy')}catch(e){}a.remove();try{if(f&&f.focus)f.focus({preventScroll:true})}catch(e){}return si}
+function copia(t){t=String(t);return(V?Promise.race([V(t),new Promise(function(o,n){setTimeout(n,700,new Error('sin respuesta'))})]):Promise.reject(new Error('sin portapapeles'))).catch(function(e){if(!mano(t))throw e})}
+try{if(C)C.writeText=copia;else Object.defineProperty(N,'clipboard',{value:{writeText:copia},configurable:true})}catch(e){}})();
 (function(){var E='https://mattehaven.goatcounter.com/count';
 if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
 var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
