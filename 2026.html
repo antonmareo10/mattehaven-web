@@ -44,7 +44,7 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
 <link rel="preload" as="image" type="image/avif" href="assets/2026/everest-ancho.avif" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/2026/serif.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/2026/archivo.woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://mattehaven.com/2026","url":"https://mattehaven.com/2026","name":"¿Cuántas veces has subido el Everest en 2026?","description":"Escribe los metros que has subido este año y mira cuántos Everest son. Te llevas una imagen para mandársela a tu grupo.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"MatteHaven","url":"https://mattehaven.com/"},"primaryImageOfPage":"https://mattehaven.com/assets/2026/og-es.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://mattehaven.com/2026","url":"https://mattehaven.com/2026","name":"¿Cuántas veces has subido el Everest en 2026?","description":"Escribe los metros que has subido este año y mira cuántos Everest son. Te llevas una imagen para mandársela a tu grupo.","inLanguage":"es","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"MatteHaven","url":"https://mattehaven.com/"},"primaryImageOfPage":"https://mattehaven.com/assets/2026/og-es.jpg"}</script>
 <style>
 @font-face{font-family:"MH Serif";src:url("assets/2026/serif.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Archivo;src:url("assets/2026/archivo.woff2") format("woff2");font-weight:450 700;font-display:swap}
@@ -74,6 +74,8 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .cabeza{position:absolute;z-index:3;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;padding:2px 12px}
 .cabeza a{display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-size:16px}
 .marca{font:400 20px/1 var(--serif)!important;letter-spacing:-.01em}
+.direccion,[data-estado=final] .marca span{display:none}
+[data-estado=final] .marca .direccion{display:inline}
 .lengua{opacity:.86}
 .cabeza{transition:opacity .4s,visibility .4s}
 [data-apretada]:not([data-estado=inicio]) .cabeza{opacity:0;visibility:hidden}
@@ -94,11 +96,20 @@ h1{font-size:clamp(34px,min(12.6vw,var(--alto) * .064),58px);line-height:1.02;le
 .enlace{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .aviso{font-weight:600}
 .aviso:not(:empty){margin-top:12px;color:var(--oro)}
-.donde{margin-top:10px;font-size:16px}
-.aviso:not(:empty)+.donde{display:none}
-.abajo{display:flex;align-items:center;gap:18px;margin-top:2px}
+.abajo{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:4px}
 .abajo .enlace{flex:none}
-.privado{font-size:16px;line-height:1.25;opacity:.84}
+.privado{font-size:16px;line-height:1.3;opacity:.84}
+#donde{margin-top:auto}
+#donde h2{font-size:28px;margin-bottom:14px;outline:0}
+#donde dl div{display:grid;grid-template-columns:4.7em 1fr;gap:0 10px;padding:9px 0;border-top:1px solid rgba(243,239,229,.2)}
+#donde dt{font-weight:650}
+#donde dd{margin:0;font-size:16px;line-height:1.32}
+#donde .abajo{margin-top:12px}
+@media(max-aspect-ratio:4/5){                                           
+[data-donde] #titulo{display:none}
+[data-donde] .velo::after{background:linear-gradient(to top,rgba(9,12,17,.94) 0,rgba(9,12,17,.92) 430px,rgba(9,12,17,.62) 540px,rgba(9,12,17,0) 700px)}
+}
+@media(max-width:340px),(max-height:560px){#donde h2{margin-bottom:8px}#donde dl div{padding:6px 0}}
 .unidades{display:flex;margin-right:-12px}
 .unidades label{position:relative;display:flex;align-items:center;min-height:26px;padding:0 12px;cursor:pointer}
 .unidades label::before{content:"";position:absolute;inset:-11px 0}
@@ -150,25 +161,35 @@ h1{font-size:clamp(34px,min(12.6vw,var(--alto) * .064),58px);line-height:1.02;le
 .duelo b{font:400 28px/1 var(--serif);margin-left:8px}
 .duelo i{display:block;position:relative;width:calc(var(--x) * 100%);height:2px;margin-top:12px;background:linear-gradient(to right,rgba(255,192,98,.12),#FFC062 70%,#FFF6E6);box-shadow:0 0 12px rgba(255,184,88,.55)}
 .duelo i::after{content:"";position:absolute;right:-15px;top:-14px;width:30px;height:30px;background:radial-gradient(circle,#FFFAF0 0,#FFFAF0 9%,rgba(255,196,106,.62) 20%,rgba(255,184,88,.16) 46%,rgba(255,184,88,0) 70%)}
-.firma{margin-top:34px}
+.firma{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 20px;margin-top:34px}
 .firma label{display:block;font-weight:600}
-#nombre{width:100%;height:52px;margin:2px 0 20px;padding:0;border:0;border-bottom:1.5px solid rgba(243,239,229,.7);border-radius:0;background:none;font:400 28px/1 var(--serif);caret-color:var(--oro);outline:0}
-#nombre:focus{border-color:var(--oro);box-shadow:0 1.5px 0 var(--oro)}
-#cartel{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#1A222E}
+.firma input{width:100%;height:50px;margin:2px 0 0;padding:0;border:0;border-bottom:1.5px solid rgba(243,239,229,.7);border-radius:0;background:none;font:400 28px/1 var(--serif);caret-color:var(--oro);outline:0}
+.firma input::placeholder{color:rgba(243,239,229,.52);opacity:1}
+.firma input:focus{border-color:var(--oro);box-shadow:0 1.5px 0 var(--oro)}
+.formato{display:flex;gap:26px;margin:14px 0 6px}
+.formato label{position:relative;display:flex;align-items:center;min-height:48px;font-weight:600;cursor:pointer}
+.formato input{position:absolute;opacity:0}
+.formato span{opacity:.76;border-bottom:2px solid transparent;line-height:1.5}
+.formato :checked+span{opacity:1;border-color:var(--oro)}
+.formato label:has(:focus-visible){outline:3px solid var(--crema);outline-offset:1px;border-radius:4px}
+#cartel{display:block;width:100%;height:auto;background:#1A222E}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;margin-top:20px}
 .acciones .boton{flex:1 0 100%;margin-bottom:6px}
 .nota{flex:1 0 100%;font-size:16px;opacity:.84}
 @media(hover:hover){.nota{display:none}}
 .firma{scroll-margin-top:24px}
 [data-sincartel] :is(#cartel,#guardar,.nota){display:none}
+.dia{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(640px,156vw);padding:0 24px 40px;background:#0E1614}
+.dia img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 0}
+.dia::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--noche) 0,rgba(13,18,25,0) 44px),linear-gradient(to top,rgba(9,12,17,.92) 0,rgba(9,12,17,.76) 190px,rgba(9,12,17,0) 360px)}
+.dia h2{font-size:38px;max-width:9em}
+.dia p{margin:10px 0 18px;max-width:24em}
 .puertos,footer{background:var(--crema);color:var(--tinta)}
-.puertos{padding:68px 24px 36px}
-.puertos h2{font-size:38px}
-.cuales{margin-top:18px;font:400 29px/1.66 var(--serif);letter-spacing:-.012em;color:var(--gris)}
-.puertos a{color:var(--tinta);text-decoration-color:var(--ocre);text-decoration-thickness:2px;text-underline-offset:.2em;padding:5px 0}
-.como{margin-top:22px}
-.como p+p{margin-top:12px}
-.como a{font-weight:600}
+.puertos{padding:40px 24px 8px}
+.puertos p+p{margin-top:10px}
+.cuales{font:400 22px/1.7 var(--serif);letter-spacing:-.01em;color:var(--gris)}
+.puertos a{color:var(--tinta);text-decoration-color:var(--ocre);text-decoration-thickness:2px;text-underline-offset:.2em;padding:5px 0;font-weight:inherit}
+.puertos p:not(.cuales) a{font-weight:600}
 @media(hover:hover){.puertos a:hover{background:var(--oro);text-decoration-color:var(--tinta)}}
 footer{padding:28px 24px max(36px,env(safe-area-inset-bottom));font-size:16px;color:var(--gris)}
 footer>*{max-width:1040px;margin-bottom:10px}
@@ -186,10 +207,12 @@ footer nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--
 h1{font-size:clamp(40px,min(5.8vw,var(--alto) * .096),104px)}
 #cuenta{width:min(460px,46vw)}
 #ojo{width:min(372px,38vw)}
+#donde{width:min(460px,46vw)}
 .saltar{left:5.5vw;bottom:36px}
 .velo{background:linear-gradient(to top,#090C11 0,rgba(9,12,17,0) 110px),linear-gradient(to top,rgba(9,12,17,.7) 0,rgba(9,12,17,0) 40%)}
 .velo::before{background:linear-gradient(to right,rgba(9,12,17,.62) 0,rgba(9,12,17,.4) 32%,rgba(9,12,17,0) 58%)}
 .velo::after{background:radial-gradient(64vw 47% at 0 100%,rgba(9,12,17,.86) 0,rgba(9,12,17,.6) 50%,rgba(9,12,17,0) 100%);opacity:0}
+[data-donde] .velo::after{background:radial-gradient(72vw 92% at 0 100%,rgba(9,12,17,.92) 0,rgba(9,12,17,.8) 46%,rgba(9,12,17,0) 100%)}
 [data-estado=sube] .velo::before,[data-estado=final] .velo::before{opacity:0}
 [data-estado=sube] .velo::after,[data-estado=final] .velo::after{opacity:1}
 .final{left:5.5vw;right:auto;bottom:0;width:min(480px,46vw);padding:0 0 36px}
@@ -203,27 +226,32 @@ h1{font-size:clamp(40px,min(5.8vw,var(--alto) * .096),104px)}
 @media not all and (max-aspect-ratio:4/5){@media(max-height:640px){                    
 .velo::after{background:radial-gradient(82vw 78% at 0 100%,rgba(9,12,17,.9) 0,rgba(9,12,17,.74) 52%,rgba(9,12,17,0) 100%)}
 .falta{font-size:26px}
+[data-donde] #titulo{display:none}
 }}
 @media(min-width:760px) and (max-aspect-ratio:4/5){
 .cabeza{padding-inline:calc(5.5vw - 12px)}
 .entrada,.final{padding-inline:5.5vw}
-.final .botones,#cuenta,#ojo{max-width:520px}
+.final .botones,#cuenta,#ojo,#donde{max-width:520px}
 .grupo,.veces,.falta{font-size:36px}
 #corre{font-size:30px}
 }
 @media(min-width:860px){
 .mandar{padding:96px 5.5vw}
-.mandar .columna{display:grid;grid-template:auto auto 1fr/clamp(400px,34vw,560px) minmax(0,1fr);gap:0 clamp(48px,7vw,130px)}
-#cartel{grid-area:1/1/4/2}
+.mandar .columna{display:grid;grid-template:auto auto auto 1fr/clamp(400px,34vw,560px) minmax(0,1fr);gap:0 clamp(48px,7vw,130px)}
+#cartel{grid-area:1/1/5/2}
 .mandar h2{font-size:clamp(40px,4.4vw,56px)}
 .historia p{font-size:19px;margin-top:16px}
-.firma{margin-top:48px;max-width:440px}
+.firma{margin-top:48px;max-width:480px}
 .acciones{margin-top:8px;align-content:start}
 .acciones .boton{flex:0 0 auto;min-width:200px;margin-right:100%}
-.puertos{padding:104px 5.5vw 56px}
-.puertos h2{font-size:clamp(44px,5.4vw,88px)}
-.cuales{margin-top:26px;font-size:clamp(34px,3.6vw,60px);line-height:1.46;max-width:25em}
-.como{margin-top:34px;font-size:19px}
+.dia{min-height:clamp(560px,48vw,900px);padding:0 5.5vw 72px}
+.dia img{object-position:50% 20%}
+.dia::before{background:linear-gradient(var(--noche) 0,rgba(13,18,25,0) 56px),radial-gradient(58vw 96% at 0 100%,rgba(9,12,17,.9) 0,rgba(9,12,17,.66) 48%,rgba(9,12,17,0) 100%)}
+.dia .columna{width:min(480px,33vw)}
+.dia h2{font-size:clamp(44px,4.6vw,76px)}
+.dia p{font-size:19px;margin:16px 0 24px}
+.puertos{padding:64px 5.5vw 24px}
+.cuales{font-size:clamp(24px,2vw,32px);line-height:1.6;max-width:36em}
 footer{padding:40px 5.5vw}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -245,16 +273,21 @@ footer{padding:40px 5.5vw}
   </div>
   <div class="velo"></div>
   <div class="grano" id="grano"></div>
-  <header class="cabeza"><a class="marca" href="./regalos">MatteHaven</a><a class="lengua" id="lengua" href="./2026-en" data-href="./2026-en" hreflang="en" lang="en">English</a></header>
+  <header class="cabeza"><a class="marca" href="./regalos"><span>MatteHaven</span><span class="direccion">mattehaven.com/2026</span></a><a class="lengua" id="lengua" href="./2026-en" data-href="./2026-en" hreflang="en" lang="en">English</a></header>
   <div class="entrada" id="entrada">
     <h1 id="titulo">¿Cuántas veces has subido el Everest este año?</h1>
     <form id="cuenta" novalidate>
       <div class="rotulo"><label for="metros">Tus metros de subida de 2026</label></div>
-      <div class="casilla"><div class="campo"><input id="metros" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="24" placeholder="78.000" aria-describedby="donde aviso"><span class="unidad" id="unidad" aria-hidden="true">m</span></div><button class="boton" type="submit">Súbelo</button></div>
+      <div class="casilla"><div class="campo"><input id="metros" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="24" placeholder="78.000" aria-describedby="privado aviso"><span class="unidad" id="unidad" aria-hidden="true">m</span></div><button class="boton" type="submit">Súbelo</button></div>
       <p class="aviso" id="aviso" role="alert"></p>
-      <p class="donde" id="donde">Los tienes en el resumen del año de tu reloj o de tu aplicación.</p>
-      <div class="abajo"><button class="enlace" type="button" id="nolose" aria-expanded="false" aria-controls="ojo">No lo sé</button><p class="privado">No lo guardo ni me llega: tu número se queda aquí.</p></div>
+      <div class="abajo"><button class="enlace" type="button" id="mira" aria-expanded="false" aria-controls="donde">¿Dónde los miro?</button><button class="enlace" type="button" id="nolose" aria-expanded="false" aria-controls="ojo">No lo sé</button></div>
+      <p class="privado" id="privado">Gratis y sin cuenta: tu número se queda aquí.</p>
     </form>
+    <div id="donde" hidden>
+      <h2 id="donde-h" tabindex="-1">Dónde están tus metros</h2>
+      <dl><div><dt>Garmin</dt><dd>En la web de Garmin Connect: Informes, Resumen de Progreso y Este Año.</dd></div><div><dt>Strava</dt><dd>En su web, en tu perfil: los totales del año están abajo a la derecha. Si haces varios deportes, súmalos.</dd></div><div><dt>Komoot</dt><dd>En la aplicación: Perfil y Estadísticas. Tócalas y elige 2026.</dd></div><div><dt>Otro</dt><dd>Busca «desnivel», «ascenso» o «D+» en los totales del año.</dd></div></dl>
+      <div class="abajo"><button class="boton" type="button" id="yatengo">Ya los tengo</button><button class="enlace" type="button" id="niidea">No los encuentro</button></div>
+    </div>
     <form id="ojo" hidden>
       <h2>Lo sacamos a ojo</h2>
       <div class="regla"><label for="salidas">Salidas por semana</label><output id="v-salidas" for="salidas">3</output><input id="salidas" type="range" min="1" max="7" step="1" value="3"></div>
@@ -263,7 +296,7 @@ footer{padding:40px 5.5vw}
       <button class="boton" type="submit">Subir esos metros</button>
       <button class="enlace" type="button" id="cerrar">Mejor pongo mi número</button>
     </form>
-    <noscript><p class="donde">Divide tus metros de subida del año entre 8.849: eso es lo que has subido el Everest.</p></noscript>
+    <noscript><p class="privado">Divide tus metros de subida del año entre 8.849: eso es lo que has subido el Everest.</p></noscript>
   </div>
   <button class="saltar" type="button" id="saltar">Saltar</button>
   <div class="final" id="final" hidden>
@@ -283,9 +316,10 @@ footer{padding:40px 5.5vw}
       <div class="duelo" id="duelo"></div>
     </div>
     <div class="firma">
-      <label for="nombre">Tu nombre, si quieres que salga</label>
-      <input id="nombre" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" maxlength="24" spellcheck="false">
+      <div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" maxlength="24" spellcheck="false" placeholder="opcional"></div>
+      <div><label for="kms" id="kms-l">Tus kilómetros</label><input id="kms" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="opcional"></div>
     </div>
+    <div class="formato" role="radiogroup" aria-label="Para qué la quieres"><label><input type="radio" name="formato" value="grupo" checked><span>Para el grupo</span></label><label><input type="radio" name="formato" value="historia"><span>Para historias</span></label></div>
     <img id="cartel" alt="" width="1080" height="1350">
     <div class="acciones">
       <button class="boton" type="button" id="compartir2">Compartir</button>
@@ -293,26 +327,31 @@ footer{padding:40px 5.5vw}
       <a class="enlace" id="guardar" href="#mandar">Guardar la imagen</a>
       <button class="enlace" type="button" id="copiar">Copiar el enlace</button>
       <button class="enlace" type="button" id="otra">Probar con otro número</button>
-      <p class="nota">Si no se guarda, deja el dedo sobre la imagen.</p>
+      <p class="nota">Si no se guarda, deja el dedo sobre la imagen o haz una captura.</p>
     </div>
+  </div>
+</section>
+
+<section class="dia" id="dia" aria-labelledby="dia-h">
+  <picture><source media="(max-width:859px)" srcset="assets/2026/dia-alta.webp" width="840" height="1190"><img src="assets/2026/dia-ancha.webp" alt="Un recorrido hecho de luz que sube hasta una cumbre nevada, visto en 3D" width="1800" height="1024" loading="lazy" decoding="async"></picture>
+  <div class="columna">
+    <h2 id="dia-h">¿Y tu mejor día de 2026?</h2>
+    <p>Suéltalo aquí y míralo en 3D, sobre su relieve de verdad.</p>
+    <a class="boton" href="./tu-carrera/" data-evento="va-a-tu-carrera">Ver mi mejor día</a>
   </div>
 </section>
 
 <section class="puertos" id="puertos">
   <div class="columna">
-    <h2>¿Y tu mejor puerto del año?</h2>
     <p class="cuales">¿Fue el <a href="./tu-lamina/tourmalet-es" data-href="./tu-lamina/tourmalet-es" data-evento="va-a-puerto">Tourmalet</a>, el <a href="./tu-lamina/angliru-es" data-href="./tu-lamina/angliru-es" data-evento="va-a-puerto">Angliru</a>, el <a href="./tu-lamina/alpehuez-es" data-href="./tu-lamina/alpehuez-es" data-evento="va-a-puerto">Alpe&nbsp;d’Huez</a>, el <a href="./tu-lamina/ventoux-es" data-href="./tu-lamina/ventoux-es" data-evento="va-a-puerto">Ventoux</a>, los <a href="./tu-lamina/covadonga-es" data-href="./tu-lamina/covadonga-es" data-evento="va-a-puerto">Lagos&nbsp;de&nbsp;Covadonga</a>, <a href="./tu-lamina/sacalobra-es" data-href="./tu-lamina/sacalobra-es" data-evento="va-a-puerto">Sa&nbsp;Calobra</a>, el <a href="./tu-lamina/galibier-es" data-href="./tu-lamina/galibier-es" data-evento="va-a-puerto">Galibier</a>, el <a href="./tu-lamina/teide-es" data-href="./tu-lamina/teide-es" data-evento="va-a-puerto">Teide</a>, <a href="./tu-lamina/rocacorba-es" data-href="./tu-lamina/rocacorba-es" data-evento="va-a-puerto">Rocacorba</a>, el <a href="./tu-lamina/aubisque-es" data-href="./tu-lamina/aubisque-es" data-evento="va-a-puerto">Aubisque</a> o el <a href="./tu-lamina/izoard-es" data-href="./tu-lamina/izoard-es" data-evento="va-a-puerto">Izoard</a>?</p>
-    <div class="como">
-      <p>Toca el tuyo. Hago su lámina en 3D, con tu nombre y tu tiempo, y la ves antes de decidir nada.</p>
-      <p>¿Fue otro? <a href="./regalos#otra-form" data-evento="va-a-medida">Dime cuál</a> y te enseño cómo quedaría, gratis.</p>
-      <p>Si lo tuyo es correr, también las hago de <a href="./tu-lamina/" data-evento="va-a-carreras">carreras y rutas</a>.</p>
-    </div>
+    <p>Toca el tuyo: su lámina en 3D, con tu nombre y tu tiempo. ¿Fue otro? <a href="./regalos#otra-form" data-evento="va-a-medida">Dime cuál</a> y te enseño cómo quedaría, gratis.</p>
   </div>
 </section>
 </main>
 <footer>
-  <p>Tu número y tu nombre no salen de esta página: ni los guardo ni me llegan. Solo van en el enlace o en la imagen que mandes tú y, si tocas un puerto, tu nombre va ya puesto en su lámina. Cuento las visitas sin cookies.</p>
+  <p>Tu número, tus kilómetros y tu nombre no salen de esta página: ni los guardo ni me llegan. Solo van en el enlace o en la imagen que mandes tú y, si tocas un puerto, tu nombre va ya puesto en su lámina. Cuento las visitas sin cookies.</p>
   <p>La foto del Everest es de <a href="https://unsplash.com/photos/mount-everest-illuminated-by-golden-sunrise-light-at-sunrise-ksglBz2VHQQ" rel="noopener">Slava Auchynnikau, en Unsplash</a>. La he recortado, le he alargado el cielo y le he puesto la luz.</p>
+  <p>El paisaje en 3D es el Pikes Peak, en Colorado, hecho con datos de USGS 3DEP, Copernicus DEM (© DLR e.V. / Airbus, © ESA), Copernicus Sentinel-2 de 2026, Meta y WRI (CC BY 4.0), © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> y Poly Haven.</p>
   <p>El Everest mide 8.849 m: es la altura que dieron Nepal y China en diciembre de 2020.</p>
   <nav><a href="./regalos">MatteHaven</a> <a href="./envios">Envíos, garantía y devoluciones</a> <a href="./privacidad">Privacidad</a> <a href="./aviso-legal">Aviso legal</a></nav>
 </footer>
@@ -326,8 +365,9 @@ descripcion: 'Escribe los metros que has subido este año y mira cuántos Everes
 otraLengua: 'English', otraRuta: '2026-en', otraClave: 'en',
 h1: '¿Cuántas veces has subido el Everest este año?', h1Pasado: '¿Cuántas veces subiste el Everest en 2026?',
 etiqueta: 'Tus metros de subida de 2026', ejemplo: '78.000', subir: 'Súbelo',
-donde: 'Los tienes en el resumen del año de tu reloj o de tu aplicación.', nolose: 'No lo sé',
-privado: 'No lo guardo ni me llega: tu número se queda aquí.',
+mira: '¿Dónde los miro?', nolose: 'No lo sé', privado: 'Gratis y sin cuenta: tu número se queda aquí.',
+dondeH: 'Dónde están tus metros', yaTengo: 'Ya los tengo', niIdea: 'No los encuentro',
+lugares: [['Garmin', 'En la web de Garmin Connect: Informes, Resumen de Progreso y Este Año.'], ['Strava', 'En su web, en tu perfil: los totales del año están abajo a la derecha. Si haces varios deportes, súmalos.'], ['Komoot', 'En la aplicación: Perfil y Estadísticas. Tócalas y elige 2026.'], ['Otro', 'Busca «desnivel», «ascenso» o «D+» en los totales del año.']],
 ojo: 'Lo sacamos a ojo', ojoSalidas: 'Salidas por semana', ojoPorSalida: 'Subida en cada una', ojoSubir: 'Subir esos metros', cerrar: 'Mejor pongo mi número',
 ojoTotal: (s, m) => `En ${s} semanas salen unos <b>${met(m)}</b>`,
 saltar: 'Saltar',
@@ -344,26 +384,26 @@ clavado: 'Clavado. Ni un metro más.', propina: (m) => `Y ${met(m)} de propina.`
 abajo: 'El Everest también se empieza por abajo.', sinPrisa: (p) => p ? 'Este año tienes 365 días.' : 'Sin prisa: 2027 tiene 365 días.',
 descansas: '¿Tú cuándo descansas?', esteAno: 'Este año cae.', aOjo: 'A ojo, claro.',
 eranMiles: (m) => `¿Eran ${num(m)}?`,
-nombre: 'Tu nombre, si quieres que salga', verla: 'Ver la imagen y ponerle mi nombre', compartir: 'Compartir', retar: 'Reta a alguien', contesta: (n) => n ? `Contéstale a ${n}` : 'Contéstale',
+nombre: 'Tu nombre', kms: 'Tus kilómetros', millas: 'Tus millas', opcional: 'opcional', verla: 'Ver la imagen y ponerle mi nombre', compartir: 'Compartir', retar: 'Reta a alguien', contesta: (n) => n ? `Contéstale a ${n}` : 'Contéstale',
 retoH1: (n, v, uno, p) => n ? `${n} ${p ? 'subió' : 'ha subido'} el Everest ${v} ${uno ? 'vez' : 'veces'} ${p ? 'en 2026' : 'este año'}. ¿Y tú?` : `Te retan: ${v} ${uno ? 'vez' : 'veces'} el Everest ${p ? 'en 2026' : 'este año'}. ¿Y tú?`,
 leSacas: (n, m) => n ? `Le sacas ${met(m)} a ${n}.` : `Le sacas ${met(m)} a quien te lo mandó.`, teSaca: (n, m) => n ? `${n} te saca ${met(m)}.` : `Quien te lo mandó te saca ${met(m)}.`, empate: (n) => n ? `Empate clavado con ${n}.` : 'Empate clavado.',
 tu: 'Tú', el: 'Quien te reta',
 altura: (m, n, p) => n > 1 ? `En el ${T.orden(n)} ${p ? 'te paraste en' : 'vas por'} los ${met(m)}.` : `${p ? 'Te paraste en' : 'Vas por'} los ${met(m)}.`,
 sitios: [[1400, (h) => `Katmandú está a ${h}: aún no has llegado al avión.`], [3440, (h) => `En el de verdad irías andando hacia Namche, que está a ${h}.`], [5364, (h) => `En el de verdad irías camino del campo base, que está a ${h}.`], [6065, (h) => `En el de verdad ya has pasado el campo base y vas hacia el campo 1, a ${h}.`], [6500, (h) => `En el de verdad irías camino del campo 2, que está a ${h}.`], [7470, (h) => `En el de verdad irías camino del campo 3, que está a ${h}.`], [7920, (h) => `En el de verdad irías camino del campo 4, a ${h}. De ahí se sale de noche hacia la cima.`], [8849, () => 'En el de verdad ya has salido del último campo. Lo que queda es cima.']],
 cima: 'Has hecho cima.', cimaDe: (h) => `A ${h} no queda más montaña por encima.`,
-guardar: 'Guardar la imagen', copiar: 'Copiar el enlace', otra: 'Probar con otro número', mantén: 'Si no se guarda, deja el dedo sobre la imagen.', whatsapp: 'Mandar por WhatsApp',
-copiado: 'Enlace copiado. Pégalo donde quieras.', copiadoYfoto: 'Enlace copiado. Guarda la imagen y mándalos juntos.', noCopia: 'No he podido copiarlo. Este es el enlace:', archivo: 'mi-everest-2026.jpg',
+guardar: 'Guardar la imagen', copiar: 'Copiar el enlace', otra: 'Probar con otro número', mantén: 'Si no se guarda, deja el dedo sobre la imagen o haz una captura.', whatsapp: 'Mandar por WhatsApp',
+copiado: 'Enlace copiado. Pégalo donde quieras.', copiadoYfoto: 'Enlace copiado. Guarda la imagen y mándalos juntos.', noCopia: 'No he podido copiarlo. Este es el enlace:', archivo: 'mi-everest-2026.jpg', historia: 'historia', formato: 'Para qué la quieres', fGrupo: 'Para el grupo', fHistoria: 'Para historias',
 texto: (v, uno, p) => `${p ? 'En 2026 subí' : 'Este año he subido'} el Everest ${v} ${uno ? 'vez' : 'veces'}. ¿Y tú?`,
 cartel: { frase: (p) => p ? 'En 2026 subí el Everest' : 'En 2026 he subido el Everest', falta: (m, n, p) => `${p ? 'Me faltaron' : m === 1 ? 'Me falta' : 'Me faltan'} ${met(m)} para el ${T.orden(n)}.`, abajo: 'Por algo se empieza.', clavado: 'Clavado.', propina: (m) => `Y ${met(m)} de propina.`, subida: (m, ojo) => `${ojo ? 'Unos ' : ''}${met(m)} de subida`, alt: (t) => `Tu imagen: el Everest de verdad al atardecer, con una línea de luz dorada que lo sube. Pone: ${t}` },
-puertosH: '¿Y tu mejor puerto del año?',
+diaRuta: 'tu-carrera/', diaH: '¿Y tu mejor día de 2026?', diaP: 'Suéltalo aquí y míralo en 3D, sobre su relieve de verdad.', diaBoton: 'Ver mi mejor día', diaAlt: 'Un recorrido hecho de luz que sube hasta una cumbre nevada, visto en 3D',
 cuales: '¿Fue el {tourmalet}, el {angliru}, el {alpehuez}, el {ventoux}, los {covadonga}, {sacalobra}, el {galibier}, el {teide}, {rocacorba}, el {aubisque} o el {izoard}?',
-puertosP: 'Toca el tuyo. Hago su lámina en 3D, con tu nombre y tu tiempo, y la ves antes de decidir nada.',
+puertosP: 'Toca el tuyo: su lámina en 3D, con tu nombre y tu tiempo.',
 otroPuerto: '¿Fue otro? <a href="./regalos#otra-form" data-evento="va-a-medida">Dime cuál</a> y te enseño cómo quedaría, gratis.',
-correr: 'Si lo tuyo es correr, también las hago de <a href="./tu-lamina/" data-evento="va-a-carreras">carreras y rutas</a>.',
 av: { vacio: 'Escribe tus metros de subida del año. Si no los sabes, toca «No lo sé» y lo sacamos a ojo.', texto: 'Aquí van solo números: tus metros de subida, por ejemplo 78.000.', cero: 'Con cero no arranca, y alguna cuesta habrás subido. Prueba con «No lo sé».', negativo: 'Los metros de bajada no cuentan. Pon los de subida.', decimal: (m) => `¿Quieres decir ${num(m)}? Ponlo en metros, sin decimales.`, enorme: 'Con eso ya no estás en la Tierra. ¿Se te ha ido algún cero?' },
 pieFoto: 'La foto del Everest es de <a href="https://unsplash.com/photos/mount-everest-illuminated-by-golden-sunrise-light-at-sunrise-ksglBz2VHQQ" rel="noopener">Slava Auchynnikau, en Unsplash</a>. La he recortado, le he alargado el cielo y le he puesto la luz.',
 pieAltura: 'El Everest mide 8.849 m: es la altura que dieron Nepal y China en diciembre de 2020.',
-piePrivado: 'Tu número y tu nombre no salen de esta página: ni los guardo ni me llegan. Solo van en el enlace o en la imagen que mandes tú y, si tocas un puerto, tu nombre va ya puesto en su lámina. Cuento las visitas sin cookies.',
+pieDia: 'El paisaje en 3D es el Pikes Peak, en Colorado, hecho con datos de USGS 3DEP, Copernicus DEM (© DLR e.V. / Airbus, © ESA), Copernicus Sentinel-2 de 2026, Meta y WRI (CC BY 4.0), © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> y Poly Haven.',
+piePrivado: 'Tu número, tus kilómetros y tu nombre no salen de esta página: ni los guardo ni me llegan. Solo van en el enlace o en la imagen que mandes tú y, si tocas un puerto, tu nombre va ya puesto en su lámina. Cuento las visitas sin cookies.',
 pieEnlaces: '<a href="./regalos">MatteHaven</a> <a href="./envios">Envíos, garantía y devoluciones</a> <a href="./privacidad">Privacidad</a> <a href="./aviso-legal">Aviso legal</a>',
 sinJs: 'Divide tus metros de subida del año entre 8.849: eso es lo que has subido el Everest.',
 };
@@ -489,7 +529,7 @@ const anchoCifra = (t) => [...t].reduce((a, c) => a + (ANCHO_CIFRA[c] ?? .47), 0
 function colocaCifra(txt, e, z) {
 const cy = (CIMA.y - e.y) * e.k, w = anchoCifra(txt), S = Float32Array.from({ length: Math.ceil(z.der) + 64 }, (_, x) => (perfilEn(x / e.k + e.x) - e.y) * e.k), suelo = (x) => S[Math.max(0, x | 0)] ?? 1e6;
 const tope = Math.min(z.max, (z.der - z.izq) / w, (cy - z.techo) / ALTO_CIFRA * 1.2); let mejor = null;
-for (let f = 1; f > .6; f -= .04) for (let i = 0; i <= 12; i++) {
+for (let f = 1; f > (z.min ?? .6); f -= .04) for (let i = 0; i <= 12; i++) {
 const s = tope * f, x = z.izq + Math.max(0, z.der - z.izq - w * s) * i / 12;
 for (let y = cy - s * .3; y <= cy + s * .3; y += s * .02) {
 if (y - ALTO_CIFRA * s < z.techo) continue;
@@ -545,6 +585,11 @@ if (/^(ft|feet|pies)$/.test(u) || (!u && U.s === 'ft')) v /= 3.28084;
 v = Math.round(v);
 return v < 1 ? { aviso: T.av.cero } : v > TOPE ? { aviso: T.av.enorme } : { m: v };
 }
+function leeKm(t) {
+const s = t.replace(/[^\d.,]/g, '').replace(/[.,]$/, ''), v = /^\d{1,3}([.,]\d{3})+$/.test(s) ? +s.replace(/[.,]/g, '') : +s.replace(/[.,](?=\d{3})/g, '').replace(',', '.');
+return v > 0 && v < 1e5 ? Math.round(v) : 0;
+}
+const queFormato = () => document.querySelector('[name=formato]:checked').value;   // 'grupo' (1080 x 1350) o 'historia' (1080 x 1920)
 const limpia = (n) => (n ?? '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d\ufe0f '’.&+-]/gu, ' ').replace(/\.(?=\S)/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24).trim();
 function leeReto() {
 const p = new URLSearchParams(location.hash.slice(1)), m = Math.round(+p.get('m'));
@@ -628,11 +673,17 @@ cuadro = requestAnimationFrame(paso);
 });
 }
 const estado = (e) => { cuerpo.dataset.estado = e; };
+function panel(cual) {
+for (const i of ['cuenta', 'ojo', 'donde']) $(i).hidden = i !== cual;
+cuerpo.toggleAttribute('data-ojo', cual !== 'cuenta'); cuerpo.toggleAttribute('data-donde', cual === 'donde');
+$('nolose').setAttribute('aria-expanded', cual === 'ojo'); $('mira').setAttribute('aria-expanded', cual === 'donde');
+}
+const aLaCasilla = () => { panel('cuenta'); metros.focus({ preventScroll: true }); };
 function avisa(t) { $('aviso').textContent = t ?? ''; $('metros').setAttribute('aria-invalid', t ? 'true' : 'false'); }
 async function calcula(m, aproximado = false) {
 avisa(); ojo = aproximado; R = everests(m); document.activeElement?.blur(); cuenta('calcula');
 await Promise.race([Promise.all([foto.naturalWidth ? 0 : foto.decode().catch(() => {}), document.fonts?.load('80px "MH Serif"')]), new Promise((v) => setTimeout(v, 2500))]);
-scrollTo({ top: 0, behavior: 'instant' }); $('nolose').setAttribute('aria-expanded', 'false'); $('ojo').hidden = true; delete cuerpo.dataset.ojo;
+scrollTo({ top: 0, behavior: 'instant' }); panel('cuenta');
 $('final').hidden = $('mandar').hidden = false; escribe(); estado('sube'); delete cuerpo.dataset.llega; preparaEscena(); colocaTexto(R);
 const pon = (x) => { $('corre').textContent = met(x); return x >= R.m ? R.txt : (Math.floor(x * 10 ** R.dec / EVEREST) / 10 ** R.dec).toFixed(R.dec).replace('.', T.dec); };
 pon(0); $('saltar').focus({ preventScroll: true });
@@ -690,6 +741,10 @@ cuenta('reta');
 try { if (navigator.share) return await navigator.share({ text: lema(), url: enlace() }); } catch (e) { if (e.name === 'AbortError') return; }
 copia();
 }
+const FORMATOS = {
+grupo: { H: 1350, y: 166, techo: 205, max: 520, letra: 58, sombra: 760, dicho: 1212, pie: 1286 },
+historia: { H: 1920, y: -265, techo: 420, max: 760, min: .8, letra: 64, sombra: 1148, dicho: 1586, pie: 1660 },
+};
 let fotoAlta = null, turno = 0;
 function traeAlta() {
 if (alta()) return Promise.resolve(foto);
@@ -702,39 +757,39 @@ if (grano) return grano; const c = lienzo(192, 192), g = c.getContext('2d'), d =
 for (let i = 0; i < d.data.length; i += 4) { const v = azar() + azar() - 1; d.data[i] = d.data[i + 1] = d.data[i + 2] = v > 0 ? 255 : 0; d.data[i + 3] = Math.abs(v) * 15; }
 g.putImageData(d, 0, 0); return grano = c;
 }
-async function pintaCartel(n, nombre) {
-const W = 1080, H = 1350, c = lienzo(W, H), g = c.getContext('2d'), [img] = await Promise.all([traeAlta(), document.fonts?.load('80px "MH Serif"'), document.fonts?.load('600 30px Archivo')]);
-const e = { k: .9, x: 720, y: 166, w: W, h: H }, f = deFoto(img), p = pasado(), crema = '#F3EFE5', M = 72; g.imageSmoothingQuality = 'high'; g.textBaseline = 'alphabetic';
+async function pintaCartel(n, nombre, kms, formato) {
+const F = FORMATOS[formato], W = 1080, H = F.H, c = lienzo(W, H), g = c.getContext('2d'), [img] = await Promise.all([traeAlta(), document.fonts?.load('80px "MH Serif"'), document.fonts?.load('600 30px Archivo')]);
+const e = { k: .9, x: 720, y: F.y, w: W, h: H }, f = deFoto(img), p = pasado(), crema = '#F3EFE5', M = 72; g.imageSmoothingQuality = 'high'; g.textBaseline = 'alphabetic';
 g.drawImage(img, (e.x - f.x) * f.k, (e.y - f.y) * f.k, W / e.k * f.k, H / e.k * f.k, 0, 0, W, H);
 const d = g.getImageData(0, 0, W, H), q = d.data, azar = azarDe(8849);
 for (let y = 0, i = 0; y < H; y++) {
-const a = 1 - (1 - .3 * Math.max(0, 1 - y / 420)) * (1 - .86 * Math.max(0, (y - 760) / (H - 760)));
+const a = 1 - (1 - .3 * Math.max(0, 1 - y / 420)) * (1 - .86 * Math.min(1, Math.max(0, (y - F.sombra) / 590)));
 for (let j = 0; j < W; j++, i += 4) { const r = azar() - .5; q[i] += (9 - q[i]) * a + r; q[i + 1] += (12 - q[i + 1]) * a + r; q[i + 2] += (17 - q[i + 2]) * a + r; }
 }
 g.putImageData(d, 0, 0);
-const s1 = 58, serif = (k) => `${k}px "MH Serif", Georgia, serif`, dato = (k) => `600 ${k}px Archivo, Arial, sans-serif`;
+const s1 = F.letra, serif = (k) => `${k}px "MH Serif", Georgia, serif`, dato = (k) => `600 ${k}px Archivo, Arial, sans-serif`;
 const pon = (t, x, y, font, color = crema, lado = 'left', apr = 0) => { g.font = font; g.fillStyle = color; g.textAlign = lado; if ('letterSpacing' in g) g.letterSpacing = `${apr}px`; g.fillText(t, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; g.textAlign = 'left'; };
 const cabe = (t, max, px, tipo) => { let k = px; do g.font = tipo(k); while (g.measureText(t).width > max && (k -= 1) > 20); return tipo(k); };
-const v = n.uno ? T.vez : T.veces, enEscena = (m) => ({ x: (m.x - e.x) * e.k, y: (m.y - e.y) * e.k }); g.font = serif(s1); const z = colocaCifra(n.txt, e, { izq: M - 14, der: W - M + 14, techo: 205, max: 520, pw: g.measureText(v).width, ph: 84, punta: enEscena(dondeVa(n.avance)) }); z.w = anchoCifra(n.txt) * z.s; pintaCifra(g, n.txt, z, 1);
+const v = n.uno ? T.vez : T.veces, enEscena = (m) => ({ x: (m.x - e.x) * e.k, y: (m.y - e.y) * e.k }); g.font = serif(s1); const z = colocaCifra(n.txt, e, { izq: M - 14, der: W - M + 14, techo: F.techo, max: F.max, min: F.min, pw: g.measureText(v).width, ph: s1 + 26, punta: enEscena(dondeVa(n.avance)) }); z.w = anchoCifra(n.txt) * z.s; pintaCifra(g, n.txt, z, 1);
 const y0 = Math.floor((CIMA.y - e.y) * e.k - 4), capa = lienzo(W, H - y0), m = capa.getContext('2d'); recortaMonte(m, { ...e, y: e.y + y0 / e.k, h: capa.height }, f);
 const abajo = m.createLinearGradient(0, 260, 0, 480); abajo.addColorStop(0, 'rgba(0,0,0,0)'); abajo.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-out'; m.fillStyle = abajo; m.fillRect(0, 260, W, H); g.drawImage(capa, 0, y0);
 pintaLuz(g, preparaLuz(e, f, 2.15), (x) => x <= n.avance ? 1 : n.ent ? RASTRO : 0, n.avance);
 const x = z.x + z.s * .04, arriba = z.y - z.s * ALTO_CIFRA, frase = T.cartel.frase(p), xs = Math.min(x, 330);
 pon(frase, xs, arriba - 40, cabe(frase, W - xs - M, s1, serif), crema, 'left', -.6);
-if (z.bajo) pon(v, z.bajo === 'izq' ? x : z.x + z.w - z.s * .04, z.y + 66, serif(s1), crema, z.bajo === 'izq' ? 'left' : 'right', -.6); else pon(v, z.x + z.w + 14, arriba + 42, serif(s1), crema, 'left', -.6);
+if (z.bajo) pon(v, z.bajo === 'izq' ? x : z.x + z.w - z.s * .04, z.y + s1 + 8, serif(s1), crema, z.bajo === 'izq' ? 'left' : 'right', -.6); else pon(v, z.x + z.w + 14, arriba + 42, serif(s1), crema, 'left', -.6);
 const t = !n.resto ? T.cartel.clavado : !n.ent && n.r < .1 ? T.cartel.abajo : n.ent && n.r < .1 ? T.cartel.propina(n.resto) : T.cartel.falta(n.falta, n.otro, p);
-pon(t, M, 1212, cabe(t, 700, 56, serif), crema, 'left', -.6);
-const pie = [nombre, T.cartel.subida(n.m, ojo)].filter(Boolean).join('  ·  '), web = `mattehaven.com/${T.ruta}`; g.font = dato(34); const aw = g.measureText(web).width;
-pon(pie, M, 1286, cabe(pie, W - 2 * M - aw - 40, 34, dato)); pon(web, W - M, 1286, dato(34), 'rgba(243,239,229,.86)', 'right');
+pon(t, M, F.dicho, cabe(t, 700, 56, serif), crema, 'left', -.6);
+const pie = [nombre, kms && `${num(kms)}${NB}${U.s === 'ft' ? 'mi' : 'km'}`, T.cartel.subida(n.m, ojo)].filter(Boolean).join('  ·  '), web = `mattehaven.com/${T.ruta}`; g.font = dato(34); const aw = g.measureText(web).width;
+pon(pie, M, F.pie, cabe(pie, W - 2 * M - aw - 40, 34, dato)); pon(web, W - M, F.pie, dato(34), 'rgba(243,239,229,.86)', 'right');
 g.fillStyle = g.createPattern(tramaGrano(), 'repeat'); g.fillRect(0, 0, W, H);
 return c;
 }
 async function haceCartel() {
-if (!R) return; const yo = ++turno, n = R, nombre = limpia($('nombre').value);
+if (!R) return; const yo = ++turno, n = R, nombre = limpia($('nombre').value), formato = queFormato(), fichero = T.archivo.replace('.', formato === 'historia' ? `-${T.historia}.` : '.');
 try {
-const c = await pintaCartel(n, nombre), b = await new Promise((v) => c.toBlob(v, 'image/jpeg', .92)); if (yo !== turno || !b) return;
-archivo = new File([b], T.archivo, { type: 'image/jpeg' }); const im = $('cartel'), u = URL.createObjectURL(b), viejo = im.src;
-im.src = u; im.alt = T.cartel.alt([nombre, lema()].filter(Boolean).join('. ')); $('guardar').href = u; $('guardar').download = T.archivo; if (viejo.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(viejo), 1500);
+const c = await pintaCartel(n, nombre, leeKm($('kms').value), formato), b = await new Promise((v) => c.toBlob(v, 'image/jpeg', .92)); if (yo !== turno || !b) return;
+archivo = new File([b], fichero, { type: 'image/jpeg' }); const im = $('cartel'), u = URL.createObjectURL(b), viejo = im.src;
+im.height = FORMATOS[formato].H; im.src = u; im.alt = T.cartel.alt([nombre, lema()].filter(Boolean).join('. ')); $('guardar').href = u; $('guardar').download = fichero; if (viejo.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(viejo), 1500);
 cuerpo.dataset.cartel = ''; delete cuerpo.dataset.sincartel;
 } catch { cuerpo.dataset.sincartel = ''; }
 }
@@ -749,16 +804,21 @@ const metros = $('metros'), semanas = () => pasado() ? 52 : Math.max(1, Math.flo
 $('cuenta').addEventListener('submit', (e) => { e.preventDefault(); const r = leeMetros(metros.value); if (r.aviso) { avisa(r.aviso); metros.focus(); return; } calcula(r.m); });
 metros.addEventListener('input', () => { avisa(); const v = metros.value; if (metros.selectionStart === v.length && /^[\d., ]+$/.test(v) && !/[.,]\d{0,2}$/.test(v)) metros.value = v.replace(/\D/g, '').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+$)/g, T.mil); });
 function aOjo() { const s = +$('salidas').value, x = +$('porsalida').value, m = s * x * semanas(); $('v-salidas').textContent = s; $('v-porsalida').textContent = met(x); $('total').innerHTML = T.ojoTotal(semanas(), m); for (const i of ['salidas', 'porsalida']) { const e = $(i); e.style.setProperty('--p', (e.value - e.min) / (e.max - e.min)); } $('porsalida').setAttribute('aria-valuetext', met(x)); return m; }
-$('nolose').addEventListener('click', () => { avisa(); aOjo(); $('ojo').hidden = false; $('cuenta').hidden = true; cuerpo.dataset.ojo = ''; $('nolose').setAttribute('aria-expanded', 'true'); $('salidas').focus({ preventScroll: true }); });
-$('cerrar').addEventListener('click', () => { $('ojo').hidden = true; $('cuenta').hidden = false; delete cuerpo.dataset.ojo; $('nolose').setAttribute('aria-expanded', 'false'); metros.focus({ preventScroll: true }); });
+const sacaAOjo = () => { avisa(); aOjo(); panel('ojo'); $('salidas').focus({ preventScroll: true }); };
+$('nolose').addEventListener('click', sacaAOjo); $('niidea').addEventListener('click', sacaAOjo);
+$('cerrar').addEventListener('click', aLaCasilla); $('yatengo').addEventListener('click', aLaCasilla);
+$('mira').addEventListener('click', () => { avisa(); panel('donde'); $('donde-h').focus({ preventScroll: true }); cuenta('donde'); });
 $('ojo').addEventListener('input', aOjo);
-$('ojo').addEventListener('submit', (e) => { e.preventDefault(); const m = aOjo(); $('cuenta').hidden = false; metros.value = num(m * U.k); calcula(m, true); });
-document.querySelectorAll('[name=unidad]').forEach((r) => r.addEventListener('change', () => { U = r.value === 'ft' ? { k: 3.28084, s: 'ft' } : { k: 1, s: 'm' }; $('unidad').textContent = U.s; metros.placeholder = r.value === 'ft' ? num(255000) : T.ejemplo; }));
+$('ojo').addEventListener('submit', (e) => { e.preventDefault(); const m = aOjo(); metros.value = num(m * U.k); calcula(m, true); });
+document.querySelectorAll('[name=unidad]').forEach((r) => r.addEventListener('change', () => { U = r.value === 'ft' ? { k: 3.28084, s: 'ft' } : { k: 1, s: 'm' }; $('unidad').textContent = U.s; $('kms-l').textContent = r.value === 'ft' ? T.millas : T.kms; metros.placeholder = r.value === 'ft' ? num(255000) : T.ejemplo; }));
 cima.addEventListener('click', () => salta?.()); addEventListener('keydown', (e) => { if (salta && cuerpo.dataset.estado === 'sube' && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); salta(); } });
 $('miles').addEventListener('click', () => { metros.value = num(R.m * U.k * 1000); calcula(R.m * 1000); });
-let espera = 0; $('nombre').addEventListener('input', () => { enlazaPuertos(); alWhatsapp(); archivo = null; clearTimeout(espera); espera = setTimeout(haceCartel, 350); });
-$('verla').addEventListener('click', (e) => { e.preventDefault(); lleva($('nombre').parentElement, 'start'); if (matchMedia('(pointer: fine)').matches) $('nombre').focus({ preventScroll: true }); });
-$('nombre').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('nombre').blur(); } });
+let espera = 0; const rehaz = (ms) => { archivo = null; clearTimeout(espera); espera = setTimeout(haceCartel, ms); };
+$('nombre').addEventListener('input', () => { enlazaPuertos(); alWhatsapp(); rehaz(350); }); $('kms').addEventListener('input', () => rehaz(350));
+document.querySelectorAll('[name=formato]').forEach((r) => r.addEventListener('change', () => { rehaz(0); if (r.value === 'historia') cuenta('historia'); }));
+$('guardar').addEventListener('click', () => cuenta('guarda'));
+$('verla').addEventListener('click', (e) => { e.preventDefault(); lleva(document.querySelector('.firma'), 'start'); if (matchMedia('(pointer: fine)').matches) $('nombre').focus({ preventScroll: true }); });
+for (const i of ['nombre', 'kms']) $(i).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $(i).blur(); } });
 $('compartir').addEventListener('click', comparte); $('compartir2').addEventListener('click', comparte); $('retar').addEventListener('click', reta); $('copiar').addEventListener('click', () => copia()); $('whatsapp').addEventListener('click', () => cuenta('comparte')); $('otra').addEventListener('click', vuelve);
 $('lengua').addEventListener('click', (e) => { e.currentTarget.href = e.currentTarget.dataset.href + location.hash; });
 addEventListener('hashchange', () => { const otro = leeReto(); if (!otro) return; reto = otro; R = null; estado('inicio'); $('final').hidden = $('mandar').hidden = true; delete cuerpo.dataset.reto; entrada(); reposo(); });
