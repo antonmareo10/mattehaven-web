@@ -1,6 +1,7 @@
 // «Tu recorrido en 3D, dentro de tu web»: se suelta el archivo, se gira en la web de ejemplo y se copia la línea. El mapa de la muestra es el mismo que se pega (/mapa-3d/), en un <iframe> de la misma casa.
 // El recorrido llega también en la dirección (#r=…): es el enlace que hace gpx.js, desde «Ponlo en tu web». El archivo no sale del aparato.
 import { leeFichero, comprime, descomprime, limpia, metros } from './ruta.js'
+import { pide } from './pide.js'
 const { round, max, min } = Math, $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], T = JSON.parse($('#textos').textContent), I = document.documentElement.lang, MOVIL = matchMedia('(pointer:coarse)').matches
 const CASA = 'https://mattehaven.com/', ALTOS = ['420px', '560px', 'min(78vh,680px)'], cuenta = (e) => { try { window.mhCuenta?.('mapa-web-' + e, true) } catch {} }
 const st = { P: null, km: 0, sube: null, nombre: '', dia: '', noche: 0, alto: 2, marca: 0, sitios: [] }, marco = $('#mapa'), estado = $('#estado')
@@ -46,7 +47,7 @@ $('#otro').addEventListener('click', () => { if (st.sitios.length < 14) sitio() 
 // ——— copiar y pedir
 async function copia(s, bien, que) { if (!st.P) { avisa(T.antes); return $('.elegir').scrollIntoView({ behavior: 'smooth', block: 'center' }) } cuenta(que); try { await navigator.clipboard.writeText(s); avisa(bien) } catch { avisa(T.nocopia) } }
 $('#copiar').addEventListener('click', () => { const s = linea(); $('#codigo').textContent = s; copia(s, T.copiada, 'copia') }); $('#direccion').addEventListener('click', () => copia(direccion(), T.copiadad, 'direccion'))
-$('#pedir').addEventListener('click', (e) => { cuenta('pide'); const q = st.P ? recorrido(150) : null; e.currentTarget.href = `mailto:${T.buzon}?subject=${encodeURIComponent(T.asunto)}&body=${encodeURIComponent(T.cuerpo + (q ? `${CASA}${T.carpeta}/#${q}` : ''))}` })
+for (const b of $$('[data-plan]')) b.addEventListener('click', (e) => { e.preventDefault(); const q = st.P ? recorrido(150) : null; pide({ a: T.buzon, asunto: T.asunto, cuerpo: T.cuerpo.replace('§', () => T.quiero[b.dataset.plan]) + (q ? `${CASA}${T.carpeta}/#${q}` : ''), T, cuenta }) })
 addEventListener('blur', escribe); $('#codigo').addEventListener('pointerenter', escribe)
 
 // ——— el vuelo de muestra: no baja nada hasta que se llega a él; con «menos movimiento» no arranca solo
