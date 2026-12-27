@@ -35,7 +35,7 @@ export class Vista {
   }
   // lo posa en el suelo, lo mide y lo pasa a la gráfica
   posa(R, r) {
-    const L = this.E.niv[0].L, { tot, ext } = R, n = R.X.length; for (let i = 0; i < n; i++) R.h[i] = altura(L, R.X[i], R.Y[i]); const hs = suave(R.h, max(2, round(60 / (tot / n)))), paso = tot / (n - 1); for (let i = 0; i < n; i++) { const q = min(n - 1, i + 3), p = max(0, i - 3); R.sube[i] = max(0, min(1, (hs[q] - hs[p]) / ((q - p) * paso) / .075)); R.Z[i] = R.h[i] * this.EX + max(8, min(45, ext * .0022)) } const ss = suave(R.sube, 8); R.sube.set(ss)
+    const L = this.E.niv[0].L, { tot, ext } = R, n = R.X.length; for (let i = 0; i < n; i++) R.h[i] = altura(L, R.X[i], R.Y[i]); for (const q of r.puentes || []) for (let i = 0, k = 0; i < n; i++) { const v = R.S[i] * (r.km || tot / 1000); if (v < q[0][0] || v > q.at(-1)[0]) continue; while (k < q.length - 2 && q[k + 1][0] < v) k++; const a = q[k], b = q[k + 1]; R.h[i] = max(R.h[i], a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0])) } const hs = suave(R.h, max(2, round(60 / (tot / n)))), paso = tot / (n - 1); for (let i = 0; i < n; i++) { const q = min(n - 1, i + 3), p = max(0, i - 3); R.sube[i] = max(0, min(1, (hs[q] - hs[p]) / ((q - p) * paso) / .075)); R.Z[i] = R.h[i] * this.EX + max(8, min(45, ext * .0022)) } const ss = suave(R.sube, 8); R.sube.set(ss)
     this.R = R; this.r = r; this.E.ruta(R); this.desnivel = subida(r.puntos, R, tot); this.km = r.km && abs(r.km * 1000 / tot - 1) < .25 ? r.km : tot / 1000; if (r.sube) { this.desnivel.sube = r.sube; this.desnivel.con = true } this.llano = L.max - L.min < 320 || this.desnivel.sube < tot * .006; this.tabla = []; this.tablas = {}
   }
   // otro recorrido sobre el mismo terreno (otra distancia de la misma carrera)
