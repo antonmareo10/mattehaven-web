@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La tarjeta de Reyes para quien sube puertos, gratis · MatteHaven</title>
+<meta name="description" content="Elige el puerto, escribe su nombre y la estrella se para encima. La tarjeta es gratis y la tienes ahora, para dársela el día 6. La lámina llega después.">
+<link rel="canonical" href="https://mattehaven.com/reyes/">
+<meta name="theme-color" content="#070C1B">
+<meta property="og:type" content="website"><meta property="og:title" content="Este año la estrella se para en tu puerto"><meta property="og:description" content="Elige el puerto, escribe el nombre y llévate la tarjeta para el día 6."><meta property="og:image" content="https://mattehaven.com/reyes/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preload" href="letra/serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:RS;src:url(letra/serif.woff2) format("woff2");font-display:block}
+@font-face{font-family:RI;src:url(letra/cursiva.woff2) format("woff2");font-display:block}
+@font-face{font-family:RN;src:url(letra/sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:RN;src:url(letra/sans-semi.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noche:#070C1B;--linea:#2A3554;--crema:#FFF8E8;--piedra:#A9B4CE;--oro:#FFD68C;--fondo:#0C1430}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);color:var(--crema);font:400 17px/1.5 RN,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--oro)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.todo{display:grid;grid-template-columns:minmax(0,1fr)}
+.izq{position:relative}
+.barra{position:absolute;z-index:2;left:0;top:0;display:flex;align-items:center;min-height:46px;padding:env(safe-area-inset-top) 18px 0}
+.marca{font-weight:600;font-size:15px;text-decoration:none;opacity:.86}
+
+.tarjeta{position:relative;aspect-ratio:148/210;width:100%;overflow:hidden;background:#0A1230;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.tarjeta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* la luz baja desde la cima hasta el valle */
+@property --b{syntax:'<percentage>';inherits:false;initial-value:0%}
+.viva{--b:0%;opacity:0;-webkit-mask-image:linear-gradient(#000 calc(var(--b) - 9%),#0000 var(--b));mask-image:linear-gradient(#000 calc(var(--b) - 9%),#0000 var(--b))}
+.encendida .viva{--b:112%;opacity:1;transition:--b 1.5s cubic-bezier(.35,.1,.45,1) .12s,opacity .3s}
+.vuela{position:absolute;left:var(--x,50%);top:var(--y,14%);width:62%;aspect-ratio:1;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none;transition:left 1s cubic-bezier(.45,.05,.25,1),top 1s cubic-bezier(.45,.05,.25,1),opacity .7s}
+.tarjeta .vuela img{object-fit:contain}
+.encendida .vuela{opacity:0;transition:left 1s,top 1s,opacity .8s .5s}
+.brillo{position:absolute;left:var(--x);top:var(--y);width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgb(255 238 205/.55),rgb(255 226 170/.16) 24%,rgb(255 220 160/0) 62%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.encendida .brillo{animation:brillo 3.4s ease-in-out 1.4s infinite}
+@keyframes brillo{0%,100%{opacity:0}50%{opacity:.75}}
+.sombra{position:absolute;inset:0;background:linear-gradient(rgb(6 11 26/0) 56%,rgb(6 11 26/.42) 68%,rgb(6 11 26/.8) 80%);pointer-events:none}
+/* las letras, con las medidas de la tarjeta impresa: 100cqw son sus 1748 puntos */
+.letras{position:absolute;left:7.44%;right:7.44%;bottom:9.4%;display:flex;flex-direction:column;font-family:RS;line-height:1;text-align:left}
+.letras b{font:400 10.18cqw/1.04 RS;color:var(--oro);overflow-wrap:anywhere;letter-spacing:-.005em}
+.letras span{font-size:5.5cqw;line-height:1.165;white-space:pre-line}
+.letras b+span{margin-top:.6cqw}
+.letras em{font:400 2.86cqw/1.36 RN;margin-top:2.4cqw;white-space:pre-line}
+.letras i{font:400 4.35cqw/1.1 RI;margin-top:1.7cqw;min-height:1.1em}
+.pon{position:absolute;right:5.4%;bottom:27.6%;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid rgb(255 214 140/.75);background:rgb(7 12 27/.72);color:var(--oro);font-weight:600;font-size:15.5px}
+.solo-carta .pon{bottom:8.2%}
+.pon::before{content:"";display:inline-block;width:2px;height:1.05em;margin-right:8px;vertical-align:-.14em;background:var(--oro);animation:cursor 1.1s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.regalo .pon{display:none}
+.casa{position:absolute;left:7.44%;right:7.44%;bottom:2.3%;display:flex;justify-content:space-between;align-items:baseline;font:600 1.75cqw/1 RN;color:#C4CADC}
+.casa small{font:400 1.12cqw/1 RN;color:#96A0B9}
+
+.panel{padding:20px 20px calc(40px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;width:100%}
+h1{font:400 clamp(31px,8.4vw,46px)/1.08 RS,Georgia,serif;text-wrap:balance;letter-spacing:-.012em}
+.sub{color:var(--piedra);margin-top:10px;text-wrap:pretty}
+.modo{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:1px solid var(--linea);border-radius:14px;padding:4px;gap:4px}
+.modo button{min-height:46px;border-radius:10px;font-weight:600;color:var(--piedra)}
+.modo [aria-pressed=true]{background:#1B2648;color:var(--crema)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.solo .campos{grid-template-columns:1fr}
+.campos label{display:block;font-weight:600;font-size:14.5px;color:var(--piedra)}
+.campos input{display:block;width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid #4A587F;border-radius:0;font:400 25px/1.2 RS,Georgia,serif;color:var(--crema);outline:0}
+.campos input::placeholder{color:#66739A;opacity:1}
+.campos input:focus{border-color:var(--oro)}
+h2{font:600 14.5px/1.4 RN;color:var(--piedra);margin-top:24px}
+.puertos{display:flex;gap:10px;overflow-x:auto;margin:8px -20px 0;padding:4px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}
+.puertos::-webkit-scrollbar{display:none}
+.puertos button{flex:none;width:86px;scroll-snap-align:start;font-weight:600;font-size:13.5px;line-height:1.2;color:#D5DCEE;text-align:center}
+.puertos img,.puertos .otro{display:block;width:86px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--linea);margin-bottom:7px}
+.puertos .otro{display:grid;place-items:center;font:400 34px/1 RS;color:var(--oro);background:var(--fondo)}
+.puertos [aria-pressed=true]{color:var(--crema)}
+.puertos [aria-pressed=true] img{border-color:var(--oro);box-shadow:0 0 0 1.5px var(--oro)}
+.acciones{display:grid;gap:10px;margin-top:20px}
+.boton{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font-weight:600;font-size:18px;padding:8px 18px;text-align:center;text-decoration:none;line-height:1.25}
+.primero{background:var(--oro);color:#1C1406}
+.primero:hover{background:#FFE0A8}
+.segundo{border:1px solid #5A6890}
+.segundo:hover{border-color:var(--crema)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos .boton{font-size:16px}
+.nota{color:var(--piedra);font-size:15px;margin-top:12px;text-wrap:pretty}
+.aviso{color:var(--oro);font-size:15.5px;min-height:1.5em;margin-top:10px}
+.mas{margin-top:30px;border-top:1px solid var(--linea);padding-top:22px}
+.mas h3{font:400 25px/1.15 RS,Georgia,serif}
+.mas p{color:#D0D7E8;margin-top:8px;text-wrap:pretty}
+.foto{margin:22px -20px 0}
+.foto img{display:block;width:100%;height:auto}
+.foto figcaption{padding:10px 20px 0;color:var(--piedra);font-size:14.5px}
+.pie{color:#8591AF;font-size:13px;line-height:1.55;margin-top:28px}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px;color:var(--piedra)}
+.enlaces a{min-height:40px;display:inline-flex;align-items:center}
+.hoja{position:fixed;inset:0;z-index:9;background:rgb(4 8 20/.94);display:grid;place-items:center;padding:16px;overflow:auto}
+.hoja div{max-width:420px;text-align:center}
+.hoja img{width:min(100%,58svh);height:auto;border-radius:6px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.hoja p{margin:14px 0}
+/* quien la recibe por un enlace solo ve la tarjeta: ni precios ni botones */
+.regalo .panel>:not(.suya){display:none}
+@media (min-width:900px){
+ .todo{grid-template-columns:auto minmax(380px,500px);justify-content:center;gap:clamp(32px,6vw,96px);align-items:start;padding:14px 32px}
+ .izq{position:sticky;top:14px}
+ .barra{position:static;padding:0 0 6px;min-height:40px}
+ .tarjeta{width:auto;height:calc(100svh - 76px);max-height:1000px;min-height:560px;border-radius:6px;box-shadow:0 0 0 1px #1A2446,0 50px 140px rgb(80 110 220/.16)}
+ .panel{padding:44px 0 60px;margin:0}
+ .puertos{flex-wrap:wrap;margin:8px 0 0;padding:4px 0}
+ .foto{margin:22px 0 0}.foto img{border-radius:6px}.foto figcaption{padding:10px 0 0}
+ .regalo .todo{grid-template-columns:auto}.regalo .panel{padding:14px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>
+(function(){var N=navigator,C=N.clipboard,V=C&&C.writeText?C.writeText.bind(C):null;
+function mano(t){var f=document.activeElement,m=f&&f.closest?f.closest('dialog'):null,a=document.createElement('textarea'),si=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';(m||document.body).appendChild(a);a.focus();a.setSelectionRange(0,t.length);try{si=document.execCommand('copy')}catch(e){}a.remove();try{if(f&&f.focus)f.focus({preventScroll:true})}catch(e){}return si}
+function copia(t){t=String(t);return(V?Promise.race([V(t),new Promise(function(o,n){setTimeout(n,700,new Error('sin respuesta'))})]):Promise.reject(new Error('sin portapapeles'))).catch(function(e){if(!mano(t))throw e})}
+try{if(C)C.writeText=copia;else Object.defineProperty(N,'clipboard',{value:{writeText:copia},configurable:true})}catch(e){}})();
+(function(){var E='https://mattehaven.goatcounter.com/count';
+if(location.hostname!=='mattehaven.com'&&!window.mhAnaliticaPrueba)return;
+var c=document.querySelector('link[rel="canonical"]'),p=location.pathname;try{if(c)p=new URL(c.href).pathname}catch(e){}
+var u=new URLSearchParams(location.search),q=new URLSearchParams();u.forEach(function(v,k){if(/^utm_(source|medium|campaign|content|term)$/.test(k))q.set(k,v)});q=q.toString();
+var pag=p.replace(/^\/+|\/+$/g,'').replace(/\//g,'-')||'portada';
+var personal=/^\/tu-lamina\/./.test(p)&&(/(^#|&)(nombre|n|name)=/.test(location.hash)||/[?&](nombre|n|name)=/.test(location.search));
+var r='';try{var R=new URL(document.referrer);if(R.hostname&&R.hostname!==location.hostname)r=(/^https?:$/.test(R.protocol)?R.origin:R.protocol+'//'+R.hostname)+'/'}catch(e){}
+function cuenta(ruta,evento){var d=new URLSearchParams({p:ruta||p,s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,7)});
+if(evento){d.set('e','true')}else{if(r)d.set('r',r);if(q)d.set('q','?'+q)}
+if(navigator.webdriver)d.set('b','153');
+var url=E+'?'+d.toString();if(!(navigator.sendBeacon&&navigator.sendBeacon(url))){new Image().src=url}}
+window.mhCuenta=cuenta;
+function alCargar(){cuenta();if(personal)cuenta('enlace-personal-'+p.split('/').pop(),true)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',alCargar)}else{alCargar()}
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n='clic-etsy-'+pag;if(n)cuenta(n,true)},true)})();
+</script>
+</head>
+<body>
+<main class="todo">
+<div class="izq">
+<div class="barra"><a class="marca" href="https://mattehaven.com/">MatteHaven</a></div>
+<div class="tarjeta" id="tarjeta" style="--x:4%;--y:4%">
+<img class="base" alt="" src="img/angliru-apagado.webp" width="760" height="1078">
+<img class="viva" alt="" src="img/angliru-760.webp" srcset="img/angliru-760.webp 760w, img/angliru.webp 1240w" sizes="(min-width:900px) 640px, 100vw" width="1240" height="1759" fetchpriority="high">
+<span class="brillo"></span><span class="vuela"><img alt="" src="img/estrella.webp" width="560" height="560"></span>
+<div class="sombra"></div>
+<p class="letras" id="letras"><b id="l1">Nacho,</b><span id="l2">este año la estrella
+se ha parado en el Angliru.</span><em id="l3">Tu lámina viene de camino, para colgarla en la pared.</em><i id="l4">Marta</i></p>
+<button type="button" class="pon" id="pon">Pon su nombre</button>
+<div class="casa"><span>MatteHaven</span><small id="credito">Relieve y foto aérea: MDT y PNOA © IGN de España, CC BY 4.0</small></div>
+</div>
+</div>
+<section class="panel" id="panel">
+<h1 id="h1">¿En qué puerto se para la estrella este año?</h1>
+<p class="sub" id="sub">Elige el puerto y escribe su nombre. La tarjeta es gratis y te la llevas ahora, para dársela el día 6. La lámina, con su nombre y su tiempo, llega después.</p>
+<div class="modo" role="group" aria-label="Para quién es"><button type="button" data-m="r" aria-pressed="true">Se la regalo</button><button type="button" data-m="p" aria-pressed="false">Me la pido yo</button></div>
+<div class="campos"><label for="para"><span id="tpara">¿Para quién es?</span><input id="para" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="28" placeholder="Nacho"></label><label for="de" id="cde">¿De parte de quién?<input id="de" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="34" placeholder="Marta"></label></div>
+<h2 id="tpuerto">Su puerto</h2>
+<div class="puertos" id="puertos" role="group" aria-labelledby="tpuerto"></div>
+<div class="acciones">
+<a class="boton primero" id="lamina" href="#">Pedir la lámina</a>
+<button type="button" class="boton primero" id="pide" hidden>Mandársela a mis Reyes Magos</button>
+<div class="dos"><button type="button" class="boton segundo" id="manda">Mandar la tarjeta</button><button type="button" class="boton segundo" id="guarda">Guardarla</button></div>
+</div>
+<p class="aviso" id="aviso" role="status"></p>
+<p class="nota" id="nota">La lámina cuesta desde 39 €, con el envío incluido, y se pide en Etsy. La impresa ya no llega para el día 6: por eso la tarjeta va delante.</p>
+<div class="mas"><h3>¿Su puerto no está?</h3><p>Dime cuál es y te lo hago: cualquier subida, carrera o ruta que conozcas. Y si no quieres esperar al correo, en archivo digital la tienes en 24 horas, a tiempo para el día 6. <a id="otra" href="https://mattehaven.etsy.com/listing/4599636351">Pedir otro puerto</a>.</p></div>
+<figure class="foto"><img src="img/pared.webp" alt="La lámina del Angliru enmarcada encima de un escritorio, con el nombre y el tiempo de quien lo subió" width="1000" height="1250" loading="lazy"><figcaption>La lámina, en la pared. El nombre y el tiempo son de ejemplo.</figcaption></figure>
+<p class="pie">La tarjeta anuncia el regalo: no es un vale ni tiene valor canjeable. Lo que escribes no sale de tu teléfono. Diseño independiente, sin relación con ninguna carrera ni organizador. Relieve y foto aérea: MDT y PNOA © IGN de España (CC BY 4.0) e IGN Francia (Licence Ouverte 2.0).</p>
+<p class="enlaces"><a href="https://mattehaven.com/tu-lamina/">Todas las láminas</a><a href="https://mattehaven.com/regalos">Ideas de regalo</a><a href="https://mattehaven.com/privacidad">Privacidad</a><a href="https://mattehaven.com/aviso-legal">Aviso legal</a></p>
+<p class="suya enlaces" id="suya" hidden><a href="https://mattehaven.com/reyes/">Haz tú otra tarjeta, gratis</a></p>
+</section>
+</main>
+<div class="hoja" id="hoja" hidden><div><img alt="Tu tarjeta" id="foto"><p id="thoja">Mantén el dedo sobre la imagen para guardarla.</p><button type="button" class="boton segundo" id="cierra" style="width:100%">Volver</button></div></div>
+<script type="module" src="img/reyes.js"></script>
+</body>
+</html>
