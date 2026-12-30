@@ -3,7 +3,7 @@
 import { RT, rad, altura, dentro, normales, valle } from './terreno.js'
 const { sin, cos, tan, atan2, sqrt, exp, PI, min, max, round, hypot, abs, floor, ceil } = Math
 
-const COMUN = `#version 300 es
+export const COMUN = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 const float RT=7.4e6, PI=3.14159265;
 uniform vec3 uC,uF,uR,uU; uniform vec2 uT,uPx; uniform float uN,uLado,uAz,uBaja,uFin,uMed;
@@ -21,7 +21,7 @@ vec3 paleta(float l,float n){ vec3 D[7]=vec3[7](vec3(8,16,40),vec3(28,60,112),ve
 vec3 pel(vec3 x){ return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.); }
 vec3 tono(vec3 c,float aire){ c=max(c*mix(.58,1.,uN),0.); vec3 pc=pel(c); float L=max(c.r,max(c.g,c.b)); vec3 hu=c/max(L,1e-5)*pel(vec3(L)).x; c=pow(pc*.45+hu*.55,vec3(1./2.2)); float g=mix(1.2,1.12,uN); c=clamp(c,1e-4,1.); vec3 a=pow(c,vec3(g)); a=a/(a+pow(.46/.54,g-1.)*pow(1.-c,vec3(g))+1e-9); float l=dot(a,vec3(1./3.)); a=l+(a-l)*1.06; return mix(a,paleta(l,uN),mix(mix(.03,.18,uN),mix(.72,.45,uN),aire)); }
 `
-const LLENO = `#version 300 es
+export const LLENO = `#version 300 es
 void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,1.,1.); }`
 const V_SUELO = COMUN + `
 uniform vec4 uNiv,uNivG; uniform vec3 uBas; uniform int uM,uMG; uniform float uEx,uBorde; uniform sampler2D tAlt,tAltG; out vec2 vP; out float vZ,vB;
@@ -131,7 +131,7 @@ export class Escena {
   destino(w, h) {
     const g = this.g; if (this.D?.w === w && this.D.h === h) return this.D; if (this.D) { for (const t of this.D.T) g.deleteTexture(t); for (const f of this.D.B) g.deleteFramebuffer(f); for (const r of this.D.R) g.deleteRenderbuffer(r); this.D = null }
     const F = this.F, D = { w, h, T: [], B: [], R: [] }, t = (a, b) => { const x = this.tex(F.i, a, b, F.f, F.t); D.T.push(x); const f = g.createFramebuffer(); D.B.push(f); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, x, 0); return { x, f, w: a, h: b } }
-    D.a = t(w, h); D.l = t(w, h); D.n = [2, 4, 8, 16].map((e) => { const a = max(2, ceil(w / e)), b = max(2, ceil(h / e)); return { e, p: t(a, b), q: t(a, b) } }); const rb = (i) => { const r = g.createRenderbuffer(); D.R.push(r); g.bindRenderbuffer(g.RENDERBUFFER, r); this.muestras > 1 ? g.renderbufferStorageMultisample(g.RENDERBUFFER, this.muestras, i, w, h) : g.renderbufferStorage(g.RENDERBUFFER, i, w, h); return r }
+    D.crea = t; D.a = t(w, h); D.l = t(w, h); D.n = [2, 4, 8, 16].map((e) => { const a = max(2, ceil(w / e)), b = max(2, ceil(h / e)); return { e, p: t(a, b), q: t(a, b) } }); const rb = (i) => { const r = g.createRenderbuffer(); D.R.push(r); g.bindRenderbuffer(g.RENDERBUFFER, r); this.muestras > 1 ? g.renderbufferStorageMultisample(g.RENDERBUFFER, this.muestras, i, w, h) : g.renderbufferStorage(g.RENDERBUFFER, i, w, h); return r }
     D.m = g.createFramebuffer(); D.B.push(D.m); const c = rb(F.i), z = rb(g.DEPTH_COMPONENT24); g.bindFramebuffer(g.FRAMEBUFFER, D.m); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.RENDERBUFFER, c); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, z); this.D = D
     if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE && !g.isContextLost()) { D.w = -1; if (this.muestras > 1) this.muestras = 0; else if (this.hf) { this.hf = false; this.F = { i: g.RGBA8, f: g.RGBA, t: g.UNSIGNED_BYTE } } else throw new Error('sinmemoria'); return this.destino(w, h) } g.bindFramebuffer(g.FRAMEBUFFER, null); return D
   }
@@ -146,7 +146,10 @@ export class Escena {
     g.disable(g.DEPTH_TEST); g.bindFramebuffer(g.READ_FRAMEBUFFER, D.m); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, D.a.f); g.blitFramebuffer(0, 0, w, h, 0, 0, w, h, g.COLOR_BUFFER_BIT, g.NEAREST)
     g.bindFramebuffer(g.FRAMEBUFFER, D.l.f); g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); if (this.vl) { this.ultima = this.visible(C); g.enable(g.BLEND); g.blendEquation(g.MAX); g.blendFunc(g.ONE, g.ONE); this.usa('linea', u); g.bindVertexArray(this.vl); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.R.X.length - 1); g.blendEquation(g.FUNC_ADD); g.disable(g.BLEND) }
     g.bindVertexArray(this.vacio); const S = [2.6, 8, 26, 75]; let de = D.l; D.n.forEach((n, i) => { g.viewport(0, 0, n.p.w, n.p.h); const sg = max(.7, S[i] * k / n.e); g.bindFramebuffer(g.FRAMEBUFFER, n.q.f); this.usa('borra', { t: de.x, uD: [1 / n.p.w, 0], uS: sg, uPx: [n.p.w, n.p.h] }); g.drawArrays(g.TRIANGLES, 0, 3); g.bindFramebuffer(g.FRAMEBUFFER, n.p.f); this.usa('borra', { t: n.q.x, uD: [0, 1 / n.p.h], uS: sg, uPx: [n.p.w, n.p.h] }); g.drawArrays(g.TRIANGLES, 0, 3); de = n.p })
-    g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, w, h); let cab = [0, 0, 0]; if (s.cabeza) { const q = this.proyecta(C, w / h, ...s.cabeza); cab = [q[0], 1 - q[1], s.cabeza[3] ?? 1] } this.usa('junta', { ...u, tA: D.a.x, tL: D.l.x, t1: D.n[0].p.x, t2: D.n[1].p.x, t3: D.n[2].p.x, t4: D.n[3].p.x, uCab: cab, uGrano: .014, uVe: s.ve }); g.drawArrays(g.TRIANGLES, 0, 3)
+    let cab = [0, 0, 0]; if (s.cabeza) { const q = this.proyecta(C, w / h, ...s.cabeza); cab = [q[0], 1 - q[1], s.cabeza[3] ?? 1] } this.ult = { u, D, cab }; this.revela()
+  }
+  revela() {   // el último paso: junta el paisaje y la luz. Con molinos (molinos.js) se repite sola, sin volver a pintar el terreno
+    if (!this.ult || this.perdido) return; const g = this.g, s = this.st, { u, D, cab } = this.ult, a = this.molinos ? this.molinos.pinta(u, D) : D.a.x; g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, D.w, D.h); g.bindVertexArray(this.vacio); this.usa('junta', { ...u, tA: a, tL: D.l.x, t1: D.n[0].p.x, t2: D.n[1].p.x, t3: D.n[2].p.x, t4: D.n[3].p.x, uCab: cab, uGrano: .014, uVe: s.ve }); g.drawArrays(g.TRIANGLES, 0, 3)
   }
   lee() { const g = this.g, p = new Uint8Array(4); g.bindFramebuffer(g.FRAMEBUFFER, null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p) }   // obliga a la gráfica a terminar: para medir lo que tarda
   proyecta(C, prop, X, Y, Z) { const a = C.rumbo * rad, p = C.cabeceo * rad, dx = X - C.x, dy = Y - C.y, dz = Z - (dx * dx + dy * dy) / (2 * RT) - C.z, f = dx * sin(a) * cos(p) + dy * cos(a) * cos(p) + dz * sin(p), tv = tan(C.campoV * rad / 2); return [((dx * cos(a) - dy * sin(a)) / f / (tv * prop) + 1) / 2, (1 - (-dx * sin(a) * sin(p) - dy * cos(a) * sin(p) + dz * cos(p)) / f / tv) / 2, f] }

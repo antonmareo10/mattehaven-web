@@ -43,6 +43,10 @@ function cuadro(t) {
   if (E.ve < 1) { E.ve = min(1, E.ve + dt / 900); vivo = true } const n = estrellas() - E.noche; if (abs(n) > .004) { E.noche += Math.sign(n) * min(abs(n), dt / 2200); vivo = true } else E.noche = estrellas()
   cifra(tierra.width / tierra.height); V.pinta(); rotula(); cabeza(); lleva(); if (vivo) raf = requestAnimationFrame(cuadro); else antes = 0
 }
+// los molinos (molinos.js) giran mientras el mapa está en la pantalla, a 30 cuadros por segundo y sin volver a pintar el terreno
+let aire = 0, soplo = 0, seVe = false; new IntersectionObserver((e) => { seVe = e.at(-1).isIntersecting; sopla() }).observe(mapa); document.addEventListener('visibilitychange', () => sopla())
+function sopla() { if (!aire && seVe && listo && V?.E.molinos && !PARADO && !lento && !document.hidden) aire = requestAnimationFrame(gira) }
+function gira(t) { aire = 0; if (t - soplo > 30) { V.E.molinos.giro += min(60, t - soplo) * .0011; soplo = t; if (!raf && listo) V.E.revela() } sopla() }
 function quieta() { if (corre) V.az = corre.az; corre = null; mapa.classList.remove('corriendo') }   // la entrada y el paseo acaban donde empezaron: el sol y el cielo, en su sitio
 function acaba() { quieta(); u = null; estado(1, true); $('#anda').setAttribute('aria-label', T.recorre); $('#anda').title = T.recorre; mueve() }
 const fundido = $('#fundido'); function funde() { if (PARADO || !tierra.width) return; fundido.width = tierra.width; fundido.height = tierra.height; fundido.getContext('2d').drawImage(tierra, 0, 0); fundido.style.transition = 'none'; fundido.style.opacity = 1; fundido.offsetWidth; fundido.style.transition = 'opacity .7s'; fundido.style.opacity = 0 }
@@ -123,9 +127,9 @@ async function abre(c, { horneada = '', muda = false } = {}) {   // c: { lugar, 
   listo = false; quieta(); mapa.classList.remove('vivo', 'falla'); $('#aviso').textContent = ''; cfg = c; ruta = c.rutas[0]; slug = horneada || c.slug || ''; if (!pide.get('i') && idioma(c.idioma)) I = idioma(c.idioma); T = TX[I]; RAIZ.lang = I; textos(); talla(); planta(lee(ruta.r))
   try {
     await prepara(); talla(); V.inicio = tierra.width / tierra.height; const dia = /^\d{4}-\d\d-\d\d$/.test(c.dia || '') ? new Date(c.dia + 'T12:00:00') : null, P = lee(ruta.r)
-    if (await V.carga({ puntos: P, ...(c.rutas.length > 1 && { cubre: c.rutas.flatMap((r) => lee(r.r)) }), km: ruta.km, sube: ruta.sube, puentes: ruta.puentes, mar: c.mar, fecha: dia, ...(horneada && { horno: [DATOS, horneada] }) }, (v) => { if (plano) plano.p = max(plano.p, v) }) === false || cfg !== c) return false; if (dia) V.fecha(dia)
+    if (await V.carga({ puntos: P, ...(c.rutas.length > 1 && { cubre: c.rutas.flatMap((r) => lee(r.r)) }), km: ruta.km, sube: ruta.sube, puentes: ruta.puentes, mar: c.mar, fecha: dia, ...(horneada && { horno: [DATOS, horneada] }) }, (v) => { if (plano) plano.p = max(plano.p, v) }) === false || cfg !== c) return false; if (dia) V.fecha(dia); V.E.molinos = null; if (c.molinos) try { V.E.molinos = new (await import('./molinos.js')).Molinos(V.E, V.T, c.molinos) } catch (e) { console.warn(e) }
     V.az = rumbo(ruta) ?? c.az ?? V.az; noche = c.noche ? 1 : 0; V.medianoche = !!noche; V.luz(true); V.E.azCielo = V.cielo(); Object.assign(V.E.st, { noche: estrellas(), ve: muda ? 1 : 0, P: 1, luzC: 1, cabeza: null }); listo = true; plano = null; V.alCambiar = mueve; viste(); pintaLuz(); cifra(tierra.width / tierra.height); const t = performance.now(); V.pinta(); V.E.lee(); V.pinta(); V.E.lee(); if (!lento && (performance.now() - t) / 2 > 60) { lento = true; V.E.quieto = true; talla() }
-    mapa.classList.add('vivo'); if (muda) acaba(); else alVerse(() => { cuenta('visto'); recorre(6200) }); return true
+    mapa.classList.add('vivo'); sopla(); if (muda) acaba(); else alVerse(() => { cuenta('visto'); recorre(6200) }); return true
   } catch (e) { console.warn(e); mapa.classList.add('falla'); $('#aviso').textContent = e.message === 'sinwebgl' ? T.sin3d : T.red; plano = null; cuenta('error'); return false }
 }
 function otra(r) { funde(); quieta(); u = null; ruta = r; cartel(); V.otra({ puntos: lee(r.r), km: r.km, sube: r.sube, puentes: r.puentes }); V.az = rumbo(r) ?? V.mejor(); V.luz(true); V.E.azCielo = V.cielo(); viste(); recorre(4600) }
