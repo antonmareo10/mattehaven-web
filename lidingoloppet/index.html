@@ -65,6 +65,8 @@ legend{position:absolute;clip-path:inset(50%)}
 :is(.salva,.manda,.tabs button,summary,a):focus-visible,.perc input:focus-visible+i{outline:3px solid var(--luce);outline-offset:3px}
 @media(hover:hover){.salva:hover{background:#FFD08A}.manda:hover{border-color:var(--piano)}.tabs button[aria-selected=false]:hover{color:var(--carta)}}
 .nota{color:var(--piano);font-size:15px}
+.vuelve{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;color:var(--carta);border:1.5px solid var(--riga);border-radius:12px;padding:15px 16px;margin-top:16px;line-height:1.3;transition:border-color .2s}
+.vuelve b{font-weight:600;color:var(--luce);white-space:nowrap}.vuelve b::after{content:" →"}
 footer{color:var(--piano);font-size:15px;border-top:1px solid var(--riga);margin-top:8px;padding-top:16px;display:grid;gap:8px}
 footer a{color:var(--carta)}
 summary{cursor:pointer}
@@ -122,6 +124,7 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
    <div class="azioni"><button class="salva" type="button" id="salva">Gratis bakgrund till mobilen</button><button class="manda" type="button" id="manda" hidden>Skicka till en vän</button></div>
    <p class="nota">Ditt namn stannar i din mobil. Vi skickar det ingenstans.</p>
   </form>
+  <a class="vuelve" id="vuelve" href="https://enter.lidingoloppet.se/Web/Step1.aspx?EventGroupId=1&amp;LanguageId=1" target="_blank" rel="noopener"><span>Med igen 2027? Anmälan är öppen.</span><b>Anmäl dig</b></a>
   <footer>
    <p>Det här är en förhandsvisning, så ingenting säljs här. Gjord av Antonio på MatteHaven: <a href="mailto:antonio@mattehaven.com">antonio@mattehaven.com</a></p>
    <details><summary>Varifrån allt kommer</summary><p>Banorna: GPX-filerna på lidingoloppet.se. Gator, hus, vatten och öar: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMaps bidragsgivare</a>. Höjder: Terrain Tiles, med EU-DEM (framställt med data från Copernicus, finansierat av Europeiska unionen), SRTM och ETOPO1 (NOAA). Ljuset vid horisonten: NASA. Stjärnor: Yale Bright Star Catalogue. Himmel: Poly Haven (CC0). Rum: Pexels. Typsnitten ligger på vår egen webbplats och <a href="../privacy">vi räknar besök utan kakor</a>.</p></details>
@@ -188,6 +191,7 @@ let scritto=false;
 $('#nome').addEventListener('input',e=>{E.nome=e.target.value.replace(/\s+/g,' ').trimStart();accendi();if(!scritto&&E.nome.trim().length>2){scritto=true;conta(C.ev+'-scrive')}});
 $('#tempo').addEventListener('input',e=>{const g=e.target.value.replace(/\D/g,'').slice(0,6);let s=g;if(g.length>4)s=g.slice(0,-4)+':'+g.slice(-4,-2)+':'+g.slice(-2);else if(g.length>2)s=g.slice(0,-2)+':'+g.slice(-2);e.target.value=s;E.tempo=s;accendi()});
 document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{E[r.name]=r.value;E.caldo=0;conta(C.ev+'-'+r.value);if(E.v==='poster')corri();else{corri();dipingi()}}));
+$('#vuelve')?.addEventListener('click',()=>conta(C.ev+'-inscripcion'));
 $('#poster').addEventListener('click',()=>{if(!viva){corri();conta(C.ev+'-ancora')}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
 const nomeFile=()=>C.slug+'-'+((E.nome||'poster').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'poster')+'.jpg';
