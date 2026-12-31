@@ -125,7 +125,8 @@ option{color:#111}
 .precios input{accent-color:var(--oro);width:20px;height:20px;flex:none}
 .precios span{flex:1;line-height:1.3}
 .precios small{display:block;color:var(--piedra);font-size:14px}
-.precios b{font:600 22px/1 MHS,Georgia,serif}
+.precios b{font:600 22px/1 MHS,Georgia,serif;white-space:nowrap}
+.reyes{color:var(--oro)}
 .compra .boton{width:100%;margin-top:14px}
 .panel>.cerca{margin-top:34px;padding-inline:0}
 .cerca img{display:block;width:100%;height:auto}
@@ -222,7 +223,8 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
   </div>
   <div class="compra">
    <h2>En tu pared</h2>
-   <div class="precios" role="radiogroup" aria-label="En tu pared"><label><input type="radio" name="f" value="enmarcada" checked><span>Enmarcada<small>30 × 40 cm, marco de madera, lista para colgar</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span>Solo la lámina<small>30 × 40 cm, papel mate</small></span><b>29,90 €</b></label></div>
+   <div class="precios" role="radiogroup" aria-label="En tu pared"><label><input type="radio" name="f" value="enmarcada" checked><span>Enmarcada<small>30 × 40 cm, marco de madera, lista para colgar</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span>Solo la lámina<small>30 × 40 cm, papel mate</small></span><b>29,90 €</b></label><label><input type="radio" name="f" value="digital"><span>El archivo digital<small>Te lo mando en 24 horas y lo imprimes donde quieras</small></span><b>12,90 €</b></label></div>
+   <p class="nota reyes" id="reyes" hidden>¿Es para Reyes? Impresa ya no llega a tiempo, pero el archivo digital sí.</p>
    <p class="nota">Envío incluido. Te mando una prueba antes de imprimir nada, y me dices qué cambiar.</p>
    <button type="button" class="boton primero" id="pedir">La quiero en mi pared</button>
    <p class="aviso" id="aviso3" role="status"></p>

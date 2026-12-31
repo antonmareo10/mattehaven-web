@@ -134,6 +134,9 @@ async function ficha() {   // la ficha del pedido: la lámina, los datos y, dent
 const casilla = () => [st.lugar, st.n, st.t, fechaLarga(), textoCifra(), st.noche ? T.noche : V.hora === 'am' ? T.amanecer : T.atardecer, `${round(V.az)}°`].filter(Boolean).join(' / ').slice(0, 240)
 $('#pedir').addEventListener('click', async () => { cuenta('pedir'); if (st.demo && !st.n.trim()) { di3(T.antes); return $('#elige').scrollIntoView({ behavior: PARADO ? 'auto' : 'smooth', block: 'center' }) } if (!listo) return; if (!VENTA) return di3(T.espera); try { await navigator.clipboard.writeText(casilla()); di3(T.pega) } catch { di3(`${T.pegaesto} ${casilla()}`) } baja(await ficha(), nombreF('jpg').replace(/^(?!mattehaven)(.*)\.jpg$/, '$1-mattehaven.jpg')); setTimeout(() => { location.href = VENTA[$('[name=f]:checked').value] || VENTA.enmarcada }, 2200) })
 
+// hasta la tarde del 5 de enero, quien busca un regalo de Reyes sabe qué le llega a tiempo (la impresa tarda 6-7 días en España)
+{ const r = $('#reyes'); if (r?.textContent && Date.now() < Date.UTC(2027, 0, 5, 17)) r.hidden = false }
+
 // ——— el principio
 addEventListener('resize', talla); new IntersectionObserver(([e]) => { lejos = !e.isIntersecting; RAIZ.classList.toggle('lejos', lejos && !st.demo); if (lejos) { talla(); mueve() } }, { threshold: .15 }).observe(escena); $('#mini-barra').addEventListener('click', () => escena.scrollIntoView({ behavior: 'smooth', block: 'center' }))
 $('#lamia')?.addEventListener('click', () => { cuenta('la-mia'); $('#ajena').hidden = true; st.ajena = false; st.demo = true; $('#elige').scrollIntoView({ behavior: 'smooth', block: 'center' }) })

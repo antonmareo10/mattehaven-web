@@ -125,7 +125,8 @@ option{color:#111}
 .precios input{accent-color:var(--oro);width:20px;height:20px;flex:none}
 .precios span{flex:1;line-height:1.3}
 .precios small{display:block;color:var(--piedra);font-size:14px}
-.precios b{font:600 22px/1 MHS,Georgia,serif}
+.precios b{font:600 22px/1 MHS,Georgia,serif;white-space:nowrap}
+.reyes{color:var(--oro)}
 .compra .boton{width:100%;margin-top:14px}
 .panel>.cerca{margin-top:34px;padding-inline:0}
 .cerca img{display:block;width:100%;height:auto}
@@ -222,7 +223,8 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
   </div>
   <div class="compra">
    <h2>An deiner Wand</h2>
-   <div class="precios" role="radiogroup" aria-label="An deiner Wand"><label><input type="radio" name="f" value="enmarcada" checked><span>Gerahmt<small>30 × 40 cm, Holzrahmen, fertig zum Aufhängen</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span>Nur das Poster<small>30 × 40 cm, mattes Papier</small></span><b>29,90 €</b></label></div>
+   <div class="precios" role="radiogroup" aria-label="An deiner Wand"><label><input type="radio" name="f" value="enmarcada" checked><span>Gerahmt<small>30 × 40 cm, Holzrahmen, fertig zum Aufhängen</small></span><b>79 €</b></label><label><input type="radio" name="f" value="lamina"><span>Nur das Poster<small>30 × 40 cm, mattes Papier</small></span><b>29,90 €</b></label><label><input type="radio" name="f" value="digital"><span>Die digitale Datei<small>Innerhalb von 24 Stunden bei dir, druck sie, wo du willst</small></span><b>12,90 €</b></label></div>
+   <p class="nota reyes" id="reyes" hidden></p>
    <p class="nota">Versand inklusive. Du bekommst vor dem Druck einen Entwurf und sagst mir, was ich ändern soll.</p>
    <button type="button" class="boton primero" id="pedir">Ich will sie an meiner Wand</button>
    <p class="aviso" id="aviso3" role="status"></p>
