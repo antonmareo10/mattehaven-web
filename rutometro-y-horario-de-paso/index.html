@@ -160,7 +160,7 @@ details p{padding:0 26px 18px 0;font-size:16px}
  tr,.cifras>div{break-inside:avoid}thead{display:table-header-group}
  .solo-ancho{display:table-cell}
  .cifras{grid-template-columns:repeat(4,minmax(0,1fr))}
- .obs:empty::before{content:""}
+ .obs:empty::before{content:""}.enpantalla{display:none}
  .tabla{overflow:visible}
  #croquis{max-height:196mm;width:auto;max-width:100%;margin:0 auto}
  .hoja .fin{font-size:7.6pt}.hoja td small{font-size:7.5pt}
@@ -223,7 +223,7 @@ details p{padding:0 26px 18px 0;font-size:16px}
    </article>
    <article class="hoja" id="hoja-traza" hidden>
     <div class="cab"><h2>Para rellenar TRAZA</h2><p data-nombre></p></div>
-    <p class="munis">TRAZA es el programa de la DGT donde se mete el recorrido, tramo a tramo. Aquí va en el mismo orden y con lo que pide cada casilla. Qué parte de la calzada ocupáis y si queda abierta al tráfico lo decides tú. <a href="../traza-eventos-deportivos/">Cómo se rellena, paso a paso</a>.</p>
+    <p class="munis">TRAZA es el programa de la DGT donde se mete el recorrido, tramo a tramo. Aquí va en el mismo orden y con lo que pide cada casilla. Qué parte de la calzada ocupáis y si queda abierta al tráfico lo decides tú. <span class="enpantalla"><a href="../traza-eventos-deportivos/">Cómo se rellena, paso a paso</a>. Para guardar tu fecha, <a href="../traza-eventos-deportivos/#calendario">el calendario de la DGT y sus plazos</a>.</span></p>
     <p class="espera" id="tz-espera" role="status"></p>
     <div id="tz" hidden>
      <h3>Tramos</h3>
