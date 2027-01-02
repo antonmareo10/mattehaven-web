@@ -39,7 +39,7 @@ export class Molinos {
   pinta(u, D) {
     const E = this.E, g = E.g; D.b ??= D.crea(D.w, D.h); if (this.cam !== u.uC) { this.cam = u.uC; this.ordena(u.uC) }
     g.bindFramebuffer(g.FRAMEBUFFER, D.m); g.viewport(0, 0, D.w, D.h); g.depthMask(false); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); g.disable(g.CULL_FACE); g.bindVertexArray(E.vacio); E.usa('copia', { t: D.a.x }); g.drawArrays(g.TRIANGLES, 0, 3)
-    g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); E.usa('molinos', { ...u, uVi: this.vi, uAg: this.crece, uCerca: max(20, u.uC[2] * .25), uGiro: this.giro }); g.bindVertexArray(this.v); g.drawArraysInstanced(g.TRIANGLES, 0, this.nv, this.n); g.disable(g.BLEND); g.disable(g.DEPTH_TEST)
+    g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); E.usa('molinos', { ...u, uVi: this.vi, uAg: this.crece, uCerca: E.n0, uGiro: this.giro }); g.bindVertexArray(this.v); g.drawArraysInstanced(g.TRIANGLES, 0, this.nv, this.n); g.disable(g.BLEND); g.disable(g.DEPTH_TEST)
     g.bindFramebuffer(g.READ_FRAMEBUFFER, D.m); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, D.b.f); g.blitFramebuffer(0, 0, D.w, D.h, 0, 0, D.w, D.h, g.COLOR_BUFFER_BIT, g.NEAREST); return D.b.x
   }
 }
