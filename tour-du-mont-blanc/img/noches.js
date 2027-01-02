@@ -5,7 +5,7 @@ const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelect
 const VENTA = window.MH_VENTA || null   // el enlace de su anuncio: lo pone construir.mjs cuando se abre (scripts/abre-pagina.mjs)
 const cuenta = (e) => { try { window.mhCuenta?.(`${COL}-${e}`, true) } catch {} }
 const D = await (await fetch(AQUI + 'noches.json')).json(), T = D.textos[IDI] || D.textos.en, S = D.sitios.map((s, i) => ({ ...s, i, n: s.n[IDI] || s.n.en || s.n })), DE = new Map(S.map((s) => [s.id, s])), CIMAS = S.filter((s) => s.cima), LUG = S.filter((s) => !s.cima), TOTAL = D.total
-const st = { h: new Set(), n: '', a: '', luz: 'noche', desde: D.salida, giro: 1, demo: true, ajena: false, mi: false }
+const st = { h: new Set(), n: '', a: '', luz: 'noche', desde: D.salida, giro: 1, demo: true, ajena: false, mi: false, de: '' }
 const mil = (v) => Math.round(v).toLocaleString({ en: 'en-GB', fr: 'fr-FR' }[IDI] || 'de-DE'), lim = (v) => Math.max(0, Math.min(1, v)), suave = (v) => { v = lim(v); return v * v * (3 - 2 * v) }
 
 // ——— los rótulos: el mismo reparto que noches.py
@@ -121,7 +121,7 @@ function persp(w, h, q) { const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, sx
 function cuelga() { const w = escena.clientWidth, h = escena.clientHeight, si = escena.classList.contains('enpared'); lamina.style.transform = si ? persp(w, h, HUECO.map(([a, b]) => [a / 100 * w, b / 100 * h])) : persp(w, h, [[0, 0], [w, 0], [w, h], [0, h]]) }
 $('#vista').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; for (const q of $$('#vista button')) q.setAttribute('aria-pressed', q === b); escena.classList.toggle('enpared', b.dataset.v === '1'); cuelga(); if (b.dataset.v === '1') cuenta('pared') })
 const di = (s) => { $('#aviso').textContent = s }, URL_ = D.url
-const enlace = () => { const q = new URLSearchParams({ h: [...st.h].sort((a, b) => DE.get(a).km - DE.get(b).km).join('.'), ...(st.n && { n: st.n }), ...(st.a && { a: st.a }), ...(st.luz === 'dia' && { l: 'dia' }), ...(st.desde !== D.salida && { d: st.desde }), ...(st.giro < 0 && { g: '-1' }) }); return q }
+const enlace = () => { const q = new URLSearchParams({ h: [...st.h].sort((a, b) => DE.get(a).km - DE.get(b).km).join('.'), ...(st.n && { n: st.n }), ...(st.a && { a: st.a }), ...(st.luz === 'dia' && { l: 'dia' }), ...(st.desde !== D.salida && { d: st.desde }), ...(st.giro < 0 && { g: '-1' }), ...(st.de && { f: st.de }) }); return q }
 const LLAVE = `mh-noches-${COL}`; function guarda() { if (st.demo) return; const q = enlace(); history.replaceState(null, '', '#' + q); if (!st.ajena) try { localStorage.setItem(LLAVE, q.toString()) } catch {} }
 function lee(s) { const q = new URLSearchParams(s), h = (q.get('h') || '').split('.').filter((k) => DE.has(k) && !DE.get(k).cima); if (!h.length && !q.get('n')) return false; st.h = new Set(h); st.n = (q.get('n') || '').slice(0, 34); st.a = (q.get('a') || '').slice(0, 34); st.luz = q.get('l') === 'dia' ? 'dia' : 'noche'; st.desde = DE.has(q.get('d')) ? q.get('d') : D.salida; st.giro = q.get('g') === '-1' ? -1 : 1; st.demo = false; $('#nombre').value = st.n; $('#fechas').value = st.a; $('#desde').value = st.desde; $('#giro').value = String(st.giro); return true }
 async function imagen() {
@@ -130,12 +130,14 @@ async function imagen() {
 }
 $('#manda').addEventListener('click', async () => { cuenta('manda'); const f = new File([await imagen()], `my-${COL}.jpg`, { type: 'image/jpeg' }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }) } catch {} return } const e = document.createElement('a'); e.href = URL.createObjectURL(f); e.download = f.name; e.click(); setTimeout(() => URL.revokeObjectURL(e.href), 4000); di(T.guardada) })
 $('#copia').addEventListener('click', async () => { cuenta('enlace'); try { await navigator.clipboard.writeText(`https://${D.larga}/#${enlace()}`); di(T.copiado) } catch { di(T.nocopia) } })
-const casilla = () => [st.n || T.tunombre, st.a, [...st.h].map((k) => DE.get(k)).sort((a, b) => a.km - b.km).map((s) => s.n).join(', '), st.luz === 'dia' ? T.casdia : T.casnoche].filter(Boolean).join(' / ')
+const casilla = () => [st.n || T.tunombre, st.a, [...st.h].map((k) => DE.get(k)).sort((a, b) => a.km - b.km).map((s) => s.n).join(', '), st.luz === 'dia' ? T.casdia : T.casnoche, st.de && `ref ${st.de}`].filter(Boolean).join(' / ')
 $('#pedir').addEventListener('click', async () => { cuenta('pedir'); if (st.demo || !st.h.size) { di(T.antes); return $('#zonas').scrollIntoView({ behavior: PARADO ? 'auto' : 'smooth', block: 'start' }) } if (!VENTA) return di(T.espera); try { await navigator.clipboard.writeText(casilla()); di(T.pega) } catch { di(`${T.pegaesto} ${casilla()}`) } setTimeout(() => { location.href = VENTA[$('[name=f]:checked').value] }, 1100) })
 
 // ——— el principio
 function talla() { const r = Math.min(devicePixelRatio || 1, 3), w = Math.round(Math.min(1200, Math.max(640, escena.clientWidth * r))), h = Math.round(w * 4 / 3); if (Math.abs(lienzo.width - w) > 2) { lienzo.width = w; lienzo.height = h; if (corre) { TT.width = w; TT.height = h } base.k = '' } const mw = Math.round(mini.clientWidth * Math.min(r, 2)); if (mw) { mini.width = mw; mini.height = Math.round(mw * (TR[1] - TR[0]) * 4 / 3) } cuelga(); if (!raf) { antes = 0; cuadro(performance.now()) } }
 mini.style.aspectRatio = `1 / ${((TR[1] - TR[0]) * 4 / 3).toFixed(4)}`; let guardado = ''; try { guardado = localStorage.getItem(LLAVE) || '' } catch {}
+// La web que trae a la persona (#f=camdewoods): va en su enlace y al final de lo que pega en Etsy, y así se le paga su parte.
+{ const f = (s) => { const v = new URLSearchParams(s).get('f') || ''; return /^[a-z0-9-]{2,20}$/.test(v) ? v : '' }, v = f(location.hash.slice(1)); st.de = v || f(guardado); if (v) cuenta('de-' + v) }
 const deAqui = location.hash.length > 3 && lee(location.hash.slice(1)); if (deAqui && guardado !== enlace().toString()) { st.ajena = true; $('#ajena').hidden = false; $('#dequien').textContent = st.n ? T.dequien.replace('{n}', st.n) : T.dealguien } else if (!deAqui && guardado) lee(guardado)
 if (st.luz === 'dia') { const p = trae('dia'); p.hecho = await p } for (const q of $$('#luces button')) q.setAttribute('aria-pressed', q.dataset.l === st.luz)
 $('#esmia').addEventListener('click', () => { st.ajena = false; $('#ajena').hidden = true; guarda() }); $('#lamia').addEventListener('click', () => { st.ajena = false; $('#ajena').hidden = true; cuenta('la-mia'); st.h = new Set(); st.n = st.a = ''; st.demo = false; $('#nombre').value = $('#fechas').value = ''; if (!(guardado && lee(guardado))) history.replaceState(null, '', location.pathname); pone(); pinta() })
