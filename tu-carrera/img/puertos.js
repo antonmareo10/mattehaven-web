@@ -13,7 +13,7 @@ export function busca(L, q, tope = 7) {
   const R = L.map((p) => [nota(p), p]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || a[1].nombre.localeCompare(b[1].nombre)); return R.filter(([s]) => s >= R[0][0] * .55).slice(0, tope).map(([, p]) => p)   // si hay uno que empieza así, los que solo se parecen sobran
 }
 // los que lucen más desde otro lado que el que se elige solo (hoja-puertos.mjs <clave>:0:<rumbo>)
-const DESDE = { tibidabo: 150 }
+const DESDE = { tibidabo: 150, 'hoz-de-jaca': 90 }
 // el nombre que va en la lámina: sin paréntesis y, si no cabe, lo de arriba del todo («Pajares - Cuitu Negro», Cuitu Negro)
 export const corto = (s) => { const c = s.replace(/\s*\([^)]*\)/g, '').trim(); return c.length <= 30 ? c : c.split(/ [-/] /).at(-1).slice(0, 34) }
 export async function trae(k) {
