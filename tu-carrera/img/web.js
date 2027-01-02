@@ -1,6 +1,6 @@
 // «Tu recorrido en 3D, dentro de tu web»: se suelta el archivo, se gira en la web de ejemplo y se copia la línea. El mapa de la muestra es el mismo que se pega (/mapa-3d/), en un <iframe> de la misma casa.
 // El recorrido llega también en la dirección (#r=…): es el enlace que hace gpx.js, desde «Ponlo en tu web». El archivo no sale del aparato.
-import { leeFichero, comprime, descomprime, limpia, metros } from './ruta.js'
+import { leeFichero, comprime, descomprime, limpia, metros, noVale } from './ruta.js'
 import { pide } from './pide.js'
 const { round, max, min } = Math, $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], T = JSON.parse($('#textos').textContent), I = document.documentElement.lang, MOVIL = matchMedia('(pointer:coarse)').matches
 const CASA = 'https://mattehaven.com/', ALTOS = ['420px', '560px', 'min(78vh,680px)'], cuenta = (e) => { try { window.mhCuenta?.('mapa-web-' + e, true) } catch {} }
@@ -22,13 +22,15 @@ const config = () => ({ lugar: st.nombre, dia: st.dia, noche: st.noche, idioma: 
 async function abre(az = null) { const n = ++turno; di(T.subiendo); const w = await mapa(); if (!w || n !== turno) return; const ok = await w.abre({ ...config(), ...(az !== null && { az }) }); if (n !== turno) return; if (!ok) return di(T.red, true); pintaMarca(); di(T.mio); escribe() }
 function pintaMarca() { W()?.marca?.(st.marca ? [T.boton, '#'] : null) }
 async function pon(r, d = {}) {
-  st.P = r.puntos; let s = 0; for (let i = 1; i < st.P.length; i++) s += metros(st.P[i - 1], st.P[i]); st.km = d.km || s / 1000; if (st.km < .3) return di(T.corto, true); st.sube = d.sube ?? subida(st.P, s); st.nombre = d.nombre ?? (GENERICO.test(r.nombre || '') ? '' : (r.nombre || '').slice(0, 40)); st.dia = d.dia ?? ''; st.noche = d.noche ?? 0; $('#nombre').value = st.nombre; $('#fecha').value = st.dia; aprieta('#luces', st.noche); if (!st.sitios.length) sitio(); avisa(''); $('#prueba').scrollIntoView({ behavior: 'smooth', block: 'start' }); return abre(d.az ?? null)
+  const P = r.puntos; let s = 0; for (let i = 1; i < P.length; i++) s += metros(P[i - 1], P[i]); const km = d.km || s / 1000; if (km < .3) throw new Error('corto'); st.P = P; st.km = km; st.sube = d.sube ?? subida(st.P, s); st.nombre = d.nombre ?? (GENERICO.test(r.nombre || '') ? '' : (r.nombre || '').slice(0, 40)); st.dia = d.dia ?? ''; st.noche = d.noche ?? 0; $('#nombre').value = st.nombre; $('#fecha').value = st.dia; aprieta('#luces', st.noche); if (!st.sitios.length) sitio(); avisa(''); $('#prueba').scrollIntoView({ behavior: 'smooth', block: 'start' }); return abre(d.az ?? null)
 }
 const GENERICO = /^((morning|lunch|afternoon|evening|night) (run|ride|trail run|walk|hike|workout|activity|virtual)|carrera (de|por) (la )?(mañana|tarde|noche|mediod[ií]a)|carrera a la hora|(vuelta|salida) (en bici|por la )|bicicleta|course à pied|sortie (à )?vélo|corsa (mattutina|pomeridiana|serale)|giro (mattutino|pomeridiano|serale|in bici)|(lauf|radfahrt|fahrt) am |activity|actividad|activité|attività|aktivität|track\b|export|unnamed|sin t[ií]tulo|new |untitled|(ruta|route|mapa?|course|recorrido|parcours|percorso|strecke)?[ _-]*\d*$)/i
 function subida(P, tot) {   // con las alturas del archivo, sin contar baches de menos de 5 m; si no las trae, las pone el terreno
   const h = P.map((p) => p[2]).filter((v) => v !== null && v !== undefined); if (h.length < P.length * .8) return null; const r = max(1, round(40 / (tot / P.length))), S = [0]; for (const v of h) S.push(S.at(-1) + v); const m = h.map((_, i) => { const a = max(0, i - r), b = min(h.length, i + r + 1); return (S[b] - S[a]) / (b - a) }); let u = 0, v = m[0]; for (const q of m) { if (q - v > 5) { u += q - v; v = q } else if (v - q > 5) v = q } return u
 }
-async function toma(f) { if (!f) return; try { await pon(await leeFichero(f)); cuenta('sube') } catch (e) { const c = { zip: 'zip', corto: 'corto', sinposicion: 'singps' }[e.message] || 'formato'; di(T[c], true); cuenta('error-' + c) } }
+// lo que falla se dice debajo del botón: abajo, con la muestra, no se veía (2/1/2027)
+const porque = $('#porque')
+async function toma(f) { if (!f) return; porque.textContent = ''; try { await pon(await leeFichero(f)); cuenta('sube') } catch (e) { noVale(e, { T, di: (s) => { porque.textContent = s }, donde: porque, cuenta }) } }
 if (MOVIL) $('#fichero').removeAttribute('accept')
 $('#fichero').addEventListener('change', (e) => { toma(e.target.files[0]); e.target.value = '' })
 let dentro = 0; for (const [t, f] of [['dragenter', () => { dentro++; document.documentElement.classList.add('soltando') }], ['dragleave', () => { if (--dentro <= 0) { dentro = 0; document.documentElement.classList.remove('soltando') } }], ['dragover', () => {}], ['drop', (e) => { dentro = 0; document.documentElement.classList.remove('soltando'); toma(e.dataTransfer.files[0]) }]]) addEventListener(t, (e) => { if (![...(e.dataTransfer?.types || [])].includes('Files')) return; e.preventDefault(); f(e) })
@@ -56,5 +58,5 @@ addEventListener('blur', escribe); $('#codigo').addEventListener('pointerenter',
   b.addEventListener('click', () => { carga(); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; cuenta('vuelo') } anda(); b.textContent = v.muted ? b.dataset.si : b.dataset.no }) }
 
 // ——— el principio
-{ const q = new URLSearchParams(location.hash.slice(1)), g = (k, n) => (q.get(k) || '').slice(0, n); if (q.get('r')) try { pon(limpia({ puntos: descomprime(q.get('r')) }), { nombre: g('l', 40), dia: /^\d{4}-\d\d-\d\d$/.test(g('d', 10)) ? g('d', 10) : '', noche: q.get('z') === '1' ? 1 : 0, km: +g('k', 7) || null, sube: +g('s', 6) || null, az: q.has('a') ? (+g('a', 6) || 0) % 360 : null }); cuenta('trae') } catch { escribe() } else escribe() }
+{ const q = new URLSearchParams(location.hash.slice(1)), g = (k, n) => (q.get(k) || '').slice(0, n); if (q.get('r')) try { pon(limpia({ puntos: descomprime(q.get('r')) }), { nombre: g('l', 40), dia: /^\d{4}-\d\d-\d\d$/.test(g('d', 10)) ? g('d', 10) : '', noche: q.get('z') === '1' ? 1 : 0, km: +g('k', 7) || null, sube: +g('s', 6) || null, az: q.has('a') ? (+g('a', 6) || 0) % 360 : null }).catch(escribe); cuenta('trae') } catch { escribe() } else escribe() }
 window.mhWeb = { st, linea, direccion, toma, pon }

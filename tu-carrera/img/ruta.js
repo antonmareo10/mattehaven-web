@@ -1,17 +1,35 @@
-// Lee el recorrido de un fichero (GPX, TCX, KML, GeoJSON o FIT, también comprimidos en .gz) sin que salga del aparato de quien lo abre.
-// Devuelve { puntos: [[lat, lon, alt|null]], nombre, fecha: Date|null, segundos: number|null }.
+// Lee el recorrido de un fichero (GPX, TCX, KML, GeoJSON o FIT, también en .gz, en el .zip de Garmin Connect o en el .kmz de Google Earth) sin que salga del aparato de quien lo abre.
+// Devuelve { puntos: [[lat, lon, alt|null]], nombre, fecha: Date|null, segundos: number|null }. Errores: lectura (el aparato no deja abrirlo), zip, formato (con `que`: foto, pdf, web…), corto y sinposicion.
 const num = (s) => { const v = parseFloat(s); return Number.isFinite(v) ? v : null }
 const todos = (x, n) => [...x.getElementsByTagNameNS('*', n)], uno = (x, n) => x.getElementsByTagNameNS('*', n)[0]?.textContent.trim() || ''
 
 export async function leeFichero(f) {
-  let buf = await f.arrayBuffer(), n = f.name || ''; const b = new Uint8Array(buf)
+  let buf, n = f.name || ''; if (f.size > 15e7) throw Object.assign(new Error('formato'), { que: 'enorme' }); try { buf = await f.arrayBuffer() } catch { throw new Error('lectura') } if (!buf.byteLength) throw new Error('lectura'); const b = new Uint8Array(buf)
   if (b[0] === 0x1f && b[1] === 0x8b) { buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); n = n.replace(/\.gz$/i, '') }
-  const c = new Uint8Array(buf, 0, Math.min(16, buf.byteLength)); let r
+  const cabeza = () => new Uint8Array(buf, 0, Math.min(16, buf.byteLength)); let c = cabeza(), r
+  if (c[0] === 0x50 && c[1] === 0x4b) { [n, buf] = await deZip(buf); c = cabeza() }
   if (String.fromCharCode(...c.slice(8, 12)) === '.FIT') r = fit(buf)
-  else if (c[0] === 0x50 && c[1] === 0x4b) throw new Error('zip')
-  else r = texto(new TextDecoder().decode(buf))
+  else { const lee = (b) => new TextDecoder(c[0] === 0xff && c[1] === 0xfe ? 'utf-16le' : c[0] === 0xfe && c[1] === 0xff ? 'utf-16be' : 'utf-8').decode(b), cara = lee(new Uint8Array(buf, 0, Math.min(400, buf.byteLength))), que = ajeno(c, cara); try { if (que) throw 0; r = texto(lee(buf)) } catch { throw Object.assign(new Error('formato'), { que: que || (/^\s*</.test(cara) ? 'xml' : 'otro') }) } }
   r.nombre = (r.nombre || '').trim() || n.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim()
   return limpia(r)
+}
+// Lo que la gente suelta sin querer: una foto del mapa, un PDF, la página de Strava guardada… Solo sirve para contar qué era.
+function ajeno(c, s) { const m = String.fromCharCode(...c); return /^(\xff\xd8|\x89PNG|GIF8)/.test(m) || /^RIFF.{4}WEBP/s.test(m) || /^.{4}ftyp(hei|mif|avi)/s.test(m) ? 'foto' : /^.{4}ftyp/s.test(m) ? 'video' : /^%PDF/.test(m) ? 'pdf' : /^\s*<(!doctype html|html)/i.test(s) ? 'web' : '' }
+// Un zip: el recorrido que lleve dentro y, si lleva varios, el más grande. Se lee del índice del final; cada fichero va tal cual o con «deflate».
+async function deZip(buf) {
+  const d = new DataView(buf), fin = buf.byteLength, L = []; let e = fin - 22; while (e > 0 && e > fin - 65558 && d.getUint32(e, true) !== 0x06054b50) e--
+  try {
+    for (let i = d.getUint16(e + 10, true), p = d.getUint32(e + 16, true); i > 0 && d.getUint32(p, true) === 0x02014b50; i--) { const ln = d.getUint16(p + 28, true), nom = new TextDecoder().decode(new Uint8Array(buf, p + 46, ln)); if (/\.(gpx|fit|tcx|kml|geojson)$/i.test(nom) && !/^__MACOSX|\/\._/.test(nom)) L.push({ nom: nom.split('/').pop(), como: d.getUint16(p + 10, true), ocupa: d.getUint32(p + 20, true), mide: d.getUint32(p + 24, true), en: d.getUint32(p + 42, true) }); p += 46 + ln + d.getUint16(p + 30, true) + d.getUint16(p + 32, true) }
+    const f = L.sort((a, b) => b.mide - a.mide)[0], i = f.en + 30 + d.getUint16(f.en + 26, true) + d.getUint16(f.en + 28, true), dato = buf.slice(i, i + f.ocupa)
+    return [f.nom, f.como ? await new Response(new Blob([dato]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer() : dato]
+  } catch { throw new Error('zip') }
+}
+// Lo que se cuenta y lo que se dice cuando un archivo no vale. Con una salida: que me lo mande como lo tenga (2/1/2027: el primero que falló lo intentó en dos páginas y se fue).
+const BUZON = 'antonio@mattehaven.com', CASOS = { zip: 'zip', corto: 'corto', sinposicion: 'singps', lectura: 'lectura' }
+export function noVale(e, { T, di, donde, cuenta }) {
+  const c = CASOS[e.message] || 'formato'; di(T[c], true); cuenta('error-' + c + (c === 'formato' ? '-' + (e.que || 'otro') : '')); if (!T.ayuda) return
+  const [frase, asunto] = T.ayuda, [x, y] = frase.split('§'), a = document.createElement('a'); a.href = `mailto:${BUZON}?subject=${encodeURIComponent(asunto)}`; a.textContent = BUZON; a.addEventListener('click', () => cuenta('manda')); donde.append(' ', x, a, y)
+  const r = donde.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) donde.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 export function texto(s) {
   s = s.replace(/^\uFEFF/, '').trim()

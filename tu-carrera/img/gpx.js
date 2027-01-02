@@ -1,6 +1,6 @@
 // Página «suelta tu carrera y mírala en 3D». El fichero se lee en el aparato y no sale de él; solo se piden mapas públicos de la zona (terreno.js, calles.js).
 // Núcleo: nucleo.js (de la ruta a la cámara, la luz y la imagen). Textos y muestras: vienen dentro de la página (#textos), de textos.mjs.
-import { leeFichero, comprime, descomprime, limpia } from './ruta.js'
+import { leeFichero, comprime, descomprime, limpia, noVale } from './ruta.js'
 import { Vista } from './nucleo.js'
 import { rad } from './terreno.js'
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], AQUI = new URL('.', import.meta.url).href, W = 3543, RAIZ = document.documentElement, IDI = RAIZ.lang.slice(0, 2), PARADO = matchMedia('(prefers-reduced-motion:reduce)').matches, MOVIL = matchMedia('(pointer:coarse)').matches || innerWidth < 760
@@ -78,7 +78,7 @@ async function abre(r, { muestra = '', campos = {}, az = null, luz = null, muda 
 }
 let elegida = false   // si el número lo eligió la persona o venía con la muestra: el de la muestra (la altura de un puerto) no se queda en su carrera
 async function toma(f) {   // un fichero de la persona
-  if (!f) return; di(''); let r; try { r = await leeFichero(f) } catch (e) { const c = { zip: 'zip', corto: 'corto', sinposicion: 'singps' }[e.message] || 'formato'; di(T[c], true); cuenta('error-' + c); return } cuenta('sube'); st.demo = false; st.ajena = false; $('#ajena').hidden = true; const guarda_ = st.n; if (await abre(r, { campos: { n: guarda_, ...((st.cifra === 'otra' || !elegida) && { cifra: US ? 'mi' : 'km' }) } })) { $('#datos').hidden = false; guarda(); if (MOVIL) escena.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  if (!f) return; di(''); let r; try { r = await leeFichero(f) } catch (e) { return noVale(e, { T, di, donde: $('#aviso'), cuenta }) } cuenta('sube'); st.demo = false; st.ajena = false; $('#ajena').hidden = true; const guarda_ = st.n; if (await abre(r, { campos: { n: guarda_, ...((st.cifra === 'otra' || !elegida) && { cifra: US ? 'mi' : 'km' }) } })) { $('#datos').hidden = false; guarda(); if (MOVIL) escena.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
 }
 async function muestra(k, muda = false) { const m = MU[k], era = st.demo; elegida = false; di(''); for (const b of $$('#muestras button')) b.setAttribute('aria-pressed', b.dataset.m === k); const r = { puntos: descomprime(m.r), nombre: m.lugar, fecha: new Date(m.fecha + 'T12:00:00'), segundos: null }; if (MU[k].horno && !/sinhorno/.test(location.search)) r.horno = [AQUI, k]; st.demo = true; history.replaceState(null, '', location.pathname + location.search); return abre(limpia(r), { muestra: k, campos: { lugar: m.lugar, n: st.n, t: era ? st.t : '', cifra: m.cifra || (US ? 'mi' : 'km'), otra: m.otra || '' }, az: m.az ?? null, luz: m.noche, muda }) }
 
