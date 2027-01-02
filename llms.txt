@@ -104,10 +104,11 @@ La montaña real de cada carrera, con su recorrido, para girarla en el navegador
 - [Mapa 3D de tu ruta para tu web: pega una línea, gratis](https://mattehaven.com/mapa-3d-para-tu-web/): Pon tu carrera o tu ruta en 3D dentro de tu web. Sueltas el GPX, copias una línea y la pegas en WordPress, Wix o donde quieras. Gratis y sin cookies.
 - [Embed your GPX route in 3D on your website, free](https://mattehaven.com/3d-map-for-your-website/): Put your race or your route in 3D on your own website. Drop the GPX, copy one line and paste it into WordPress, Wix or any other site. Free, no cookies.
 - [Rutómetro y horario de paso de tu carrera, gratis](https://mattehaven.com/rutometro-y-horario-de-paso/): Suelta el GPX y saca el croquis, el perfil, las carreteras con sus puntos kilométricos y las horas de paso que pide el permiso. Con hoja para TRAZA. PDF y Excel, sin registro.
-- [TRAZA para carreras: cómo rellenarlo, paso a paso](https://mattehaven.com/traza-eventos-deportivos/): Si tu carrera tiene que usar TRAZA, el programa de la DGT, y qué poner en cada casilla: tramos, puntos kilométricos, horas y puntos de interés.
+- [TRAZA DGT para carreras: acceso, usuario y paso a paso](https://mattehaven.com/traza-eventos-deportivos/): Cómo entrar en TRAZA, el programa de la DGT para carreras y marchas, pedir usuario y rellenarlo casilla a casilla. Calendario de 2027: plazo del 7 al 20 de enero.
 - [La ventana encendida: tu calle, de noche](https://mattehaven.com/la-ventana-encendida/): Toca la ventana y mira cómo se enciende. Una lámina de tu calle de verdad, con el cielo de aquella noche y una sola ventana con luz: la vuestra.
 - [The lit window: your street at night](https://mattehaven.com/the-lit-window/): Tap the window and watch it light up. A print of your real street, the sky of that night and one single window lit: yours.
 - [Permiso para una carrera popular: quién lo da, cuándo y qué papeles](https://mattehaven.com/permiso-carrera-popular/): Dime cómo es tu carrera y te digo a quién se pide el permiso, el último día, qué pasa si no contestan y qué papeles. Con la memoria en Word, gratis.
+- [La tarjeta de Reyes para quien sube puertos, gratis](https://mattehaven.com/reyes/): Elige el puerto, escribe su nombre y la estrella se para encima. La tarjeta es gratis y la tienes ahora, para dársela el día 6. La lámina llega después.
 
 ## Colección de arte «Tiny people, one colour»
 
@@ -135,6 +136,6 @@ Láminas decorativas sin nombres ni textos: un color de pintura espesa y gente d
 ## Tienda e información
 
 - [Tienda en Etsy](https://mattehaven.etsy.com): todas las láminas, reseñas y pedidos.
-- [Para organizadores de carreras](https://mattehaven.com/organizadores): la lámina de tu carrera con el nombre y el tiempo de cada finisher, sin coste para el club, o desde 300 € más IVA para que se la lleven todos. También en inglés (https://mattehaven.com/organisers), francés (https://mattehaven.com/organisateurs), italiano (https://mattehaven.com/organizzatori), alemán (https://mattehaven.com/veranstalter) y portugués (https://mattehaven.com/organizadores-pt).
+- [Para organizadores de carreras](https://mattehaven.com/organizadores): la lámina de tu carrera con el nombre y el tiempo de cada finisher, sin coste para el club. Tres maneras: como extra al inscribirse (12 € en digital, la mitad para el club), con el correo de resultados, o desde 300 € más IVA para que se la lleven todos. También en inglés (https://mattehaven.com/organisers), francés (https://mattehaven.com/organisateurs), italiano (https://mattehaven.com/organizzatori), alemán (https://mattehaven.com/veranstalter) y portugués (https://mattehaven.com/organizadores-pt).
 - [Sobre MatteHaven](https://mattehaven.com/about.html)
 - [Envíos](https://mattehaven.com/shipping.html)

@@ -98,10 +98,10 @@ section{padding-block:clamp(64px,8.6vw,112px) 0}
 .par{display:grid;gap:64px;margin-top:38px}
 .par article{display:grid;align-content:start;gap:16px}
 .quien{font-weight:600;font-size:18px;color:#FFE1A6}
-.cifra{font-size:clamp(86px,24vw,132px);line-height:.86;letter-spacing:-.03em;color:#FFF6E2;text-shadow:0 0 16px rgba(255,196,110,.55),0 0 64px rgba(255,160,70,.42);display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;padding-bottom:6px}
+.cifra{font-size:clamp(86px,24vw,132px);line-height:.86;letter-spacing:-.03em;color:#FFF6E2;text-shadow:0 0 16px rgba(255,196,110,.55),0 0 64px rgba(255,160,70,.42);display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 14px;padding-bottom:6px}
 .cifra small{font:400 17px/1.2 MHN,system-ui,sans-serif;letter-spacing:0;color:var(--piedra);text-shadow:none}
 .frase{font-size:20px;line-height:1.42;text-wrap:pretty;max-width:29em}
-.puntos{display:grid;gap:10px;color:var(--piedra);max-width:33em}
+.puntos{display:grid;align-content:start;gap:10px;color:var(--piedra);max-width:33em}
 .puntos li{padding-left:20px;position:relative;text-wrap:pretty}
 .puntos li::before{content:"";position:absolute;left:0;top:.56em;width:7px;height:7px;border-radius:50%;background:#FFE7B8;box-shadow:0 0 8px 2px rgba(255,190,100,.6)}
 .pieza{margin:8px 0;align-self:center}
@@ -110,6 +110,9 @@ section{padding-block:clamp(64px,8.6vw,112px) 0}
 .carta p{font-size:15px;line-height:1.42;color:#3C4258}.carta .de{font-size:13px;color:#646A7E}.carta .as{font-weight:600;font-size:17.5px;color:#1C2238;margin:2px 0 8px;line-height:1.25}
 .carta .ve{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:99px;background:#1C2340;color:var(--crema);font-weight:600;font-size:14.5px;white-space:nowrap}
 .carta img{width:122px;height:auto;align-self:start;box-shadow:0 8px 22px rgba(20,24,44,.35)}
+.forma{display:block}.forma .op{display:grid;grid-template-columns:20px 1fr auto;gap:0 11px;align-items:center;padding:12px 0;border-bottom:1px solid #E3DAC6}.forma .op:last-child{border:0;padding-bottom:0}
+.forma .op::before{content:"";width:20px;height:20px;border-radius:5px;background:#1C2340 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23FBF5E8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E")}
+.forma .op span{font-size:14px;color:#646A7E}.forma .op b{display:block;font-weight:600;color:#1C2238;line-height:1.3}.forma .op strong{display:block;margin-top:3px;font:600 19px/1.2 MHS,Georgia,serif;color:#1C2238}.forma .op img{width:84px;align-self:center}
 .tambien{margin-top:52px;padding-top:26px;border-top:1px solid var(--linea);font-size:19px;line-height:1.45;max-width:44em;text-wrap:pretty}
 .pasos{margin-top:34px;display:grid}
 .pasos li{position:relative;padding:0 0 32px 32px;border-left:1px solid rgba(255,200,115,.55);margin-left:6px}
@@ -150,8 +153,8 @@ section{padding-block:clamp(64px,8.6vw,112px) 0}
 .pie nav{display:flex;flex-wrap:wrap;gap:4px 20px}.pie nav a{padding:6px 0}
 @media(pointer:coarse){#gmail{display:none}}
 @media(min-width:620px){.fila{grid-template-columns:1fr auto;gap:0;background:var(--crema);border-radius:99px;padding:6px}.fila input{height:54px;background:none}.fila .boton{min-height:54px}.fila:focus-within{outline:3px solid var(--oro);outline-offset:2px}.fila input:focus-visible{outline:0}.socias{grid-template-columns:1fr 1fr;column-gap:40px}.carta{grid-template-columns:1fr 150px;padding:24px}.carta img{width:150px}}
-@media(min-width:760px){.par{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:0 clamp(36px,5.2vw,72px)}.par article{grid-row:span 5;grid-template-rows:subgrid;row-gap:18px}.cifra{font-size:clamp(80px,10vw,132px)}}
-@media(max-width:899px) and (min-width:760px){.carta{grid-template-columns:1fr 112px;padding:18px}.carta img{width:112px}}
+@media(min-width:720px) and (max-width:1059px){.par article{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:clamp(32px,5vw,60px)}.par article>*{grid-column:1}.par article>.pieza{grid-column:2;grid-row:1/5;margin:0}.carta{grid-template-columns:1fr 112px;padding:18px}.carta img{width:112px}.cifra{font-size:clamp(92px,12vw,124px)}}
+@media(min-width:1060px){.par{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);gap:0 clamp(34px,3.8vw,50px)}.par article{grid-row:span 5;grid-template-rows:subgrid;row-gap:18px}.cifra{font-size:clamp(82px,7.5vw,96px)}.cifra small{font-size:16px}.frase{font-size:19px}.carta{grid-template-columns:1fr 112px;padding:20px}.carta img{width:112px}}
 @media(min-width:900px){h1{font-size:clamp(46px,4.75vw,74px)}
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:0;min-height:clamp(600px,calc(100svh - 64px),880px)}
 .dice{align-self:center;padding:28px 56px 40px max(20px,calc((100vw - 1200px)/2 + 20px))}
@@ -186,21 +189,24 @@ section{padding-block:clamp(64px,8.6vw,112px) 0}
 </div>
 
 <section class="ancho" id="club">
-<h2>Deux façons de la donner</h2>
+<h2>Trois façons de la donner</h2>
 <div class="par">
-<article><p class="quien">À ceux qui la veulent</p><p class="cifra">0 €</p><p class="frase">Vous mettez mon lien dans l’e-mail des résultats. Chacun écrit son nom, voit la sienne et la commande.</p>
+<article><p class="quien">À l’inscription</p><p class="cifra">12 €<small>la moitié pour votre club</small></p><p class="frase">Le coureur la coche dans le formulaire, comme le t-⁠shirt, et la reçoit en numérique quand il termine.</p>
+<div class="pieza"><div class="carta forma" aria-hidden="true"><p class="de">Votre inscription</p><div class="op"><p>T-⁠shirt, taille M</p><span>Inclus</span></div><div class="op"><p><b>Mon affiche, avec mon nom et mon temps</b><strong>12 €</strong></p><img src="assets/organiza/lamina-540.webp" width="540" height="720" alt="" loading="lazy"></div></div></div>
+<ul class="puntos"><li>C’est une question de plus, avec son prix. Je vous donne les étapes et la photo.</li><li>Vous l’encaissez avec l’inscription et je vous facture 6 € par affiche livrée, TVA comprise.</li><li>Si quelqu’un ne termine pas, la sienne reste valable l’année suivante.</li></ul></article>
+<article><p class="quien">Avec les résultats</p><p class="cifra">0 €</p><p class="frase">Vous mettez mon lien dans l’e-mail des résultats. Chacun écrit son nom, voit la sienne et la commande.</p>
 <div class="pieza"><div class="carta" aria-hidden="true"><div><p class="de">Les résultats de votre course</p><p class="as">Lucas, votre temps est là</p><p>8:41:15. Bravo. Et voici votre course, à votre nom :</p><span class="ve">Voir la mienne</span></div><img src="assets/organiza/lamina-540.webp" width="540" height="720" alt="" loading="lazy"></div></div>
 <ul class="puntos"><li>Le coureur paie 39 €, ou 79 € encadrée, livraison comprise.</li><li>Votre club touche 8 € par affiche encadrée, 4 € par affiche seule et 2 € par fichier numérique.</li><li>Je la vérifie, je la fais imprimer et je l’envoie chez lui. Si elle arrive abîmée, je la refais gratuitement.</li></ul></article>
 <article><p class="quien">À tous les finishers</p><p class="cifra"><small>dès</small>300 €<small>hors TVA</small></p><p class="frase">Chaque finisher reçoit la sienne en numérique, avec son nom et son temps, dans les 48 heures qui suivent les résultats.</p>
 <div class="pieza"><img src="assets/organiza/cinco.webp" width="1700" height="910" alt="Cinq affiches de la même course, chacune avec le nom et le temps d’un coureur différent" loading="lazy"></div>
 <ul class="puntos"><li>Un prix fixe, selon le nombre d’arrivants. Vous le connaissez avant de décider.</li><li>Un partenaire peut la payer, et son logo figure alors sur l’affiche.</li><li>Ceux qui la veulent sur papier me la commandent, et votre club touche toujours 8 € par affiche encadrée.</li></ul></article>
 </div>
-<p class="tambien">Elle peut aussi figurer dans l’inscription, comme le t-shirt : le coureur la coche en s’inscrivant et la reçoit quand il termine.</p>
+<p class="tambien">On peut les combiner : ceux qui ne l’ont pas cochée à l’inscription la voient avec les résultats.</p>
 </section>
 
 <section class="ancho" id="como">
 <h2>Comment ça se passe</h2>
-<ol class="pasos"><li><h3>Vous me dites quelle course</h3><p>Le lien de votre site me suffit. Si vous avez le GPX, c’est encore mieux.</p></li><li><h3>Vous la voyez en 48 heures</h3><p>Avec votre parcours, le soleil là où il sera ce matin-là et votre logo, si vous voulez. Si elle ne vous plaît pas, on en reste là.</p></li><li><h3>Vous l’envoyez avec les résultats</h3><p>Je vous donne l’e-mail déjà écrit, la page où chacun voit la sienne et des images pour vos réseaux.</p></li></ol>
+<ol class="pasos"><li><h3>Vous me dites quelle course</h3><p>Le lien de votre site me suffit. Si vous avez le GPX, c’est encore mieux.</p></li><li><h3>Vous la voyez en 48 heures</h3><p>Avec votre parcours, le soleil là où il sera ce matin-là et votre logo, si vous voulez. Si elle ne vous plaît pas, on en reste là.</p></li><li><h3>Vous la proposez à vos coureurs</h3><p>Je vous donne la photo et les étapes pour le formulaire, l’e-mail des résultats déjà écrit, la page où chacun voit la sienne et des images pour vos réseaux.</p></li></ol>
 </section>
 
 <section class="ancho" id="carreras">
@@ -218,7 +224,7 @@ section{padding-block:clamp(64px,8.6vw,112px) 0}
 
 <section class="ancho dudas" id="preguntas">
 <h2>Questions</h2>
-<div class="qa"><details><summary>Qui est derrière ?</summary><p>Antonio, à Madrid. J’aime la montagne, les courses et la campagne, et je crois que franchir une ligne d’arrivée mérite mieux qu’une médaille dans un tiroir. Je regarde chaque affiche avant de la faire imprimer.</p></details><details><summary>De quoi avez-vous besoin de mes coureurs ?</summary><p>Pour la première façon, de rien : chacun écrit ses données sur la page, et elles ne quittent pas son téléphone tant qu’il ne commande pas. Pour la donner à tous, le classement public me suffit, avec le nom et le temps. Les adresses e-mail restent chez vous.</p></details><details><summary>Quand faut-il l’envoyer ?</summary><p>Dans les jours qui suivent la course, avec les résultats : c’est là qu’on en commande le plus. Écrivez-moi avant et elle sera prête pour ce jour-là.</p></details><details><summary>Et si la course a déjà eu lieu ?</summary><p>Ça marche aussi, surtout comme cadeau. Mais le meilleur moment, c’est la semaine d’après.</p></details><details><summary>Ça marche pour le vélo ou pour une course en ville ?</summary><p>Oui : trail, vélo, cyclosportives et route. En ville, on voit les rues allumées la nuit. Pour les épreuves de fitness hybride, j’en fais <a href="hybrid">une autre, avec les temps de passage de chacun</a> (page en anglais).</p></details><details><summary>Où livrez-vous ?</summary><p>Elle est imprimée près de chaque coureur : France, Espagne, Portugal, reste de l’Europe, Royaume-Uni, États-Unis, Canada et Australie.</p></details><details><summary>Faut-il signer quelque chose ?</summary><p>Non. Vous me dites oui par e-mail, et cet e-mail précise ce que fait chacun et ce que touche votre club.</p></details></div>
+<div class="qa"><details><summary>Qui est derrière ?</summary><p>Antonio, à Madrid. J’aime la montagne, les courses et la campagne, et je crois que franchir une ligne d’arrivée mérite mieux qu’une médaille dans un tiroir. Je regarde chaque affiche avant de la faire imprimer.</p></details><details><summary>De quoi avez-vous besoin de mes coureurs ?</summary><p>Pour l’inscription, les dossards de ceux qui l’ont cochée. Pour la donner à tous, le classement public, avec le nom et le temps. Avec les résultats, rien : chacun écrit ses données sur la page, et elles ne quittent pas son téléphone tant qu’il ne commande pas. Les adresses e-mail restent chez vous.</p></details><details><summary>Combien la prennent à l’inscription ?</summary><p>Pour mon affiche, je n’ai pas encore de chiffre. Pour d’autres options, si : aux États-Unis, quand la course en propose une à l’inscription, 13 personnes sur 100 l’achètent. Dans une boutique à part, 1 sur 100. Ce sont <a href="https://info.runsignup.com/wp-content/uploads/sites/3/2026/02/25-Race-Trends-FOR-ONLINE-compressed.pdf" rel="noopener" hreflang="en">les chiffres de RunSignup pour 2025</a>.</p></details><details><summary>Comment la mettre dans le formulaire ?</summary><p>Comme une question de plus, avec un prix et une photo. Beaucoup de plateformes d’inscription vous laissent le faire vous-même. Dites-moi laquelle vous utilisez et je vous envoie les étapes.</p></details><details><summary>Quand faut-il l’envoyer ?</summary><p>Dans les jours qui suivent la course, avec les résultats : c’est là qu’on en commande le plus. Écrivez-moi avant et elle sera prête pour ce jour-là.</p></details><details><summary>Et si la course a déjà eu lieu ?</summary><p>Ça marche aussi, surtout comme cadeau. Mais le meilleur moment, c’est la semaine d’après.</p></details><details><summary>Ça marche pour le vélo ou pour une course en ville ?</summary><p>Oui : trail, vélo, cyclosportives et route. En ville, on voit les rues allumées la nuit. Pour les épreuves de fitness hybride, j’en fais <a href="hybrid">une autre, avec les temps de passage de chacun</a> (page en anglais).</p></details><details><summary>Où livrez-vous ?</summary><p>Elle est imprimée près de chaque coureur : France, Espagne, Portugal, reste de l’Europe, Royaume-Uni, États-Unis, Canada et Australie.</p></details><details><summary>Faut-il signer quelque chose ?</summary><p>Non. Vous me dites oui par e-mail, et cet e-mail précise ce que fait chacun et ce que touche votre club.</p></details></div>
 </section>
 
 <section class="fin"><img src="assets/organiza/noche.webp" width="1600" height="1000" alt="" loading="lazy"><div class="ancho"><h2>On la regarde ?</h2><a class="boton" href="#pide" data-pide data-evento="org-fin">Voir la mienne</a></div></section>
