@@ -174,7 +174,7 @@ a{color:inherit}
 
 /* ---------- el final ---------- */
 #final{overflow:hidden}
-.nota{position:relative;isolation:isolate;overflow:hidden;min-height:min(74vh,600px);display:flex;flex-direction:column;justify-content:flex-end;padding:90px 20px 24px}
+.nota{position:relative;isolation:isolate;overflow:hidden;min-height:min(62vh,600px);display:flex;flex-direction:column;justify-content:flex-end;padding:90px 20px 24px}
 .nota img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:baja 14s var(--sale) both}
 @keyframes baja{from{transform:scale(1.14)}}
 .nota::before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;background:linear-gradient(to top,var(--noche),rgba(10,14,22,.88) 24%,rgba(10,14,22,.42) 58%,rgba(10,14,22,.2))}
@@ -202,6 +202,9 @@ a{color:inherit}
 #venta{position:relative;isolation:isolate;max-width:none;padding:0 0 46px}
 #venta::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0;background:radial-gradient(closest-side,rgba(255,206,140,.2),rgba(255,206,140,.09) 55%,transparent)}
 #venta>h2,#venta>p{max-width:560px;margin-inline:auto;padding:0 20px}
+#subidos{display:flex;flex-wrap:wrap;gap:9px;max-width:560px;margin:18px auto 0;padding:0 20px}
+#subidos a{display:flex;align-items:center;min-height:48px;padding:6px 15px;border:1.5px solid var(--raya);border-radius:9px;background:var(--placa);font-weight:680;font-size:18px;line-height:1.12;text-decoration:none;transition:transform .12s,border-color .2s}
+#subidos a:active{transform:scale(.975)}
 #laminas{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,290px);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px 0 14px;padding:4px max(20px,calc(50% - 145px)) 34px;scrollbar-width:none}
 #laminas::-webkit-scrollbar{display:none}
 #escribe{width:calc(100% - 40px);max-width:520px;margin:16px auto 0;text-decoration:none}
@@ -230,15 +233,15 @@ footer a{white-space:nowrap}
   #panel{padding:0 40px;min-height:290px}
   #opciones{gap:12px;grid-auto-rows:64px}#cartel{justify-content:flex-start;gap:20px}
   .dia .op{font-size:18px}
-  .nota{min-height:min(76vh,680px);padding:120px max(20px,calc(50% - 300px)) 40px}
+  .nota{min-height:min(64vh,640px);padding:100px max(20px,calc(50% - 300px)) 40px}
   #sello{max-width:480px}
   .tramo{max-width:640px}
-  #venta>h2,#venta>p{max-width:640px}
+  #venta>h2,#venta>p,#subidos{max-width:640px}
   #laminas{grid-auto-columns:290px;padding-inline:calc(50% - 300px) 20px;scroll-padding-inline:calc(50% - 300px)}#laminas a{scroll-snap-align:start}
 }
 @media (min-width:860px) and (hover:hover){.op kbd{display:block;font:600 17px/1 var(--letra);color:var(--gris);width:14px}.op.bien kbd{color:inherit}}
 @media (hover:hover) and (pointer:fine){#laminas{scrollbar-width:thin;scrollbar-color:var(--raya) transparent}}
-@media (hover:hover){.op:not(:disabled):hover,.boton:not(.oro):hover{border-color:var(--papel)}.boton.oro:hover{filter:brightness(1.07)}}
+@media (hover:hover){.op:not(:disabled):hover,.boton:not(.oro):hover,#subidos a:hover{border-color:var(--papel)}.boton.oro:hover{filter:brightness(1.07)}}
 @media (max-height:600px) and (max-width:859px){#opciones{grid-auto-rows:minmax(50px,1fr)}#pregunta{font-size:32px}#nombre-puerto{font-size:40px}#cartel{gap:9px}#dato{line-height:1.3}.boton{min-height:50px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
 @media (forced-colors:active){.op.bien{outline:4px solid Highlight}.op.mal{border-style:dashed}#marcas .si{background:Highlight}}
@@ -272,8 +275,8 @@ footer a{white-space:nowrap}
     <div class="par"><button class="boton" id="comparte" type="button">Compartir la foto</button><button class="boton" id="otra" type="button">Otra partida</button></div>
     <div id="plan-b" hidden></div>
   </section>
+  <section class="tramo" id="venta"><h2>¿Cuál de estos has subido?</h2><p>Tócalo y lo ves en una lámina, con tu nombre.</p><div id="subidos"></div><div id="laminas"></div><p>¿El tuyo no está? Tengo más de mil. Escríbelo y lo ves en 3D, con tu nombre.</p><a class="boton oro" id="escribe" href="../tu-carrera/#puerto" data-evento="que-puerto-va-a-escribe">Escribir mi puerto</a></section>
   <section class="tramo"><a id="hoy-tarjeta" href="#hoy"><h2>El puerto de hoy</h2><p id="hoy-texto">Uno solo, mucho más cerca. Tres intentos. Mañana, otro.</p><span class="boton">Jugar el de hoy</span></a></section>
-  <section class="tramo" id="venta"><h2>¿Cuál de estos has subido?</h2><p>Te lo hago en una lámina, con tu nombre.</p><div id="laminas"></div><p>¿El tuyo no está? Tengo más de mil. Escríbelo y lo ves en 3D, con tu nombre.</p><a class="boton oro" id="escribe" href="../tu-carrera/#puerto" data-evento="que-puerto-va-a-escribe">Escribir mi puerto</a></section>
   <section class="tramo"><details><summary>De dónde salen las fotos</summary>
     <p>Son fotos aéreas de verdad, de los institutos geográficos de cada país. Les he dado encuadre y luz; el anochecer y la estela dorada los pongo yo encima.</p>
     <p>España: PNOA cedido por © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, obra derivada. Cataluña: derivado de la Ortofoto de Catalunya del Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0. Francia: © IGN, BD ORTHO, fotos de 2024 a 2026, Licence Ouverte 2.0. Suiza: © swisstopo. Tirol del Sur: Provincia Autónoma de Bolzano, ortofoto 2023, CC0. Relleno de fondo: <a href="https://cloudless.eox.at">Sentinel-2 cloudless 2016</a> de EOX IT Services GmbH, CC BY 4.0, con datos Copernicus Sentinel modificados.</p>
@@ -493,6 +496,7 @@ addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /^(
 
 /* ---------- el final ---------- */
 const LAMINA_NUEVA = ['alpehuez', 'angliru', 'aubisque', 'galibier', 'izoard', 'sacalobra', 'tourmalet', 'ventoux'];   // los que ya llevan la lámina nueva (img/luz-*.webp, de scripts/lamina-foto.mjs sin nombre)
+const EN_LISTA = { t9: 'stelvio', p6: 'pico-veleta', q8: 'bola-del-mundo', r4: 'la-pandera', x9: 'alto-de-velefique', y3: 'mont-caro' };   // sin anuncio propio, pero en «Escribe tu puerto»: se abren con su clave de puertos/indice.json
 const FRASES = [[2, 'Globero con futuro.'], [4, 'De los que van a rueda.'], [6, 'Buen gregario.'], [8, 'Escalador de los buenos.'], [9, 'Te falta una curva.'], [10, 'Tú has diseñado el recorrido.']];
 const F = {};
 function final() {
@@ -503,12 +507,14 @@ function final() {
   const d = $('duelo'); d.hidden = !(reto && reto.a !== null); if (!d.hidden) { const q = reto.n || 'Quien te retó', x = n - reto.a; d.textContent = `${q}, ${reto.a}. ${x > 0 ? 'Le ganas.' : x < 0 ? 'Esta vez gana.' : 'Empate.'}`; }
   const nueva = p => LAMINA_NUEVA.includes(p.l), L = PUERTOS.filter(p => p.l).sort((a, b) => nueva(b) - nueva(a) || partida.includes(b.i) - partida.includes(a.i) || b.o - a.o); $('laminas').textContent = '';
   L.forEach(p => { const a = document.createElement('a'), im = new Image(), s = document.createElement('small'), m = document.createElement('span'), b = document.createElement('b'); a.dataset.ir = `../tu-lamina/${p.l}-es.html`; a.dataset.evento = 'que-puerto-va-a-puerto-' + p.l; m.className = nueva(p) ? 'marco luz' : 'marco'; m.append(im, b); b.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.width = 600; im.height = 800; im.alt = ''; im.src = `img/${nueva(p) ? 'luz' : 'lamina'}-${p.l}.webp`; s.textContent = 'Ver la lámina'; a.append(m, p.n, s); $('laminas').append(a); });
+  $('subidos').textContent = ''; [...partida.map(i => DE[i]).filter(p => p.l || EN_LISTA[p.i]), null].forEach(p => { const a = document.createElement('a'); if (p) a.dataset.ir = p.l ? `../tu-lamina/${p.l}-es.html` : `../tu-carrera/#${EN_LISTA[p.i]}`; else a.href = '../tu-carrera/#puerto'; a.dataset.evento = 'que-puerto-subi-' + (p ? p.l || EN_LISTA[p.i] : 'otro'); a.textContent = p ? p.n : 'Otro puerto'; $('subidos').append(a); });
   $('laminas').hidden = !L.length; hoyTarjeta();
   $('nombre').value = memo.n || ''; firma(); $('plan-b').hidden = true; $('juego').hidden = true; $('final').hidden = false; scrollTo(0, 0); $('puntos').focus({ preventScroll: true }); Object.assign(V, { p: null, c: null, viaje: null, prende: null, flota: null, funde: null, noche: 0, antes: 0 });
   dice(`Has acertado ${n} de ${N}. ${$('frase').textContent}`); F.archivo = null; tarjeta(F.foto, n, E.res).then(f => F.archivo = f).catch(() => {});
 }
 const firma = () => {                                              // el nombre que firma el reto sale también en las láminas y viaja a su página en el fragmento, que no se envía a ningún servidor
-  const n = limpia($('nombre').value); document.querySelectorAll('#laminas a').forEach(a => { a.href = a.dataset.ir + (n ? '#name=' + encodeURIComponent(n) : ''); a.querySelector('b').textContent = n || 'Tu nombre'; });
+  const n = limpia($('nombre').value), pon = (a, d = a.dataset.ir) => { a.href = d + (n ? (d.includes('#') ? '&n=' : '#name=') + encodeURIComponent(n) : ''); };
+  document.querySelectorAll('#subidos a[data-ir]').forEach(a => pon(a)); document.querySelectorAll('#laminas a').forEach(a => { pon(a); a.querySelector('b').textContent = n || 'Tu nombre'; });
 };
 $('nombre').oninput = firma;
 function hoyTarjeta() {
