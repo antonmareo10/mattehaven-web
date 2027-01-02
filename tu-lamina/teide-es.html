@@ -130,6 +130,9 @@ footer a{color:inherit}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--papel);box-shadow:0 -1px 0 rgba(35,39,43,.12),0 -6px 18px rgba(35,39,43,.08)}
 .barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
 @media(min-width:900px){.barra{display:none!important}}
+/* 2/1/2027: en el móvil, el título, la lámina y las casillas justo debajo (antes, a 723 px: con el teclado abierto no se veía el nombre entrar en la lámina). */
+@media(max-width:899px){main{display:flex;flex-direction:column;gap:0;padding-top:10px}.vista-sec,aside{display:contents}
+h1{order:-4;margin:0 0 4px}p.sub{order:-3;margin:0 0 14px;font-size:16px}p.sub.corta{display:none}#lruta{position:absolute;clip-path:inset(50%)}.rutas{order:-2;gap:6px;margin:4px 0 12px}.rutas button{font-size:14px;padding:8px 11px}main .vista{order:-1;container-type:inline-size}.vista-sec .en3d{order:1;margin-top:20px}#fechas~*{order:2}}
 @media(max-width:899px){footer{padding-bottom:96px}}.duda{font-size:16px;line-height:1.45;margin:14px 0 0;text-align:center}.duda a{color:inherit;display:inline-block;padding:10px 0;margin:-10px 0}
 .mandar{margin:26px 0 0;padding:20px 18px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(35,39,43,.07),0 14px 34px rgba(35,39,43,.09)}
 .mandar h2{font-family:'MH Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.12;margin:0 0 6px}
@@ -189,8 +192,8 @@ body.para-otro h1{font-size:clamp(32px,5vw,46px)}
 <section class="mas" aria-labelledby="sobre">
 <h2 id="sobre">Sobre esta lámina</h2>
 <p>Esta lámina del Teide dibuja el puerto en 3D sobre el relieve real, con datos reales de elevación e imagen de satélite, y debajo su altimetría, el nombre de quien lo subió y, si se sabe, el año o el tiempo. Se imprime en papel mate de 30 × 40 cm, enmarcada o solo la lámina, y te llega a casa: Etsy te enseña la fecha de entrega antes de pagar.</p>
-<h2>¿Cuántas veces has subido el Everest en 2026?</h2>
-<p>Junta todo lo que has subido en el año, no solo este puerto. <a href="../2026" data-evento="va-a-2026">Pon tus metros y míralo</a>.</p>
+<h2>¿Cuántas veces subiste el Everest en 2026?</h2>
+<p>Junta todo lo que subiste en el año, no solo este puerto. <a href="../2026" data-evento="va-a-2026">Pon tus metros y míralo</a>.</p>
 <h2>Más rutas, puertos y mapas de esquí</h2>
 <h3>Rutas a pie</h3><ul class="otras"><li><a href="camino-es">Camino de Santiago</a></li><li><a href="whw">West Highland Way</a></li><li><a href="kilimanjaro">Kilimanjaro</a></li><li><a href="tmb">Tour du Mont Blanc</a></li><li><a href="ebc">Everest Base Camp</a></li><li><a href="inca">Inca Trail</a></li><li><a href="c2c">Coast to Coast</a></li><li><a href="jmt">John Muir Trail</a></li><li><a href="grandcanyon">Grand Canyon Rim to Rim</a></li><li><a href="alta-via-1">Alta Via 1</a></li><li><a href="haute-route">Haute Route</a></li><li><a href="laugavegur">Laugavegur</a></li><li><a href="torres-paine">Torres del Paine</a></li><li><a href="kungsleden">Kungsleden</a></li><li><a href="annapurna">Annapurna Circuit</a></li><li><a href="ben-nevis">Ben Nevis</a></li><li><a href="snowdon">Snowdon</a></li><li><a href="pct">Pacific Crest Trail</a></li><li><a href="appalachian">Appalachian Trail</a></li></ul>
 <h3>Puertos de ciclismo</h3><ul class="otras"><li><a href="angliru-es">Angliru</a></li><li><a href="tourmalet-es">Col du Tourmalet</a></li><li><a href="alpehuez-es">Alpe d'Huez</a></li><li><a href="sacalobra-es">Sa Calobra</a></li><li><a href="rocacorba-es">Rocacorba</a></li><li><a href="ventoux-es">Mont Ventoux</a></li><li><a href="covadonga-es">Lagos de Covadonga</a></li><li><a href="galibier-es">Col du Galibier</a></li><li><a href="izoard-es">Col d'Izoard</a></li><li><a href="aubisque-es">Col d'Aubisque</a></li></ul>
@@ -366,6 +369,7 @@ function irEtsy(e){const c=personalizacion()?copiar():Promise.resolve();if(!TACT
 const ver=()=>{const v=n.value.trim();b.innerHTML=v?t0:"Pon el nombre";b.dataset.evento=v?e0:'pon-nombre-teide-es'};
 n.addEventListener('input',ver);ver();
 b.addEventListener('click',e=>{if(n.value.trim())return;e.preventDefault();e.stopImmediatePropagation();n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});n.focus({preventScroll:true})})}
+if(matchMedia('(pointer: coarse)').matches&&innerWidth<900)for(const c of [nombre,fechas])c.addEventListener('focus',()=>{const y=c.getBoundingClientRect().bottom-innerHeight*.5+12;if(Math.abs(y)>8)scrollBy({top:y,behavior:'instant'})});
 PEDIR.addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
 // Barra fija del móvil (23/12/2026): sale cuando el botón principal no está en pantalla, como en las páginas de carreras.
 if('IntersectionObserver' in window){const barra=document.getElementById('barra');new IntersectionObserver(([e])=>{barra.hidden=e.isIntersecting},{threshold:0}).observe(PEDIR)}

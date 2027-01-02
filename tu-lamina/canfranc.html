@@ -45,12 +45,14 @@ var n=a.getAttribute('data-evento');if(!n&&/(^|\.)etsy\.com$/.test(a.hostname))n
 :root{--papel:#F2EEE6;--tinta:#23272B;--suave:#5E6266;--acento:#C8381E}
 *{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{background:var(--papel);color:var(--tinta);font-family:Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif;line-height:1.4}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;column-gap:28px;row-gap:22px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "lamina" "resto"}
-body.personal main{grid-template-areas:"lamina" "cab" "resto"}
-#cab{grid-area:cab}#lamina{grid-area:lamina}#resto{grid-area:resto}
-@media(min-width:900px){main,body.personal main{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;grid-template-areas:"lamina cab" "lamina resto";align-items:start}#lamina{position:sticky;top:24px}}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+@media(min-width:900px){main{display:grid;column-gap:28px;row-gap:22px;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;grid-template-areas:"lamina cab" "lamina resto";align-items:start}#cab{grid-area:cab}#lamina{grid-area:lamina;position:sticky;top:24px}#resto{grid-area:resto}}
+/* 2/1/2027: en el móvil, el título, la distancia, la lámina y las casillas justo debajo, para ver entrar tu nombre con el teclado abierto.
+   Antes se abría con las casillas y diez líneas de texto, la lámina asomaba y la distancia se elegía debajo de los precios. */
+@media(max-width:899px){main{display:flex;flex-direction:column;padding-top:10px}#cab,#lamina{display:contents}
+h1{order:-4}p.sub{order:-3}p.sub.corta{display:none}.cual{order:-2}.cual label{position:absolute;clip-path:inset(50%)}.cual .dist{gap:6px}.cual .dist button{font-size:14px;padding:8px 11px}main .vista{order:-1;container-type:inline-size;margin-top:12px}.vista-sec .en3d{order:1;margin-top:16px}#resto{order:2;margin-top:24px}}
 h1{font-size:clamp(22px,4vw,38px);line-height:1.1;margin:0 0 8px;font-weight:700;letter-spacing:.01em}
-p.sub{margin:0 0 4px;color:var(--suave);font-size:17px}
+p.sub{margin:0 0 4px;color:var(--suave);font-size:17px}@media(max-width:899px){p.sub{font-size:16px}}
 canvas{display:block;width:100%;height:auto;background:var(--papel)}
 label{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:16px 0 6px}
 .fila{display:grid;grid-template-columns:3fr 2fr;gap:10px}
@@ -83,7 +85,7 @@ input:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px color-m
 .mas{max-width:1100px;margin:0 auto;padding:0 16px 28px}.mas h2{font-size:20px;line-height:1.2;margin:22px 0 8px}
 .mas p{margin:0 0 10px;max-width:46em;font-size:16px;color:#3F4347}.mas a{color:var(--tinta)}
 .otras{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px}.mas .fin{margin-top:18px}
-.regalo{font-size:14px;color:var(--suave);margin:8px 0 0}
+.regalo{font-size:14px;color:var(--suave);margin:8px 0 0}.regalo summary{cursor:pointer;padding:10px 0;color:var(--tinta);font-weight:600;font-size:15px;width:max-content}.regalo summary:focus-visible{outline:3px solid var(--acento);outline-offset:2px}.regalo p{margin:0 0 4px}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--papel);box-shadow:0 -1px 0 rgba(35,39,43,.12),0 -6px 18px rgba(35,39,43,.08)}
 .barra span{font-size:15px;font-weight:700}.barra .btn{width:auto;margin:0;padding:11px 16px;font-size:16px;white-space:nowrap}
 @media(min-width:900px){.barra{display:none!important}}
@@ -136,17 +138,18 @@ footer .org{display:inline-block;margin-top:10px;padding:6px 2px;font-size:14px;
 </section>
 <div id="cab">
 <h1>Tu lámina oficial de CanfrancCanfranc</h1>
-<p class="sub" id="sub">Diseña la tuya: escribe tu nombre y tu tiempo y mira cómo queda.</p>
+<p class="sub corta" id="sub">Diseña la tuya: escribe tu nombre y tu tiempo y mira cómo queda.</p>
+<div class="cual"><label id="ldist">Distancia</label><div class="dist" role="group" aria-labelledby="ldist"><button type="button" data-i="0" aria-pressed="true">Ultra 100K</button><button type="button" data-i="1" aria-pressed="false">Ultra 70K</button><button type="button" data-i="2" aria-pressed="false">Maratón 45K</button><button type="button" data-i="3" aria-pressed="false">Long Distance 26K</button><button type="button" data-i="4" aria-pressed="false">Classic 16K</button></div></div>
 <div class="fila">
 <div><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" maxlength="40" placeholder="Laura Gil"></div>
-<div id="ctiempo"><label for="tiempo" id="ltiempo">Tiempo</label><input id="tiempo" inputmode="text" maxlength="20" placeholder="7:42:15" aria-describedby="regalo"></div>
+<div id="ctiempo"><label for="tiempo" id="ltiempo">Tiempo</label><input id="tiempo" inputmode="text" maxlength="20" placeholder="7:42:15" aria-describedby="sintiempo"></div>
 </div>
+<p class="regalo" id="sintiempo">¿No sabes el tiempo? Escribe solo el nombre: lo buscamos nosotros en la clasificación oficial.</p>
 <label class="check"><input type="checkbox" id="sinnombre"> La quiero sin nombre ni tiempo</label>
-<p class="regalo" id="regalo">¿Es un regalo? Da igual el puesto: terminó, y ese tiempo va en la pared con su nombre. Si no sabes su tiempo, escribe solo su nombre: lo buscamos nosotros en la clasificación oficial. Al pagar en Etsy, marca que es un regalo y pon la dirección de quien lo recibe: dentro del paquete no va ningún precio. La prueba te la mandamos a ti, por mensaje de Etsy: quien la recibe no se entera. Si en 24 horas no nos pides ningún cambio, la imprimimos tal cual para que llegue a tiempo.</p>
+<details class="regalo" id="regalo"><summary>¿Es un regalo?</summary><p>Da igual el puesto: terminó, y ese tiempo va en la pared con su nombre. Al pagar en Etsy, marca que es un regalo y pon la dirección de quien lo recibe: dentro del paquete no va ningún precio. La prueba te la mandamos a ti, por mensaje de Etsy: quien la recibe no se entera. Si en 24 horas no nos pides ningún cambio, la imprimimos tal cual para que llegue a tiempo.</p></details>
 </div>
 <div id="resto">
 <fieldset class="formatos" id="formatos"><legend>Formato</legend><div class="opcion"><label class="op"><input type="radio" name="formato" value="0"><span class="txt"><b>Lienzo</b><small>30 × 40 cm · listo para colgar</small></span><span class="pr" data-precio="79"><s hidden></s><b>79 €</b></span></label></div><div class="opcion principal activa"><label class="op"><input type="radio" name="formato" value="1" checked><span class="txt"><b>Enmarcada · lista para colgar</b><small id="submarco">30 × 40 cm · marco de madera natural</small></span><span class="pr" data-precio="79"><s hidden></s><b>79 €</b></span></label><div class="colores" role="group" aria-label="Color del marco"><button type="button" data-c="madera" aria-pressed="true" aria-label="Madera natural" title="Madera natural" style="--m:#D4B288"></button><button type="button" data-c="negro" aria-pressed="false" aria-label="Negro" title="Negro" style="--m:#18181A"></button><button type="button" data-c="blanco" aria-pressed="false" aria-label="Blanco" title="Blanco" style="--m:#EEECE7"></button><button type="button" data-c="oscura" aria-pressed="false" aria-label="Madera oscura" title="Madera oscura" style="--m:#563C2A"></button><span id="nombrecolor">Madera natural</span></div><p class="beneficio">Llega montada y lista para colgar, con metacrilato. El regalo ya listo.</p></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="2"><span class="txt"><b>Solo la lámina</b><small>30 × 40 cm · papel mate</small></span><span class="pr" data-precio="39"><s hidden></s><b>39 €</b></span></label><p class="beneficio sube" data-hasta="2027-01-03">Cuesta 39 € hasta el 3 de enero; el día 4 sube a 45 €.</p></div><div class="opcion"><label class="op"><input type="radio" name="formato" value="3"><span class="txt"><b>Digital</b><small>Archivo JPG y PDF en 24 horas</small></span><span class="pr" data-precio="22"><s hidden></s><b>22 €</b></span></label></div></fieldset><script>document.querySelectorAll('.sube').forEach(function(e){if(new Date().toLocaleDateString('sv')>e.dataset.hasta)e.remove()})</script>
-<label id="ldist">Distancia</label><div class="dist" role="group" aria-labelledby="ldist"><button type="button" data-i="0" aria-pressed="true">Ultra 100K</button><button type="button" data-i="1" aria-pressed="false">Ultra 70K</button><button type="button" data-i="2" aria-pressed="false">Maratón 45K</button><button type="button" data-i="3" aria-pressed="false">Long Distance 26K</button><button type="button" data-i="4" aria-pressed="false">Classic 16K</button></div>
 <div class="precio"><p class="p0" id="mia" hidden></p><p class="p1" id="resumen"></p><p class="p2" id="plazo"></p></div>
 <a class="btn pedir" id="pedir" href="https://mattehaven.etsy.com/listing/4599445739" rel="noopener" data-evento="clic-etsy-canfranc">Pedir la mía en Etsy</a>
 <p class="guia" id="guia"></p>
@@ -204,7 +207,7 @@ async function dibujar(){
 // invita a reservarla solo con el nombre y la distancia; el tiempo oficial lo ponemos nosotros de la clasificación.
 const HOY=new Date().toLocaleDateString('sv');
 const RESERVA=!!D.fecha&&HOY<D.fecha;
-if(RESERVA){document.getElementById('sub').textContent=D.txt.subReserva;document.getElementById('regalo').textContent=D.txt.notaReserva;
+if(RESERVA){const s=document.getElementById('sub');s.textContent=D.txt.subReserva;s.classList.remove('corta');document.getElementById('sintiempo').textContent=D.txt.notaReserva;document.getElementById('regalo').hidden=true;
   document.getElementById('pedir').textContent=D.txt.reservar;document.getElementById('pedir2').textContent=D.txt.reservar;document.getElementById('ctiempo').hidden=true}
 // Etsy en la misma pestaña en el móvil (28/11/2026, plan n.º 21): con una pestaña nueva el comprador no sabía volver a su
 // lámina; con «Atrás» vuelve con su nombre, que va en el «#». En el ordenador sigue la pestaña nueva, con su flecha y dicho.
@@ -290,6 +293,7 @@ function irEtsy(e){const c=copiar();if(!TACTIL)return;e.preventDefault();const h
 const ver=()=>{const v=n.value.trim();b.innerHTML=v?t0:"Pon el nombre";b.dataset.evento=v?e0:'pon-nombre-canfranc'};
 n.addEventListener('input',ver);ver();
 b.addEventListener('click',e=>{if(n.value.trim())return;e.preventDefault();e.stopImmediatePropagation();n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});n.focus({preventScroll:true})})}
+if(matchMedia('(pointer: coarse)').matches&&innerWidth<900)for(const c of [nombre,tiempo])c.addEventListener('focus',()=>{const y=c.getBoundingClientRect().bottom-innerHeight*.5+12;if(Math.abs(y)>8)scrollBy({top:y,behavior:'instant'})});
 document.getElementById('pedir').addEventListener('click',irEtsy);document.getElementById('pedir2').addEventListener('click',irEtsy);
 document.getElementById('descargar').addEventListener('click',async()=>{
   const blob=await new Promise(ok=>lienzo.toBlob(ok,'image/jpeg',0.9));

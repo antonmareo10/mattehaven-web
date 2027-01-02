@@ -198,6 +198,7 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{const d={ArrowRig
 let scritto=false;
 $('#nome').addEventListener('input',e=>{E.nome=e.target.value.replace(/\s+/g,' ').trimStart();accendi();if(!scritto&&E.nome.trim().length>2){scritto=true;conta(C.ev+'-scrive')}});
 $('#tempo').addEventListener('input',e=>{const g=e.target.value.replace(/\D/g,'').slice(0,6);let s=g;if(g.length>4)s=g.slice(0,-4)+':'+g.slice(-4,-2)+':'+g.slice(-2);else if(g.length>2)s=g.slice(0,-2)+':'+g.slice(-2);e.target.value=s;E.tempo=s;accendi()});
+if(matchMedia('(pointer:coarse)').matches&&innerWidth<900)for(const c of [$('#nome'),$('#tempo')])c.addEventListener('focus',()=>{const y=c.getBoundingClientRect().bottom-innerHeight*.5+12;if(Math.abs(y)>8)scrollBy({top:y,behavior:'instant'})});
 document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{E[r.name]=r.value;E.caldo=0;conta(C.ev+'-'+r.value);if(E.v==='poster')corri();else{corri();dipingi()}}));
 // Cambiare anno cambia solo la data: niente corsa, un lampo sul nome e basta.
 if(C.anos)$('#ano').addEventListener('change',async e=>{E.a=e.target.value;conta(C.ev+'-ano-'+E.a);viva=0;await monta();pc.globalCompositeOperation='source-over';pc.drawImage(F,0,0);calore=VIA[E.p].cime.map(()=>-1e9);dice(C.dice[E.l]);accendi()});

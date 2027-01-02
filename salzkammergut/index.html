@@ -192,6 +192,7 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{const d={ArrowRig
 let scritto=false;
 $('#nome').addEventListener('input',e=>{E.nome=e.target.value.replace(/\s+/g,' ').trimStart();accendi();if(!scritto&&E.nome.trim().length>2){scritto=true;conta(C.ev+'-scrive')}});
 $('#tempo').addEventListener('input',e=>{const g=e.target.value.replace(/\D/g,'').slice(0,6);let s=g;if(g.length>4)s=g.slice(0,-4)+':'+g.slice(-4,-2)+':'+g.slice(-2);else if(g.length>2)s=g.slice(0,-2)+':'+g.slice(-2);e.target.value=s;E.tempo=s;accendi()});
+if(matchMedia('(pointer:coarse)').matches&&innerWidth<900)for(const c of [$('#nome'),$('#tempo')])c.addEventListener('focus',()=>{const y=c.getBoundingClientRect().bottom-innerHeight*.5+12;if(Math.abs(y)>8)scrollBy({top:y,behavior:'instant'})});
 document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{E[r.name]=r.value;E.caldo=0;conta(C.ev+'-'+r.value);if(E.v==='poster')corri();else{corri();dipingi()}}));
 $('#vuelve')?.addEventListener('click',()=>conta(C.ev+'-inscripcion'));
 $('#poster').addEventListener('click',()=>{if(!viva){corri();conta(C.ev+'-ancora')}});
