@@ -72,6 +72,8 @@ export function comprime(P, tope = 420) {   // Douglas-Peucker hasta que quepa
   for (const p of L) { const A = Math.round(p[0] * 1e4), O = Math.round(p[1] * 1e4); n(A - a); n(O - o); a = A; o = O } return s
 }
 export function descomprime(s) { const o = []; let i = 0, a = 0, l = 0; const n = () => { let r = 0, d = 0, v; do { v = ABC.indexOf(s[i++]); if (v < 0) throw new Error('formato'); r |= (v & 31) << d; d += 5 } while (v & 32); return r & 1 ? ~(r >>> 1) : r >>> 1 }; while (i < s.length) { a += n(); l += n(); o.push([a / 1e4, l / 1e4, null]) } return o }
+// la polilínea de Google, que es la que ya tienen las webs de puertos: quien nos enlaza no tiene que aprender la nuestra
+export function dePolilinea(s) { const o = []; let i = 0, a = 0, l = 0; const n = () => { let r = 0, d = 0, v; do { v = s.charCodeAt(i++) - 63; if (!(v >= 0 && v < 64) || d > 30) throw new Error('formato'); r |= (v & 31) << d; d += 5 } while (v & 32); return r & 1 ? ~(r >>> 1) : r >>> 1 }; while (i < s.length) { a += n(); l += n(); o.push([a / 1e5, l / 1e5, null]); if (o.length > 30000) throw new Error('formato') } return o }
 export function simple(P, tol) {
   const n = P.length, si = new Uint8Array(n), c = Math.cos(P[0][0] * Math.PI / 180) * 111320, X = P.map((p) => p[1] * c), Y = P.map((p) => p[0] * 110574), pila = [[0, n - 1]]; si[0] = si[n - 1] = 1
   while (pila.length) { const [a, b] = pila.pop(); let m = 0, k = -1; const dx = X[b] - X[a], dy = Y[b] - Y[a], l = dx * dx + dy * dy; for (let i = a + 1; i < b; i++) { let t = l ? ((X[i] - X[a]) * dx + (Y[i] - Y[a]) * dy) / l : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const e = Math.hypot(X[i] - X[a] - t * dx, Y[i] - Y[a] - t * dy); if (e > m) { m = e; k = i } } if (m > tol) { si[k] = 1; pila.push([a, k], [k, b]) } }
