@@ -12,9 +12,11 @@ export function busca(L, q, tope = 7) {
   const nota = (p) => { let s = 0; for (const x of w) { const i = p.n.findIndex((y) => y.startsWith(x)); let t = i >= 0 ? 10 + (p.n[i] === x ? 4 : 0) + (i ? 0 : 2) : p.a.some((y) => y.startsWith(x)) ? 9 : p.v.some((y) => y.startsWith(x)) ? 4 : x.length > 3 && p.j.includes(x) ? 3 : 0; if (!t && x.length > 4) t = p.n.some((y) => casi(x, y)) ? 2 : [...p.a, ...p.v].some((y) => casi(x, y)) ? 1 : 0; if (!t) return j.length > 4 && p.j.includes(j) ? 6 : 0; s += t } return s / w.length }
   const R = L.map((p) => [nota(p), p]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || a[1].nombre.localeCompare(b[1].nombre)); return R.filter(([s]) => s >= R[0][0] * .55).slice(0, tope).map(([, p]) => p)   // si hay uno que empieza así, los que solo se parecen sobran
 }
+// los que lucen más desde otro lado que el que se elige solo (hoja-puertos.mjs <clave>:0:<rumbo>)
+const DESDE = { tibidabo: 150 }
 // el nombre que va en la lámina: sin paréntesis y, si no cabe, lo de arriba del todo («Pajares - Cuitu Negro», Cuitu Negro)
 export const corto = (s) => { const c = s.replace(/\s*\([^)]*\)/g, '').trim(); return c.length <= 30 ? c : c.split(/ [-/] /).at(-1).slice(0, 34) }
 export async function trae(k) {
   const p = (await indice()).find((x) => x.k === k); if (!p) return null; const r = (await pide(plano(p.tierra).replaceAll(' ', '-')))[k]
-  return { lugar: corto(p.nombre), por: p.por, tierra: p.tierra, r, callada: 1, bici: 1, cifra: 'cima', noche: 0, largo: p.km, ...(p.sube && { sube: p.sube }), ...(p.alto && { alto: p.alto }) }
+  return { lugar: corto(p.nombre), por: p.por, tierra: p.tierra, r, callada: 1, bici: 1, cifra: 'cima', noche: 0, largo: p.km, ...(p.sube && { sube: p.sube }), ...(p.alto && { alto: p.alto }), ...(DESDE[k] && { az: DESDE[k] }) }
 }
